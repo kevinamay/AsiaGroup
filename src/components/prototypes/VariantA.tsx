@@ -229,14 +229,35 @@ export function VariantA({ isPrototype = false }: VariantAProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative h-72 sm:h-96 lg:h-auto lg:min-h-full overflow-hidden bg-[#EFECE4]">
-            <img
-              src="/images/hero-building-hq.jpg"
-              alt="Kantor Pusat Manufaktur Modern Asia Group"
-              className="lg:absolute lg:inset-0 w-full h-full object-cover object-center"
-            />
-            <div className="absolute bottom-4 left-4 bg-[#0B2C59]/90 text-white px-3.5 py-1.5 text-[11px] tracking-[0.15em] uppercase">
-              Kantor Pusat Manufaktur Modern
+          <div className="lg:col-span-5 px-6 py-10 lg:py-16 lg:pl-10 flex flex-col justify-center bg-[#EFECE4]/50">
+            <div className="space-y-4">
+              <div className="relative rounded-3xl overflow-hidden border-2 border-[#0B2C59]/15 shadow-xl bg-white">
+                <img
+                  src="/images/hero-building-hq.jpg"
+                  alt="Kantor Pusat Manufaktur Modern Asia Group"
+                  className="w-full h-64 sm:h-72 object-cover object-center"
+                />
+                <div className="absolute bottom-3 left-3 bg-[#0B2C59]/90 text-white px-3 py-1 rounded-full text-[10px] tracking-[0.15em] uppercase">
+                  Kantor Pusat Manufaktur Modern
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-2xl overflow-hidden border border-[#D8D3C8] shadow-md h-32 sm:h-36 bg-white">
+                  <img
+                    src="/images/crops/div-asia-plastik.jpg"
+                    alt="Fasilitas Daur Ulang PT Asia Plastik"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="rounded-2xl overflow-hidden border border-[#D8D3C8] shadow-md h-32 sm:h-36 bg-white">
+                  <img
+                    src={ASIA_GROUP_DATA.brand.heritageStore}
+                    alt="Toko Asia Plastik 1962 di Sidodadi, Surabaya"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
