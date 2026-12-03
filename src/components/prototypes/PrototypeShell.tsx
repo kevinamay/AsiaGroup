@@ -18,7 +18,7 @@ export function PrototypeShell() {
 
   return (
     <>
-      {variant === "A" && <VariantA />}
+      {variant === "A" && <VariantA isPrototype />}
       {variant === "B" && <VariantB />}
       {variant === "C" && <VariantC />}
       {variant === "D" && <VariantD />}

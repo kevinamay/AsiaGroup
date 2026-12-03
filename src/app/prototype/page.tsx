@@ -1,6 +1,12 @@
-// Five radically different UI variants of the Asia Group Company Profile, switchable via ?variant=A..E, on the throwaway /prototype route.
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PrototypeShell } from "@/components/prototypes/PrototypeShell";
+
+export const metadata: Metadata = {
+  title: "Asia Group — Prototipe UI Profil Perusahaan (Variasi A–E)",
+  description:
+    "Prototipe UI web interaktif 5 varian berdasarkan Profil Perusahaan resmi Asia Group (1962–2025).",
+};
 
 export default function PrototypePage() {
   return (

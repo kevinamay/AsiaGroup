@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { VariantA } from "@/components/prototypes/VariantA";
 
 export default function HomePage() {
-  redirect("/prototype?variant=A");
+  return <VariantA />;
 }

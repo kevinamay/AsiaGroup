@@ -28,9 +28,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Asia Group — Prototipe UI Profil Perusahaan",
+  title: "Asia Group — Perusahaan Manufaktur Plastik Terkemuka Bertaraf Global",
   description:
-    "Prototipe UI web interaktif 5 varian berdasarkan Profil Perusahaan resmi Asia Group (1962–2025).",
+    "Profil resmi Asia Group (sejak 1962 di Surabaya): manufaktur kemasan plastik injection & blow moulding, daur ulang plastik 15 hektare, resin, mesin, dan geosintetik bersertifikat ISO 9001:2015, HACCP, Halal, Food Grade, dan TKDN.",
 };
 
 export default function RootLayout({

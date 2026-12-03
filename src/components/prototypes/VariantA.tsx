@@ -1,31 +1,57 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ASIA_GROUP_DATA } from "@/data/asiaGroupData";
 import {
   ArrowUpRight,
   Award,
   Building2,
+  Factory,
   Globe2,
   HeartHandshake,
+  Layers,
   Mail,
   MapPin,
+  Menu,
   Phone,
   Recycle,
-  Factory,
   Truck,
+  X,
 } from "lucide-react";
 
-export function VariantA() {
+const PRODUCT_CATEGORIES = [
+  "Semua",
+  "Galon & Minuman",
+  "Jerigen & Pail",
+  "Logistik & Industri",
+  "Keselamatan Jalan",
+  "Toples Makanan & Bumbu",
+] as const;
+
+interface VariantAProps {
+  isPrototype?: boolean;
+}
+
+export function VariantA({ isPrototype = false }: VariantAProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeYear, setActiveYear] = useState(ASIA_GROUP_DATA.timeline[0].year);
   const [activeCategory, setActiveCategory] = useState<
     "Manufaktur Plastik" | "Daur Ulang" | "Perusahaan Dagang"
   >("Manufaktur Plastik");
-  const [selectedCertId, setSelectedCertId] = useState<string | null>(null);
+  const [selectedCertId, setSelectedCertId] = useState<string | null>(
+    ASIA_GROUP_DATA.certifications[0].id
+  );
+  const [activeProductCategory, setActiveProductCategory] =
+    useState<(typeof PRODUCT_CATEGORIES)[number]>("Semua");
+  const [showCustomerList, setShowCustomerList] = useState(false);
 
   const activeMilestone =
     ASIA_GROUP_DATA.timeline.find((t) => t.year === activeYear) ??
     ASIA_GROUP_DATA.timeline[0];
+
+  const activeBusinessCategory = ASIA_GROUP_DATA.businessCategories.find(
+    (c) => c.name === activeCategory
+  );
 
   const categorySubsidiaries = ASIA_GROUP_DATA.subsidiaries.filter(
     (s) => s.category === activeCategory
@@ -35,12 +61,34 @@ export function VariantA() {
     (c) => c.id === selectedCertId
   );
 
+  const filteredProducts = useMemo(() => {
+    if (activeProductCategory === "Semua") {
+      return ASIA_GROUP_DATA.products;
+    }
+    return ASIA_GROUP_DATA.products.filter(
+      (p) => p.category === activeProductCategory
+    );
+  }, [activeProductCategory]);
+
+  const navLinks = [
+    { href: "#var-a-heritage", label: "Warisan" },
+    { href: "#var-a-founder", label: "Pendiri" },
+    { href: "#var-a-timeline", label: "Linimasa" },
+    { href: "#var-a-divisions", label: "Divisi" },
+    { href: "#var-a-csr", label: "CSR & Mutu" },
+    { href: "#var-a-gallery", label: "Produk" },
+  ];
+
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#111827] pb-24 selection:bg-[#0B2C59] selection:text-white">
+    <div
+      className={`min-h-screen bg-[#F7F5F0] text-[#111827] selection:bg-[#0B2C59] selection:text-white ${
+        isPrototype ? "pb-24" : "pb-0"
+      }`}
+    >
       {/* Editorial Top Masthead */}
       <header className="border-b border-[#D8D3C8] bg-[#F7F5F0]/95 backdrop-blur sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
+          <a href="#" className="flex items-center gap-3">
             <img
               src={ASIA_GROUP_DATA.brand.logo}
               alt="Logo Asia Group"
@@ -49,37 +97,74 @@ export function VariantA() {
             <span className="hidden sm:inline-block text-[11px] uppercase tracking-[0.22em] text-slate-500 border-l border-[#D8D3C8] pl-3">
               Monograf Perusahaan · Sejak 1962
             </span>
-          </div>
+          </a>
 
-          <nav className="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.16em] font-semibold text-slate-700">
-            <a href="#var-a-heritage" className="hover:text-[#C8102E] transition">
-              Warisan
-            </a>
-            <a href="#var-a-founder" className="hover:text-[#C8102E] transition">
-              Pendiri
-            </a>
-            <a href="#var-a-timeline" className="hover:text-[#C8102E] transition">
-              Linimasa
-            </a>
-            <a href="#var-a-divisions" className="hover:text-[#C8102E] transition">
-              Divisi
-            </a>
-            <a href="#var-a-csr" className="hover:text-[#C8102E] transition">
-              CSR &amp; Mutu
-            </a>
-            <a href="#var-a-gallery" className="hover:text-[#C8102E] transition">
-              Produk
-            </a>
+          <nav
+            aria-label="Navigasi Utama"
+            className="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.16em] font-semibold text-slate-700"
+          >
+            {navLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="hover:text-[#C8102E] transition"
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
 
-          <a
-            href="#var-a-contact"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] bg-[#0B2C59] text-white px-4 py-2 hover:bg-[#C8102E] transition"
-          >
-            Kantor Pusat Surabaya
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="#var-a-contact"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] bg-[#0B2C59] text-white px-4 py-2 hover:bg-[#C8102E] transition"
+            >
+              Kantor Pusat Surabaya
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden inline-flex items-center justify-center p-2 border border-[#D8D3C8] bg-white text-[#0B2C59] hover:border-[#0B2C59] transition cursor-pointer"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Navigasi Seluler"
+            className="md:hidden border-t border-[#D8D3C8] bg-[#F7F5F0] px-6 py-4 space-y-2"
+          >
+            {navLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block py-2 text-xs uppercase tracking-[0.16em] font-semibold text-slate-700 hover:text-[#C8102E] border-b border-[#E5E0D5]"
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href="#var-a-contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-2 inline-flex w-full items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] bg-[#0B2C59] text-white px-4 py-2.5 hover:bg-[#C8102E] transition"
+            >
+              Kantor Pusat Surabaya
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </nav>
+        )}
       </header>
 
       {/* Asymmetric Split Editorial Cover */}
@@ -92,15 +177,17 @@ export function VariantA() {
                 Surabaya · Indonesia · Kemasan Global
               </div>
               <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.03] tracking-tight text-[#0B2C59]">
-                Asia Group
+                {ASIA_GROUP_DATA.brand.name}
                 <span className="block italic font-normal text-slate-700 text-3xl sm:text-4xl lg:text-5xl mt-3">
-                  Perusahaan manufaktur plastik terkemuka bertaraf global.
+                  {ASIA_GROUP_DATA.brand.tagline}
                 </span>
               </h1>
               <p className="mt-8 text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
-                Didirikan pada tahun 1962 sebagai usaha keluarga di Sidodadi,
-                Surabaya, Asia Group membawa lebih dari 40 tahun pengalaman
-                industri di bidang injection moulding, blow moulding, daur ulang
+                Didirikan pada tahun {ASIA_GROUP_DATA.brand.foundedYear} sebagai
+                usaha keluarga di {ASIA_GROUP_DATA.brand.origin}, Asia Group
+                membawa lebih dari 40 tahun pengalaman industri di bidang{" "}
+                {ASIA_GROUP_DATA.brand.techniques[0].toLowerCase()},{" "}
+                {ASIA_GROUP_DATA.brand.techniques[1].toLowerCase()}, daur ulang
                 plastik, serta perdagangan khusus—melayani Indonesia dan 7 pasar
                 internasional.
               </p>
@@ -109,7 +196,7 @@ export function VariantA() {
             <div className="mt-12 pt-8 border-t border-[#D8D3C8] grid grid-cols-2 sm:grid-cols-4 gap-6">
               <div>
                 <div className="font-serif text-3xl font-bold text-[#0B2C59]">
-                  1962
+                  {ASIA_GROUP_DATA.brand.foundedYear}
                 </div>
                 <div className="text-[11px] uppercase tracking-[0.16em] text-slate-500 mt-1">
                   Asal Sidodadi
@@ -125,7 +212,7 @@ export function VariantA() {
               </div>
               <div>
                 <div className="font-serif text-3xl font-bold text-[#0B2C59]">
-                  7
+                  {ASIA_GROUP_DATA.subsidiaries.length}
                 </div>
                 <div className="text-[11px] uppercase tracking-[0.16em] text-slate-500 mt-1">
                   Entitas Beroperasi
@@ -133,7 +220,7 @@ export function VariantA() {
               </div>
               <div>
                 <div className="font-serif text-3xl font-bold text-[#C8102E]">
-                  8
+                  {ASIA_GROUP_DATA.brand.exportMarkets.length}
                 </div>
                 <div className="text-[11px] uppercase tracking-[0.16em] text-slate-500 mt-1">
                   Negara Jangkauan
@@ -178,17 +265,23 @@ export function VariantA() {
       </section>
 
       {/* Chapter 01: About & Global Reach */}
-      <section id="var-a-heritage" className="max-w-7xl mx-auto px-6 py-16 border-b border-[#D8D3C8]">
+      <section
+        id="var-a-heritage"
+        className="max-w-7xl mx-auto px-6 py-16 border-b border-[#D8D3C8]"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4">
-            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E]">
-              Bab 01
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#0B2C59] mt-2">
-              Tentang Asia Group
-            </h2>
-            <div className="w-12 h-1 bg-[#C8102E] mt-4" />
-            <div className="mt-8 p-5 bg-white border border-[#D8D3C8]">
+          <div className="lg:col-span-4 space-y-5">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E]">
+                Bab 01
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#0B2C59] mt-2">
+                Tentang Asia Group
+              </h2>
+              <div className="w-12 h-1 bg-[#C8102E] mt-4" />
+            </div>
+
+            <div className="p-5 bg-white border border-[#D8D3C8]">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0B2C59] mb-3">
                 <Globe2 className="h-4 w-4 text-[#C8102E]" />
                 Jejak Pasar Global
@@ -200,6 +293,33 @@ export function VariantA() {
                     className="text-xs px-2.5 py-1 bg-[#F7F5F0] border border-[#D8D3C8] text-slate-800"
                   >
                     {m}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="p-5 bg-white border border-[#D8D3C8]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0B2C59] mb-3">
+                <Layers className="h-4 w-4 text-[#C8102E]" />
+                Teknik &amp; Sektor Utama
+              </div>
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                {ASIA_GROUP_DATA.brand.techniques.map((t) => (
+                  <span
+                    key={t}
+                    className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 bg-[#0B2C59] text-white"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {ASIA_GROUP_DATA.brand.coreSectors.map((sector) => (
+                  <span
+                    key={sector}
+                    className="text-xs px-2.5 py-1 bg-[#F7F5F0] border border-[#D8D3C8] text-slate-700"
+                  >
+                    {sector}
                   </span>
                 ))}
               </div>
@@ -285,7 +405,10 @@ export function VariantA() {
       </section>
 
       {/* Chapter 03: Interactive Business Timeline */}
-      <section id="var-a-timeline" className="max-w-7xl mx-auto px-6 py-16 border-b border-[#D8D3C8]">
+      <section
+        id="var-a-timeline"
+        className="max-w-7xl mx-auto px-6 py-16 border-b border-[#D8D3C8]"
+      >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E]">
@@ -368,8 +491,11 @@ export function VariantA() {
       </section>
 
       {/* Chapter 04: Three Business Pillars */}
-      <section id="var-a-divisions" className="max-w-7xl mx-auto px-6 py-16 border-b border-[#D8D3C8]">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <section
+        id="var-a-divisions"
+        className="max-w-7xl mx-auto px-6 py-16 border-b border-[#D8D3C8]"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E]">
               Bab 04 · Kategori Bisnis
@@ -403,6 +529,30 @@ export function VariantA() {
             ))}
           </div>
         </div>
+
+        {/* Active Pillar Overview Banner */}
+        {activeBusinessCategory && (
+          <div className="mb-8 bg-[#EFECE4] border border-[#D8D3C8] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#C8102E] font-bold">
+                Pilar Aktif · {activeBusinessCategory.entities.length} Entitas
+              </div>
+              <p className="text-sm text-slate-700 mt-1 max-w-3xl leading-relaxed">
+                {activeBusinessCategory.summary}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5 shrink-0">
+              {activeBusinessCategory.entities.map((entityName) => (
+                <span
+                  key={entityName}
+                  className="text-xs font-medium px-2.5 py-1 bg-white border border-[#D8D3C8] text-[#0B2C59]"
+                >
+                  {entityName}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="space-y-8">
           {categorySubsidiaries.map((sub, i) => (
@@ -443,6 +593,9 @@ export function VariantA() {
                   <h3 className="font-serif text-2xl sm:text-3xl text-[#0B2C59] mt-2">
                     {sub.name}
                   </h3>
+                  <div className="text-xs font-semibold text-slate-500 mt-1">
+                    {sub.tagline}
+                  </div>
                   <p className="mt-3 text-slate-700 leading-relaxed">
                     {sub.summary}
                   </p>
@@ -459,15 +612,20 @@ export function VariantA() {
                   </ul>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E5E0D5] flex flex-wrap gap-1.5">
-                  {sub.materialsOrFocus.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 bg-[#0B2C59] text-white"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div className="mt-6 pt-4 border-t border-[#E5E0D5] flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {sub.materialsOrFocus.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 bg-[#0B2C59] text-white"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="text-[11px] text-slate-500">
+                    Sektor: {sub.sectors.join(" · ")}
+                  </span>
                 </div>
               </div>
             </article>
@@ -476,7 +634,10 @@ export function VariantA() {
       </section>
 
       {/* Chapter 05: CSR, Customers & Certifications */}
-      <section id="var-a-csr" className="max-w-7xl mx-auto px-6 py-16 border-b border-[#D8D3C8] space-y-16">
+      <section
+        id="var-a-csr"
+        className="max-w-7xl mx-auto px-6 py-16 border-b border-[#D8D3C8] space-y-16"
+      >
         {/* CSR */}
         <div>
           <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E]">
@@ -524,13 +685,21 @@ export function VariantA() {
 
         {/* Certifications */}
         <div>
-          <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E]">
-            <Award className="h-4 w-4" />
-            Standar Terverifikasi
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E]">
+                <Award className="h-4 w-4" />
+                Standar Terverifikasi
+              </div>
+              <h2 className="font-serif text-3xl text-[#0B2C59] mt-2">
+                Sertifikasi Umum
+              </h2>
+            </div>
+            <p className="text-xs text-slate-500">
+              Klik salah satu sertifikat untuk melihat nomor registrasi dan
+              ruang lingkupnya.
+            </p>
           </div>
-          <h2 className="font-serif text-3xl text-[#0B2C59] mt-2 mb-6">
-            Sertifikasi Umum
-          </h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {ASIA_GROUP_DATA.certifications.map((cert) => (
@@ -582,7 +751,7 @@ export function VariantA() {
         </div>
 
         {/* Customers */}
-        <div className="bg-white border border-[#D8D3C8] p-6 sm:p-10">
+        <div className="bg-white border border-[#D8D3C8] p-6 sm:p-10 space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-4">
               <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E]">
@@ -596,6 +765,15 @@ export function VariantA() {
                 farmasi hingga cat, agribisnis, dan kosmetik di seluruh
                 Indonesia serta pasar ekspor.
               </p>
+              <button
+                type="button"
+                onClick={() => setShowCustomerList((prev) => !prev)}
+                className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#0B2C59] border border-[#D8D3C8] px-3.5 py-2 hover:border-[#C8102E] hover:text-[#C8102E] transition cursor-pointer"
+              >
+                {showCustomerList
+                  ? "Sembunyikan Daftar Klien"
+                  : `Lihat Daftar ${ASIA_GROUP_DATA.customers.length} Klien`}
+              </button>
             </div>
             <div className="lg:col-span-8">
               <img
@@ -605,52 +783,93 @@ export function VariantA() {
               />
             </div>
           </div>
+
+          {showCustomerList && (
+            <div className="pt-5 border-t border-[#E5E0D5] flex flex-wrap gap-2">
+              {ASIA_GROUP_DATA.customers.map((customer) => (
+                <span
+                  key={customer}
+                  className="text-xs px-2.5 py-1 bg-[#F7F5F0] border border-[#D8D3C8] text-slate-700"
+                >
+                  {customer}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Chapter 06: Product Lookbook */}
+      {/* Chapter 06: Complete Product Lookbook */}
       <section id="var-a-gallery" className="max-w-7xl mx-auto px-6 py-16">
-        <div className="mb-8">
-          <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E]">
-            Bab 06 · Galeri Produk
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#0B2C59] mt-2">
-            Portofolio Kemasan, Logistik &amp; Keselamatan Jalan
-          </h2>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E]">
+              Bab 06 · Galeri Produk ({filteredProducts.length} dari{" "}
+              {ASIA_GROUP_DATA.products.length})
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#0B2C59] mt-2">
+              Portofolio Kemasan, Logistik &amp; Keselamatan Jalan
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {PRODUCT_CATEGORIES.map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setActiveProductCategory(category)}
+                className={`px-3.5 py-2 text-[11px] uppercase tracking-[0.12em] font-semibold border transition cursor-pointer ${
+                  activeProductCategory === category
+                    ? "bg-[#0B2C59] text-white border-[#0B2C59]"
+                    : "bg-white text-slate-700 border-[#D8D3C8] hover:border-[#0B2C59]"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {ASIA_GROUP_DATA.products.slice(0, 12).map((prod) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {filteredProducts.map((prod) => (
             <figure
               key={prod.id}
-              className="bg-white border border-[#D8D3C8] overflow-hidden group"
+              className="bg-white border border-[#D8D3C8] overflow-hidden group flex flex-col justify-between"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-slate-100">
-                <img
-                  src={prod.image}
-                  alt={prod.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                />
+              <div>
+                <div className="aspect-[4/3] overflow-hidden bg-slate-100">
+                  <img
+                    src={prod.image}
+                    alt={prod.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  />
+                </div>
+                <figcaption className="p-4">
+                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wider">
+                    <span className="text-[#C8102E] font-bold">
+                      {prod.material}
+                    </span>
+                    <span className="text-slate-400">{prod.category}</span>
+                  </div>
+                  <div className="font-serif font-bold text-base text-[#0B2C59] mt-1">
+                    {prod.name}
+                  </div>
+                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    {prod.description}
+                  </p>
+                </figcaption>
               </div>
-              <figcaption className="p-3.5">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-[#C8102E]">
-                  {prod.material}
-                </div>
-                <div className="font-serif font-bold text-sm text-[#0B2C59] mt-0.5">
-                  {prod.name}
-                </div>
-                <div className="text-[11px] text-slate-500 mt-0.5">
-                  {prod.entity}
-                </div>
-              </figcaption>
+              <div className="px-4 py-2.5 bg-[#F7F5F0] border-t border-[#E5E0D5] text-[11px] text-slate-600">
+                {prod.entity}
+              </div>
             </figure>
           ))}
         </div>
       </section>
 
       {/* Editorial Colophon Contact Footer */}
-      <footer id="var-a-contact" className="bg-[#C8102E] text-white py-14">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <footer id="var-a-contact" className="bg-[#C8102E] text-white">
+        <div className="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-7">
             <div className="text-[11px] uppercase tracking-[0.22em] text-rose-100">
               Hubungi Kami
@@ -667,18 +886,46 @@ export function VariantA() {
             <div className="flex items-center gap-2.5">
               <Phone className="h-4 w-4 shrink-0" />
               <span>
-                T: {ASIA_GROUP_DATA.contact.phone} · F:{" "}
-                {ASIA_GROUP_DATA.contact.fax}
+                T:{" "}
+                <a
+                  href={`tel:${ASIA_GROUP_DATA.contact.phone.replace(/\s+/g, "")}`}
+                  className="underline decoration-white/40 hover:decoration-white"
+                >
+                  {ASIA_GROUP_DATA.contact.phone}
+                </a>{" "}
+                · F: {ASIA_GROUP_DATA.contact.fax}
               </span>
             </div>
             <div className="flex items-center gap-2.5">
               <Mail className="h-4 w-4 shrink-0" />
-              <span>{ASIA_GROUP_DATA.contact.email}</span>
+              <a
+                href={`mailto:${ASIA_GROUP_DATA.contact.email}`}
+                className="underline decoration-white/40 hover:decoration-white"
+              >
+                {ASIA_GROUP_DATA.contact.email}
+              </a>
             </div>
             <div className="flex items-center gap-2.5 font-mono text-xs pt-1 text-amber-200">
               <Globe2 className="h-4 w-4 shrink-0" />
-              <span>{ASIA_GROUP_DATA.contact.website}</span>
+              <a
+                href={`https://${ASIA_GROUP_DATA.contact.website}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                {ASIA_GROUP_DATA.contact.website}
+              </a>
             </div>
+          </div>
+        </div>
+
+        <div className="border-t border-white/15 bg-black/15">
+          <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-rose-100">
+            <span>
+              &copy; {new Date().getFullYear()} {ASIA_GROUP_DATA.contact.company}
+              . Seluruh hak cipta dilindungi.
+            </span>
+            <span>Sidodadi 1962 · Rungkut Industri, Surabaya</span>
           </div>
         </div>
       </footer>
