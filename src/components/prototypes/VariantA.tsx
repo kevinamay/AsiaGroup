@@ -229,36 +229,14 @@ export function VariantA({ isPrototype = false }: VariantAProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col">
-            <div className="relative h-72 sm:h-96 lg:h-[62%] overflow-hidden border-b border-[#D8D3C8]">
-              <img
-                src={ASIA_GROUP_DATA.brand.heroBuilding}
-                alt="Fasilitas Modern Asia Group"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute bottom-3 left-3 bg-[#0B2C59]/90 text-white px-3 py-1 text-[11px] tracking-[0.15em] uppercase">
-                Kantor Pusat Manufaktur Modern
-              </div>
-            </div>
-            <div className="p-6 bg-[#EFECE4] flex items-center gap-5 flex-1">
-              <img
-                src={ASIA_GROUP_DATA.brand.heritageStore}
-                alt="Toko Asia Plastik 1962 di Sidodadi, Surabaya"
-                className="w-28 h-28 object-cover border border-[#D8D3C8] shrink-0"
-              />
-              <div>
-                <div className="text-[10px] uppercase tracking-[0.2em] text-[#C8102E] font-bold">
-                  Akar Sejarah 1962
-                </div>
-                <h2 className="font-serif text-lg font-semibold text-[#0B2C59] mt-1">
-                  Asia Plastik · Sidodadi, Surabaya
-                </h2>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                  Berawal dari toko keluarga sederhana di Sidodadi hingga tumbuh
-                  menjadi grup manufaktur, daur ulang, dan perdagangan yang
-                  terintegrasi.
-                </p>
-              </div>
+          <div className="lg:col-span-5 relative h-72 sm:h-96 lg:h-auto lg:min-h-full overflow-hidden bg-[#EFECE4]">
+            <img
+              src="/images/hero-building-hq.jpg"
+              alt="Kantor Pusat Manufaktur Modern Asia Group"
+              className="lg:absolute lg:inset-0 w-full h-full object-cover object-center"
+            />
+            <div className="absolute bottom-4 left-4 bg-[#0B2C59]/90 text-white px-3.5 py-1.5 text-[11px] tracking-[0.15em] uppercase">
+              Kantor Pusat Manufaktur Modern
             </div>
           </div>
         </div>
