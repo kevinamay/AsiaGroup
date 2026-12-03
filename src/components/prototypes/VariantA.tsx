@@ -229,7 +229,7 @@ export function VariantA({ isPrototype = false }: VariantAProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 px-6 py-10 lg:py-16 lg:pl-10 flex flex-col justify-center bg-[#EFECE4]/50">
+          <div className="lg:col-span-5 px-6 py-10 lg:py-16 lg:pl-10 flex flex-col justify-center">
             <div className="space-y-4">
               <div className="relative rounded-3xl overflow-hidden border-2 border-[#0B2C59]/15 shadow-xl bg-white">
                 <img
