@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   Award,
   Building2,
   Factory,
@@ -95,23 +94,6 @@ export function HomePageView() {
                   plastik, serta perdagangan khusus—melayani Indonesia dan 7 pasar
                   internasional.
                 </p>
-
-                <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                  <Link
-                    href="/tentang-kami"
-                    className="inline-flex items-center gap-2 bg-[#0B2C59] text-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#C8102E] transition"
-                  >
-                    Tentang Kami
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    href="/lini-bisnis"
-                    className="inline-flex items-center gap-2 bg-white text-[#0B2C59] border border-[#0B2C59] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#0B2C59] hover:text-white transition"
-                  >
-                    Jelajahi Lini Bisnis
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </div>
               </div>
 
               <div className="mt-12 pt-8 border-t border-[#D8D3C8] grid grid-cols-2 sm:grid-cols-4 gap-6">
