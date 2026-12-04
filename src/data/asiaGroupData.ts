@@ -106,7 +106,7 @@ export const ASIA_GROUP_DATA = {
     tagline: "Perusahaan manufaktur plastik terkemuka bertaraf global.",
     logo: "/images/logo_perusahaan/asiagroup-header.png",
     heroBuilding: "/images/crops/hero-building.jpg",
-    heritageStore: "/images/crops/heritage-1962-store.jpg",
+    heritageStore: "/images/foto/IMG_2943%20edited.jpg",
     foundedYear: 1962,
     experienceLabel: "Pengalaman Lebih dari 40 Tahun",
     origin: "Sidodadi, Surabaya, Indonesia",
@@ -142,7 +142,7 @@ export const ASIA_GROUP_DATA = {
     name: "Alex Yoe",
     title: "Pendiri Asia Group",
     birth: "Surabaya, 21 Januari 1955",
-    photo: "/images/crops/founder-alex-yoe.jpg",
+    photo: "/images/foto/FOTO%20PAK%20ALEX.jpg",
     bio: "Bapak Alex Yoe lahir di Surabaya pada 21 Januari 1955. Tumbuh dalam keluarga dengan latar belakang industri manufaktur plastik membuatnya akrab dengan seluk-beluk bisnis ini sejak usia muda. Pada usia 20-an, beliau mulai merintis fasilitas manufaktur helm plastik sendiri yang sukses besar di pasaran. Hingga kini, semangat terbesar Bapak Alex adalah terus belajar dan mengadopsi teknologi manufaktur terbaru di industri plastik.",
     vision:
       "Terus mengejar pengetahuan dan inovasi yang didorong oleh rasa ingin tahu serta pertumbuhan yang berkelanjutan.",
@@ -240,21 +240,21 @@ export const ASIA_GROUP_DATA = {
   businessCategories: [
     {
       name: "Manufaktur Plastik" as const,
-      coverPhoto: "/images/crops/cat-manufacture.jpg",
+      coverPhoto: "/images/foto/asia%20plastik%20foto%2002%2012%202025.jpg",
       summary:
         "Fasilitas injection moulding dan blow moulding presisi di Jawa Timur dan Jawa Barat yang melayani pelaku UMKM hingga merek multinasional FMCG, kimia, dan kosmetik.",
       entities: ["CV Asia", "PT Asia Pramulia Tbk", "PT Bioplast Unggul"],
     },
     {
       name: "Daur Ulang" as const,
-      coverPhoto: "/images/crops/cat-recycling.jpg",
+      coverPhoto: "/images/foto/hdpe.jpg",
       summary:
         "Pusat daur ulang plastik sirkular seluas 15 hektare di Gunung Gangsir, Pasuruan yang mengolah limbah plastik pascakonsumsi dan industri menjadi bahan baku siap pakai.",
       entities: ["PT Asia Plastik"],
     },
     {
       name: "Perusahaan Dagang" as const,
-      coverPhoto: "/images/crops/cat-trading.jpg",
+      coverPhoto: "/images/foto/industrial-port-container-yard.jpg",
       summary:
         "Pasokan terintegrasi untuk resin plastik, mesin PET blow-molding, serta solusi rekayasa geosintetik sipil ke seluruh Indonesia.",
       entities: [
@@ -548,7 +548,7 @@ export const ASIA_GROUP_DATA = {
         "Upaya ini dirancang untuk melindungi ekosistem pesisir, menekan pencemaran plastik, serta menjaga keanekaragaman hayati setempat sehingga memberikan manfaat sosial, lingkungan, dan ekonomi yang berkelanjutan bagi masyarakat dan perusahaan.",
       ],
       metricBadge: "500 Bibit Mangrove",
-      photo: "/images/crops/csr-wonorejo.jpg",
+      photo: "/images/foto/DSC00204x%20edit.jpg",
     },
     {
       id: "hargo-dedali",
