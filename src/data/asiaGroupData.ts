@@ -26,13 +26,17 @@ export interface Subsidiary {
   photo: string;
 }
 
+export type CsrCategory = "Lingkungan" | "Sosial";
+
 export interface CsrInitiative {
   id: string;
   title: string;
+  category?: CsrCategory;
   entity: string;
   location: string;
   summary: string;
   details: string;
+  fullParagraphs?: string[];
   metricBadge: string;
   photo: string;
 }
@@ -513,51 +517,74 @@ export const ASIA_GROUP_DATA = {
   csrInitiatives: [
     {
       id: "kenjeran-cleanup",
-      title: "Aksi Bersih Pantai Kenjeran",
+      title: "Lingkungan – Bersih Pantai Kenjeran",
+      category: "Lingkungan",
       entity: "PT Asia Pramulia Tbk (ASPRA)",
-      location: "Pesisir Kenjeran, Surabaya",
+      location: "Pesisir Pantai Kenjeran, Surabaya",
       summary:
-        "Gerakan bersih pantai yang melibatkan 30–40 anggota tim sebagai respons atas laporan timbulan sampah Kementerian LHK 2023.",
+        "Kegiatan aksi bersih pantai oleh PT Asia Pramulia (ASPRA) dengan melibatkan 30–40 anggota tim untuk mengurangi dampak sampah plastik pesisir.",
       details:
-        "Menjawab data nasional yang mencatat 17,4 juta ton sampah di Indonesia (18% di antaranya sampah plastik), ASPRA berkolaborasi dalam aksi pembersihan pesisir dan pengelolaan daur ulang plastik PET jangka panjang.",
+        "Menjawab laporan KLHK 2023 mengenai 17,4 juta ton timbulan sampah nasional (18% sampah plastik), 30–40 anggota tim ASPRA turun membersihkan pesisir Kenjeran serta mendorong kolaborasi daur ulang plastik PET jangka panjang.",
+      fullParagraphs: [
+        "PT Asia Pramulia Tbk (ASPRA) menyelenggarakan aksi bersih pantai di Pantai Kenjeran, Surabaya sebagai respons nyata atas laporan Kementerian Lingkungan Hidup dan Kehutanan (KLHK) tahun 2023 yang mencatat 17,4 juta ton timbulan sampah di Indonesia, dengan 18% di antaranya berupa sampah plastik.",
+        "Berbekal komitmen keberlanjutan sejak tahun 1991, kegiatan ini melibatkan 30–40 anggota tim ASPRA yang turun langsung mengumpulkan dan memilah sampah pesisir. Ke depan, ASPRA juga berkolaborasi aktif dalam daur ulang plastik PET demi menghadirkan dampak lingkungan positif jangka panjang.",
+      ],
       metricBadge: "30–40 Anggota Tim",
-      photo: "/images/crops/csr-kenjeran.jpg",
+      photo: "/images/foto/csr%20pantai%20kenjeran.jpg",
+    },
+    {
+      id: "wonorejo-mangrove",
+      title: "Lingkungan – Konservasi Mangrove Wonorejo",
+      category: "Lingkungan",
+      entity: "PT Asia Pramulia Tbk (ASPRA)",
+      location: "Pesisir Sungai Wonorejo, Surabaya",
+      summary:
+        "Penanaman 500 bibit mangrove dan pembersihan pantai di pesisir Sungai Wonorejo, Surabaya oleh PT Asia Pramulia (ASPRA).",
+      details:
+        "ASPRA menegaskan komitmen kelestarian lingkungan lewat penanaman 500 bibit mangrove dan bersih pantai di pesisir Sungai Wonorejo guna melindungi ekosistem pesisir dan keanekaragaman hayati lokal.",
+      fullParagraphs: [
+        "PT Asia Pramulia Tbk (ASPRA) mempertegas komitmen lingkungannya melalui program CSR yang berfokus pada pelestarian kawasan mangrove di pesisir Surabaya.",
+        "Di kawasan pesisir Sungai Wonorejo, Surabaya, tim ASPRA menanam 500 bibit mangrove sekaligus melakukan kegiatan pembersihan pantai secara menyeluruh.",
+        "Upaya ini dirancang untuk melindungi ekosistem pesisir, menekan pencemaran plastik, serta menjaga keanekaragaman hayati setempat sehingga memberikan manfaat sosial, lingkungan, dan ekonomi yang berkelanjutan bagi masyarakat dan perusahaan.",
+      ],
+      metricBadge: "500 Bibit Mangrove",
+      photo: "/images/crops/csr-wonorejo.jpg",
     },
     {
       id: "hargo-dedali",
-      title: "Bakti Sosial Natal di Panti Werdha Hargo Dedali",
+      title: "Sosial – Bakti Sosial Natal",
+      category: "Sosial",
       entity: "PT Asia Pramulia Tbk (ASPRA)",
-      location: "Surabaya",
+      location: "Panti Werdha Hargo Dedali, Surabaya",
       summary:
-        "Program kepedulian sosial berbagi kasih, kebersamaan, dan dukungan bagi para penghuni lanjut usia.",
+        "Kunjungan dan berbagi kasih bersama para lansia di Panti Werdha Hargo Dedali, Surabaya oleh karyawan PT Asia Pramulia (ASPRA).",
       details:
-        "Karyawan ASPRA mengunjungi Panti Werdha Hargo Dedali untuk merayakan Natal bersama para oma, opa, dan lansia yang tinggal di panti.",
-      metricBadge: "Kepedulian Lansia",
+        "Dalam suasana perayaan Natal, karyawan ASPRA mengunjungi Panti Werdha Hargo Dedali untuk berbagi kasih, perhatian, dan kehangatan bersama para bapak, ibu, oma, serta opa yang tinggal di panti tersebut.",
+      fullParagraphs: [
+        "Dalam perayaan Natal, karyawan PT Asia Pramulia Tbk (ASPRA) menyelenggarakan bakti sosial di Panti Werdha Hargo Dedali, sebuah panti lansia di Surabaya.",
+        "Kegiatan bertajuk 'Let's Share, Sharing is Caring' ini bertujuan untuk berbagi kasih, sukacita, dan perhatian tulus bersama para bapak, ibu, oma, serta opa yang menghuni panti.",
+        "Inisiatif ini mencerminkan komitmen ASPRA dalam membina hubungan yang bermakna dengan masyarakat serta menumbuhkan semangat kepedulian dan kebersamaan.",
+      ],
+      metricBadge: "Panti Werdha Hargo Dedali",
       photo: "/images/crops/csr-hargo-dedali.jpg",
     },
     {
       id: "sola-gratia",
-      title: "Bakti Sosial & Kunjungan Edukasi Panti Asuhan Sola Gratia",
+      title: "Sosial – Kunjungan Panti Asuhan",
+      category: "Sosial",
       entity: "PT Asia Plastik",
-      location: "Surabaya",
+      location: "Panti Asuhan Sola Gratia & Transmart, Surabaya",
       summary:
-        "Penyerahan donasi kebutuhan pokok serta kunjungan edukatif ke Transmart bersama anak-anak panti asuhan.",
+        "Bakti sosial Asia Plastik di Panti Asuhan Sola Gratia berupa donasi kebutuhan pokok serta kegiatan edukatif dan hiburan di Transmart.",
       details:
-        "Dirancang untuk menumbuhkan semangat belajar anak-anak dan menghadirkan kebahagiaan melalui bantuan kebutuhan dasar serta kegiatan edukasi interaktif.",
-      metricBadge: "Anak & Pendidikan",
+        "PT Asia Plastik berbagi keceriaan bersama anak-anak Panti Asuhan Sola Gratia melalui bantuan kebutuhan dasar serta kunjungan edukatif dan rekreasi yang menyenangkan ke Transmart.",
+      fullParagraphs: [
+        "PT Asia Plastik menggelar acara bakti sosial bersama anak-anak di Panti Asuhan Sola Gratia guna berbagi keceriaan dan dukungan moral bagi generasi muda yang membutuhkan.",
+        "Rangkaian kegiatan meliputi penyerahan donasi kebutuhan pokok serta kunjungan menyenangkan ke Transmart yang diisi berbagai aktivitas edukatif dan hiburan interaktif.",
+        "Asia Plastik berharap program ini dapat menumbuhkan semangat belajar anak-anak serta terus menghadirkan dampak positif jangka panjang bagi masyarakat sekitar.",
+      ],
+      metricBadge: "Sola Gratia & Transmart",
       photo: "/images/crops/csr-sola-gratia.jpg",
-    },
-    {
-      id: "wonorejo-mangrove",
-      title: "Konservasi Mangrove Sungai Wonorejo",
-      entity: "PT Asia Pramulia Tbk (ASPRA)",
-      location: "Pesisir Sungai Wonorejo, Surabaya",
-      summary:
-        "Penanaman 500 bibit mangrove sekaligus aksi bersih pantai guna melindungi keanekaragaman hayati pesisir.",
-      details:
-        "Mempertegas kepedulian lingkungan ASPRA dalam menjaga ekosistem pesisir, menekan polusi plastik, dan mendukung ketahanan ekologi setempat.",
-      metricBadge: "500 Bibit Mangrove",
-      photo: "/images/crops/csr-wonorejo.jpg",
     },
   ] as CsrInitiative[],
 

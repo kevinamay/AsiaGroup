@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { Award, Building, HeartHandshake, Search, ShieldCheck } from "lucide-react";
 import {
   ASIA_GROUP_DATA,
@@ -223,13 +224,23 @@ export function CredibilityPageView() {
 
           {/* 3. TANGGUNG JAWAB SOSIAL PERUSAHAAN (CSR) */}
           <div className="pt-4 border-t border-[#D8D3C8]">
-            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E] font-bold">
-              <HeartHandshake className="h-4 w-4" />
-              Bagian 3 · Tanggung Jawab Sosial Perusahaan (CSR)
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+              <div>
+                <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E] font-bold">
+                  <HeartHandshake className="h-4 w-4" />
+                  Bagian 3 · Tanggung Jawab Sosial Perusahaan (CSR)
+                </div>
+                <h2 className="font-serif text-3xl sm:text-4xl text-[#0B2C59] mt-2">
+                  Memberi Manfaat bagi Masyarakat &amp; Ekosistem Pesisir
+                </h2>
+              </div>
+              <Link
+                href="/csr"
+                className="text-xs font-semibold uppercase tracking-[0.14em] bg-[#0B2C59] text-white px-4 py-2.5 hover:bg-[#C8102E] transition"
+              >
+                Buka Halaman CSR Lengkap
+              </Link>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#0B2C59] mt-2 mb-8">
-              Memberi Manfaat bagi Masyarakat &amp; Ekosistem Pesisir
-            </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {ASIA_GROUP_DATA.csrInitiatives.map((csr) => (

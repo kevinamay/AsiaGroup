@@ -29,6 +29,9 @@ export function SiteFooter() {
             <Link href="/kredibilitas" className="hover:text-amber-300 transition">
               Kredibilitas
             </Link>
+            <Link href="/csr" className="hover:text-amber-300 transition">
+              CSR
+            </Link>
           </div>
         </div>
 

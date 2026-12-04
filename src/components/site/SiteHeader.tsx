@@ -20,6 +20,7 @@ const NAV_ITEMS = [
   },
   { href: "/produk", label: "Produk" },
   { href: "/kredibilitas", label: "Kredibilitas" },
+  { href: "/csr", label: "CSR" },
 ];
 
 export function SiteHeader() {
