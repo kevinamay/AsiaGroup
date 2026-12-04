@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ProductsPageView } from "@/components/site/ProductsPageView";
 
 export const metadata: Metadata = {
-  title: "Produk — Asia Group",
+  title: "Galeri Produk — Asia Group",
   description:
-    "Katalog lengkap 24 produk Asia Group: galon & botol PET, jerigen & pail HDPE/PP, palet plastik logistik, perlengkapan keselamatan jalan, dan toples makanan.",
+    "Dokumentasi galeri produk Asia Group: Kemasan Minuman & F&B, Toples & Kemasan Makanan, Industri, Kimia & Logistik, serta Infrastruktur & Keselamatan Jalan.",
 };
 
 export default function ProdukPage() {

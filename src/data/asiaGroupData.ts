@@ -62,6 +62,22 @@ export interface ProductItem {
   image: string;
 }
 
+export type GalleryProductCategory =
+  | "Kemasan Minuman & F&B"
+  | "Toples & Kemasan Makanan"
+  | "Industri, Kimia & Logistik"
+  | "Infrastruktur & Keselamatan Jalan";
+
+export interface GalleryProductItem {
+  id: string;
+  name: string;
+  category: GalleryProductCategory;
+  material: string;
+  entity: string;
+  description: string;
+  image: string;
+}
+
 export const ASIA_GROUP_DATA = {
   brand: {
     name: "Asia Group",
@@ -910,6 +926,296 @@ export const ASIA_GROUP_DATA = {
       image: "/images/crops/prod-spaghetti-jars.jpg",
     },
   ] as ProductItem[],
+
+  galleryProducts: [
+    // 1. Kemasan Minuman & F&B
+    {
+      id: "gal-galon-pet",
+      name: "Galon Air Mineral PET",
+      category: "Kemasan Minuman & F&B",
+      material: "PET",
+      entity: "CV Asia & PT Asia Pramulia Tbk",
+      description:
+        "Galon air minum isi ulang food-grade berbahan PET jernih yang didukung fasilitas baru Gunung Gangsir 2024.",
+      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20galon%20PET.jpg",
+    },
+    {
+      id: "gal-pet-can-peach",
+      name: "Kaleng PET Jus & Minuman Segar 350 ml",
+      category: "Kemasan Minuman & F&B",
+      material: "PET",
+      entity: "PT Asia Pramulia Tbk",
+      description:
+        "Kemasan PET can transparan 350 ml untuk minuman buah segar (Fresh Peach, Pineapple) dengan tutup seam-top.",
+      image: "/images/produk%20galery/foto%20aspra/foto%20produk/100824_Feed_PET%20Can%20Hut%20350ml%20copy.jpg",
+    },
+    {
+      id: "gal-pet-can-americano",
+      name: "Kaleng PET Kopi (Americano, Hazelnut, Mocha)",
+      category: "Kemasan Minuman & F&B",
+      material: "PET",
+      entity: "PT Asia Pramulia Tbk",
+      description:
+        "Kaleng PET bening berkapasitas siap minum yang populer untuk kopi Americano, Hazelnut, dan Mocha.",
+      image: "/images/produk%20galery/foto%20aspra/foto%20produk/060324_story_PET%20Can%20juice%20copy.jpg",
+    },
+    {
+      id: "gal-pet-can-latte",
+      name: "Kaleng PET Matcha Latte & Kopi Kafe",
+      category: "Kemasan Minuman & F&B",
+      material: "PET",
+      entity: "PT Asia Pramulia Tbk",
+      description:
+        "Varian kaleng PET dan gelas minuman modern untuk gerai kopi, teh matcha, dan minuman kekinian.",
+      image: "/images/produk%20galery/foto%20aspra/foto%20produk/101124_cover%20reels_%20PET%20Can%20Hut%2C%20gelas22.jpg",
+    },
+    {
+      id: "gal-pet-coffee-syrup",
+      name: "Botol Kopi Spesialti & Sirup Karamel",
+      category: "Kemasan Minuman & F&B",
+      material: "PET",
+      entity: "PT Asia Pramulia Tbk",
+      description:
+        "Botol PET beragam siluet termasuk botol pipih 250 ml dan botol kopi susu gula aren.",
+      image: "/images/produk%20galery/foto%20aspra/foto%20produk/231224_Feed%20botol%20cu%2C%20pet%20can%20hut%20copy.jpg",
+    },
+    {
+      id: "gal-es-doger",
+      name: "Botol Minuman Es Doger & Dessert",
+      category: "Kemasan Minuman & F&B",
+      material: "PET",
+      entity: "PT Asia Pramulia Tbk",
+      description:
+        "Botol PET bermulut lebar dengan tutup segel aman untuk minuman es doger, boba, dan minuman buah.",
+      image: "/images/produk%20galery/foto%20aspra/foto%20produk/240325_cover%20reels_Agnggun%20%26%20kopi%20copy.jpg",
+    },
+    {
+      id: "gal-botol-jus",
+      name: "Botol Minuman Herbal, Jus & Jelly",
+      category: "Kemasan Minuman & F&B",
+      material: "PET",
+      entity: "PT Asia Pramulia Tbk",
+      description:
+        "Botol PET ringkas beragam ukuran (150–350 ml) untuk minuman kunyit asam, jus segar, dan minuman jelly.",
+      image: "/images/produk%20galery/foto%20aspra/foto%20produk/100625_feed_Botol%20Jelly%20copy.jpg",
+    },
+    {
+      id: "gal-soymilk",
+      name: "Botol Minuman Susu Kedelai (Soymilk)",
+      category: "Kemasan Minuman & F&B",
+      material: "HDPE / PET",
+      entity: "PT Bioplast Unggul",
+      description:
+        "Botol persegi ergonomis yang ideal untuk susu kedelai segar, produk susu, dan minuman kesehatan.",
+      image: "/images/crops/prod-soymilk-bottle.jpg",
+    },
+    {
+      id: "gal-cooking-oil-bottle",
+      name: "Botol PET Minyak Goreng Premium",
+      category: "Kemasan Minuman & F&B",
+      material: "PET",
+      entity: "CV Asia",
+      description:
+        "Botol PET jernih berusuk penguat untuk kemasan minyak goreng kemasan ritel dan bahan pokok dapur.",
+      image: "/images/crops/prod-cooking-oil.jpg",
+    },
+
+    // 2. Toples & Kemasan Makanan
+    {
+      id: "gal-bumbu-dapur",
+      name: "Toples Bumbu Dapur (Garam, Ketumbar, Kaldu Jamur)",
+      category: "Toples & Kemasan Makanan",
+      material: "PET / PP",
+      entity: "CV Asia",
+      description:
+        "Toples bumbu praktis dengan tutup tabur (shaker flip-top) untuk garam, ketumbar, kaldu jamur, dan lada.",
+      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20bumbu%20daour.jpg",
+    },
+    {
+      id: "gal-toples-rempah",
+      name: "Toples Rempah (Kapulaga, Lada Hitam, Cabai, Star Anise)",
+      category: "Toples & Kemasan Makanan",
+      material: "PET",
+      entity: "PT Asia Pramulia Tbk",
+      description:
+        "Toples PET jernih bermulut lebar untuk menyimpan rempah utuh dan bubuk seperti kapulaga, lada hitam, dan cabai.",
+      image: "/images/produk%20galery/foto%20aspra/foto%20produk/181224_Feed%20_toples%20jinten%20copy.jpg",
+    },
+    {
+      id: "gal-toples-bawang",
+      name: "Toples Bumbu Bawang Putih Bubuk 175 ml",
+      category: "Toples & Kemasan Makanan",
+      material: "PET / PP",
+      entity: "PT Asia Pramulia Tbk",
+      description:
+        "Toples silinder 175 ml bertutup merah kedap udara untuk menjaga kesegaran bawang putih bubuk dan rempah giling.",
+      image: "/images/produk%20galery/foto%20aspra/foto%20produk/090525_feed_toples%20tumbar%20175ml%20copy%202.jpg",
+    },
+    {
+      id: "gal-toples-cookies",
+      name: "Toples Kue Kering (Deep Choco Cookies)",
+      category: "Toples & Kemasan Makanan",
+      material: "PET",
+      entity: "PT Asia Pramulia Tbk",
+      description:
+        "Toples PET sejernih kaca dengan tutup lebar untuk kemasan cookies, kue kering musiman, dan pastry.",
+      image: "/images/produk%20galery/foto%20aspra/foto%20produk/111224_cover%20reels_%20pet%20can%20gelas%20350%20copy.jpg",
+    },
+    {
+      id: "gal-toples-pasta",
+      name: "Toples Tinggi Pasta, Kacang & Biskuit",
+      category: "Toples & Kemasan Makanan",
+      material: "PET",
+      entity: "PT Bioplast Unggul",
+      description:
+        "Wadah silinder PET food-contact beragam tinggi untuk spageti/pasta, kacang mete, almond, dan kukis.",
+      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-28%20at%2008.23.05.jpeg",
+    },
+    {
+      id: "gal-toples-modular",
+      name: "Seri Toples Silinder Modular (Kacang & Keripik)",
+      category: "Toples & Kemasan Makanan",
+      material: "PET",
+      entity: "PT Bioplast Unggul",
+      description:
+        "Toples PET bertutup ulir metalik dalam 4 tinggi modular untuk keripik, biji kopi, kacang, dan makanan kering.",
+      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-28%20at%2008.23.04.jpeg",
+    },
+    {
+      id: "gal-toples-popcorn",
+      name: "Toples Jinjing Camilan & Popcorn",
+      category: "Toples & Kemasan Makanan",
+      material: "PET / PP",
+      entity: "PT Bioplast Unggul",
+      description:
+        "Toples transparan berkapasitas besar dengan gagang jinjing praktis untuk popcorn dan camilan keluarga.",
+      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.13.jpeg",
+    },
+
+    // 3. Industri, Kimia & Logistik
+    {
+      id: "gal-jerigen-kimia",
+      name: "Jerigen Bahan Kimia (Anti Foam)",
+      category: "Industri, Kimia & Logistik",
+      material: "HDPE",
+      entity: "CV Asia",
+      description:
+        "Jerigen HDPE biru tugas berat tahan bahan kimia dan mudah ditumpuk untuk cairan Anti Foam serta agrokimia.",
+      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20jerigen.jpg",
+    },
+    {
+      id: "gal-jerigen-minyak",
+      name: "Jerigen Minyak Goreng 18 Liter",
+      category: "Industri, Kimia & Logistik",
+      material: "HDPE",
+      entity: "CV Asia",
+      description:
+        "Jerigen HDPE food-grade berkapasitas 18 liter untuk distribusi minyak goreng curah dan dapur industri F&B.",
+      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20jerigen%2018%20liter.jpg",
+    },
+    {
+      id: "gal-jerigen-seri",
+      name: "Seri Jerigen HDPE Multi-Ukuran",
+      category: "Industri, Kimia & Logistik",
+      material: "HDPE",
+      entity: "PT Bioplast Unggul",
+      description:
+        "Rangkaian jerigen HDPE standar dengan tutup merah segel aman untuk bahan kimia ringan, pangan, dan pelumas.",
+      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.13(2).jpeg",
+    },
+    {
+      id: "gal-botol-hdpe-seri",
+      name: "Seri Botol HDPE Beragam Kapasitas",
+      category: "Industri, Kimia & Logistik",
+      material: "HDPE",
+      entity: "PT Bioplast Unggul",
+      description:
+        "Botol plastik HDPE putih dengan tutup segel merah untuk produk agrokimia, pupuk cair, farmasi, dan industri.",
+      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.13(1).jpeg",
+    },
+    {
+      id: "gal-ember-cat-25kg",
+      name: "Ember Cat (Wall Paint Pail 25 kg)",
+      category: "Industri, Kimia & Logistik",
+      material: "PP / HDPE",
+      entity: "CV Asia",
+      description:
+        "Ember plastik bertutup rapat dan gagang kokoh untuk cat tembok, pelapis arsitektural, dan bahan bangunan.",
+      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20pail%2025%20kg.jpg",
+    },
+    {
+      id: "gal-ember-cat-seri",
+      name: "Seri Ember Cat (Wall Paint Pails 1 kg & 4 kg)",
+      category: "Industri, Kimia & Logistik",
+      material: "PP",
+      entity: "PT Asia Pramulia Tbk",
+      description:
+        "Ember cat multi-kapasitas yang mendukung pencetakan label IML dan penumpukan aman di rak ritel.",
+      image: "/images/produk%20galery/foto%20aspra/foto%20produk/200524_feed_Feed%20Galon%20Eco%204L%20copy.jpg",
+    },
+    {
+      id: "gal-ember-biru",
+      name: "Ember Industri Biru Tugas Berat",
+      category: "Industri, Kimia & Logistik",
+      material: "HDPE / PP",
+      entity: "PT Bioplast Unggul",
+      description:
+        "Pail industri biru tua tahan benturan untuk bahan kimia, pelumas, tinta, serta bahan baku pangan curah.",
+      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.13(3).jpeg",
+    },
+    {
+      id: "gal-palet-plastik",
+      name: "Palet Plastik Tugas Berat",
+      category: "Industri, Kimia & Logistik",
+      material: "HDPE / PP",
+      entity: "CV Asia",
+      description:
+        "Palet plastik injection-moulded siap forklift untuk efisiensi pergudangan, manufaktur, dan logistik ekspor.",
+      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20pallet.jpg",
+    },
+    {
+      id: "gal-keranjang-industri",
+      name: "Keranjang Industri & Perikanan",
+      category: "Industri, Kimia & Logistik",
+      material: "HDPE",
+      entity: "PT Bioplast Unggul",
+      description:
+        "Keranjang krat berventilasi yang dapat ditumpuk untuk logistik pabrik, pertanian, serta perikanan rantai dingin.",
+      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.12.jpeg",
+    },
+    {
+      id: "gal-botol-pump",
+      name: "Botol Pump Amber Kosmetik & Sabun",
+      category: "Industri, Kimia & Logistik",
+      material: "PET",
+      entity: "PT Bioplast Unggul",
+      description:
+        "Botol pump PET berwarna amber elegan untuk produk perawatan kulit, sabun cair, sampo, dan hotel amenities.",
+      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.15.jpeg",
+    },
+
+    // 4. Infrastruktur & Keselamatan Jalan
+    {
+      id: "gal-road-barrier",
+      name: "Road Barrier (Traffic Block)",
+      category: "Infrastruktur & Keselamatan Jalan",
+      material: "HDPE",
+      entity: "CV Asia",
+      description:
+        "Pembatas jalan interlocking blow-moulded berdaya lihat tinggi untuk rekayasa lalu lintas jalan raya dan proyek.",
+      image: "/images/crops/prod-road-barrier.jpg",
+    },
+    {
+      id: "gal-traffic-cone",
+      name: "Traffic Cone Reflektif",
+      category: "Infrastruktur & Keselamatan Jalan",
+      material: "HDPE / PVC",
+      entity: "CV Asia",
+      description:
+        "Kerucut lalu lintas oranye dengan pemberat dasar stabil dan pita reflektif untuk keselamatan jalan dan area kerja.",
+      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20traffic%20cone.jpg",
+    },
+  ] as GalleryProductItem[],
 
   contact: {
     company: "Asia Group",
