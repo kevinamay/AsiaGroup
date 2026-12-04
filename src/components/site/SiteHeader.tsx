@@ -102,11 +102,6 @@ export function SiteHeader() {
         {/* Spacer on mobile/tablet */}
         <div className="flex-1 lg:hidden" />
 
-        {/* Right Info Cell (matches reference bordered right-middle block) */}
-        <div className="hidden sm:flex items-center px-5 lg:px-7 border-l border-[#D8D3C8] font-mono text-[11px] uppercase tracking-[0.18em] text-slate-700 shrink-0">
-          SEJAK 1962
-        </div>
-
         {/* Far-Right Full-Height Solid CTA Block */}
         <a
           href="#kontak"
