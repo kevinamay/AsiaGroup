@@ -15,40 +15,19 @@ import {
   Send,
   Truck,
 } from "lucide-react";
-import { ASIA_GROUP_DATA } from "@/data/asiaGroupData";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
+import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 
 type InquiryDivision = "Plastic Manufacture" | "Recycling" | "Trading";
 
-const DIVISION_OPTIONS: {
-  value: InquiryDivision;
-  label: string;
-  summary: string;
-  icon: typeof Factory;
-}[] = [
-  {
-    value: "Plastic Manufacture",
-    label: "Plastic Manufacture",
-    summary:
-      "Kemasan F&B (botol, galon PET, toples), jerigen, ember cat, palet plastik, dan custom.",
-    icon: Factory,
-  },
-  {
-    value: "Recycling",
-    label: "Recycling",
-    summary:
-      "Pasokan bahan baku daur ulang PET, HDPE, dan PP untuk manufaktur domestik & ekspor.",
-    icon: Recycle,
-  },
-  {
-    value: "Trading",
-    label: "Trading",
-    summary:
-      "Distribusi resin polimer (PE, PP, PET, ABS), mesin PET blow-molding, & geosintetik.",
-    icon: Truck,
-  },
-];
+const DIVISION_ICONS: Record<InquiryDivision, typeof Factory> = {
+  "Plastic Manufacture": Factory,
+  Recycling: Recycle,
+  Trading: Truck,
+};
 
 const GOOGLE_MAPS_EMBED_URL =
   "https://maps.google.com/maps?q=Jalan+Rungkut+Industri+III%2F52,+Surabaya,+Jawa+Timur+60293,+Indonesia&t=&z=16&ie=UTF8&iwloc=&output=embed";
@@ -57,6 +36,10 @@ const GOOGLE_MAPS_LINK =
   "https://www.google.com/maps/search/?api=1&query=Jalan+Rungkut+Industri+III%2F52,+Surabaya,+Jawa+Timur+60293,+Indonesia";
 
 export function ContactPageView() {
+  const { locale } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].contact;
+  const data = getLocalizedAsiaGroupData(locale);
+
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [contactInfo, setContactInfo] = useState("");
@@ -65,19 +48,22 @@ export function ContactPageView() {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  const activeDivisionOption =
+    t.divisions.find((d) => d.value === division) ?? t.divisions[0];
+
   const mailtoHref = (() => {
     const subject = encodeURIComponent(
-      `[Inquiry ${division}] ${company || "Calon Mitra"} — ${name || "Kontak Web"}`
+      `[Inquiry ${activeDivisionOption.label}] ${company || t.defaultCompany} — ${name || t.defaultContact}`
     );
     const body = encodeURIComponent(
-      `Halo Tim Asia Group (${division}),\n\n` +
-        `Nama: ${name}\n` +
-        `Perusahaan: ${company}\n` +
-        `Email / Telepon: ${contactInfo}\n` +
-        `Divisi Tujuan: ${division}\n\n` +
-        `Pesan:\n${message}\n`
+      `${t.emailGreetingPrefix} (${activeDivisionOption.label}),\n\n` +
+        `${t.emailFields.name}: ${name}\n` +
+        `${t.emailFields.company}: ${company}\n` +
+        `${t.emailFields.contact}: ${contactInfo}\n` +
+        `${t.emailFields.division}: ${activeDivisionOption.label}\n\n` +
+        `${t.emailFields.message}:\n${message}\n`
     );
-    return `mailto:${ASIA_GROUP_DATA.contact.email}?subject=${subject}&body=${body}`;
+    return `mailto:${data.contact.email}?subject=${subject}&body=${body}`;
   })();
 
   const handleReset = () => {
@@ -96,13 +82,13 @@ export function ContactPageView() {
 
         <section className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 pb-10 text-center space-y-4">
           <span className="inline-flex rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-4 py-1.5 text-xs font-medium shadow-xs">
-            Hubungi Kami · Kantor Pusat Surabaya
+            {t.badge}
           </span>
           <h1 className="font-serif text-4xl sm:text-5xl text-[#0F3460]">
-            Terhubung Bersama Tim Asia Group
+            {t.h1}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            {ASIA_GROUP_DATA.contact.commitment}
+            {data.contact.commitment}
           </p>
         </section>
       </div>
@@ -114,10 +100,10 @@ export function ContactPageView() {
             <div className="bg-white rounded-3xl border border-[#EAE4D7] p-7 shadow-[0_6px_28px_rgba(15,52,96,0.04)] space-y-4 text-sm text-slate-600">
               <div>
                 <div className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-                  Informasi Kontak Resmi
+                  {t.officialTag}
                 </div>
                 <h2 className="font-serif text-2xl text-[#0F3460] mt-1">
-                  {ASIA_GROUP_DATA.contact.company}
+                  {data.contact.company}
                 </h2>
               </div>
 
@@ -125,44 +111,42 @@ export function ContactPageView() {
                 <div className="flex items-start gap-3">
                   <MapPin className="h-4 w-4 text-[#2563EB] mt-1 shrink-0" />
                   <span>
-                    {ASIA_GROUP_DATA.contact.company},{" "}
-                    {ASIA_GROUP_DATA.contact.address}
+                    {data.contact.company}, {data.contact.address}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Phone className="h-4 w-4 text-[#2563EB] shrink-0" />
                   <a
-                    href={`tel:${ASIA_GROUP_DATA.contact.phone.replace(
-                      /\s+/g,
-                      ""
-                    )}`}
+                    href={`tel:${data.contact.phone.replace(/\s+/g, "")}`}
                     className="hover:text-[#2563EB]"
                   >
-                    Telepon: {ASIA_GROUP_DATA.contact.phone}
+                    {t.phoneLabel} {data.contact.phone}
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
                   <Printer className="h-4 w-4 text-[#2563EB] shrink-0" />
-                  <span>Faks: {ASIA_GROUP_DATA.contact.fax}</span>
+                  <span>
+                    {t.faxLabel} {data.contact.fax}
+                  </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="h-4 w-4 text-[#2563EB] shrink-0" />
                   <a
-                    href={`mailto:${ASIA_GROUP_DATA.contact.email}`}
+                    href={`mailto:${data.contact.email}`}
                     className="hover:text-[#2563EB] underline decoration-[#DCE6F2]"
                   >
-                    {ASIA_GROUP_DATA.contact.email}
+                    {data.contact.email}
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
                   <Globe2 className="h-4 w-4 text-[#2563EB] shrink-0" />
                   <a
-                    href={`https://${ASIA_GROUP_DATA.contact.website}`}
+                    href={`https://${data.contact.website}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 hover:text-[#2563EB]"
                   >
-                    {ASIA_GROUP_DATA.contact.website}
+                    {data.contact.website}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
@@ -172,7 +156,7 @@ export function ContactPageView() {
             <div className="group bg-white rounded-3xl border border-[#EAE4D7] overflow-hidden shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
               <div className="px-6 py-3.5 bg-[#FBF9F5] border-b border-[#EAE4D7] flex items-center justify-between text-xs">
                 <span className="font-semibold text-[#0F3460]">
-                  Jalan Rungkut Industri III/52, Surabaya
+                  {t.mapTitle}
                 </span>
                 <a
                   href={GOOGLE_MAPS_LINK}
@@ -180,11 +164,11 @@ export function ContactPageView() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-[#2563EB] hover:underline"
                 >
-                  Buka Maps <ExternalLink className="h-3 w-3" />
+                  {t.openMaps} <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
               <iframe
-                title="Peta Lokasi Asia Group - Jalan Rungkut Industri III/52, Surabaya"
+                title={t.mapAria}
                 src={GOOGLE_MAPS_EMBED_URL}
                 className="w-full h-64 border-0 grayscale group-hover:grayscale-0 transition-all duration-500"
                 loading="lazy"
@@ -198,10 +182,10 @@ export function ContactPageView() {
           <div className="lg:col-span-7 bg-white rounded-3xl border border-[#EAE4D7] p-7 sm:p-10 shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
             <div className="pb-5 border-b border-[#F0EAE0] mb-6">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-                Formulir Inquiry B2B
+                {t.formTag}
               </span>
               <h2 className="font-serif text-3xl text-[#0F3460] mt-1">
-                Kirim Permintaan Penawaran atau Konsultasi
+                {t.formHeading}
               </h2>
             </div>
 
@@ -211,25 +195,27 @@ export function ContactPageView() {
                   <CheckCircle2 className="h-6 w-6 text-[#2563EB] shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-serif text-2xl text-[#0F3460]">
-                      Ringkasan Inquiry Siap Dikirim
+                      {t.submittedTitle}
                     </h3>
                     <p className="text-sm text-slate-600 mt-1">
-                      Terima kasih, <strong>{name}</strong> ({company}).
-                      Permintaan Anda untuk divisi <strong>{division}</strong>{" "}
-                      sudah siap diteruskan ke email resmi Asia Group.
+                      {t.submittedThanksPrefix} <strong>{name}</strong> (
+                      {company}){t.submittedThanksMid}{" "}
+                      <strong>{activeDivisionOption.label}</strong>{" "}
+                      {t.submittedThanksSuffix}
                     </p>
                   </div>
                 </div>
 
                 <div className="rounded-2xl bg-white border border-[#DCE6F2] p-4 text-xs text-slate-600 space-y-1.5">
                   <div>
-                    <strong>Divisi:</strong> {division}
+                    <strong>{t.summaryDivLabel}</strong>{" "}
+                    {activeDivisionOption.label}
                   </div>
                   <div>
-                    <strong>Kontak:</strong> {contactInfo}
+                    <strong>{t.summaryContactLabel}</strong> {contactInfo}
                   </div>
                   <div>
-                    <strong>Pesan:</strong> {message}
+                    <strong>{t.summaryMessageLabel}</strong> {message}
                   </div>
                 </div>
 
@@ -239,14 +225,14 @@ export function ContactPageView() {
                     className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#0F3460] transition"
                   >
                     <Mail className="h-4 w-4" />
-                    Kirim via Email ({ASIA_GROUP_DATA.contact.email})
+                    {t.sendEmailBtn} ({data.contact.email})
                   </a>
                   <button
                     type="button"
                     onClick={handleReset}
                     className="rounded-full bg-white border border-[#EAE4D7] px-5 py-2.5 text-xs font-medium hover:border-[#93C5FD] cursor-pointer"
                   >
-                    Buat Inquiry Baru
+                    {t.newInquiryBtn}
                   </button>
                 </div>
               </div>
@@ -264,7 +250,7 @@ export function ContactPageView() {
                       htmlFor="inquiry-name"
                       className="block text-xs font-semibold text-[#0F3460] mb-1.5"
                     >
-                      Nama Lengkap *
+                      {t.nameLabel}
                     </label>
                     <input
                       id="inquiry-name"
@@ -272,7 +258,7 @@ export function ContactPageView() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Contoh: Budi Santoso"
+                      placeholder={t.namePlaceholder}
                       className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
@@ -281,7 +267,7 @@ export function ContactPageView() {
                       htmlFor="inquiry-company"
                       className="block text-xs font-semibold text-[#0F3460] mb-1.5"
                     >
-                      Nama Perusahaan *
+                      {t.companyLabel}
                     </label>
                     <input
                       id="inquiry-company"
@@ -289,7 +275,7 @@ export function ContactPageView() {
                       required
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="Contoh: PT Maju Sejahtera"
+                      placeholder={t.companyPlaceholder}
                       className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
@@ -300,7 +286,7 @@ export function ContactPageView() {
                     htmlFor="inquiry-contact"
                     className="block text-xs font-semibold text-[#0F3460] mb-1.5"
                   >
-                    Email / Telepon *
+                    {t.contactLabel}
                   </label>
                   <input
                     id="inquiry-contact"
@@ -308,7 +294,7 @@ export function ContactPageView() {
                     required
                     value={contactInfo}
                     onChange={(e) => setContactInfo(e.target.value)}
-                    placeholder="Contoh: procurement@perusahaan.co.id / 0812-xxxx-xxxx"
+                    placeholder={t.contactPlaceholder}
                     className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
@@ -318,7 +304,7 @@ export function ContactPageView() {
                     htmlFor="inquiry-division"
                     className="block text-xs font-semibold text-[#0F3460] mb-1.5"
                   >
-                    Pilihan Divisi Tujuan *
+                    {t.divisionLabel}
                   </label>
                   <select
                     id="inquiry-division"
@@ -328,7 +314,7 @@ export function ContactPageView() {
                     }
                     className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB] mb-3"
                   >
-                    {DIVISION_OPTIONS.map((opt) => (
+                    {t.divisions.map((opt) => (
                       <option key={opt.value} value={opt.value}>
                         {opt.label}
                       </option>
@@ -336,8 +322,8 @@ export function ContactPageView() {
                   </select>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {DIVISION_OPTIONS.map((opt) => {
-                      const Icon = opt.icon;
+                    {t.divisions.map((opt) => {
+                      const Icon = DIVISION_ICONS[opt.value];
                       const selected = division === opt.value;
                       return (
                         <button
@@ -368,7 +354,7 @@ export function ContactPageView() {
                     htmlFor="inquiry-message"
                     className="block text-xs font-semibold text-[#0F3460] mb-1.5"
                   >
-                    Pesan / Kebutuhan Proyek *
+                    {t.messageLabel}
                   </label>
                   <textarea
                     id="inquiry-message"
@@ -376,7 +362,7 @@ export function ContactPageView() {
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tuliskan jenis kemasan/produk, estimasi volume, material (PET/HDPE/PP), atau pertanyaan kerja sama..."
+                    placeholder={t.messagePlaceholder}
                     className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
@@ -386,7 +372,7 @@ export function ContactPageView() {
                   className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] text-white px-7 py-3 text-sm font-medium hover:bg-[#2563EB] transition cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
-                  Kirim Inquiry
+                  {t.submitBtn}
                 </button>
               </form>
             )}

@@ -8,71 +8,37 @@ import {
   X,
   ZoomIn,
 } from "lucide-react";
-import {
-  ASIA_GROUP_DATA,
-  GalleryProductCategory,
-  GalleryProductItem,
-} from "@/data/asiaGroupData";
+import { GalleryProductCategory } from "@/data/asiaGroupData";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
+import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 
 type CategoryFilter = "Semua" | GalleryProductCategory;
 
-const GALLERY_CATEGORIES: {
-  key: CategoryFilter;
-  label: string;
-  description: string;
-}[] = [
-  {
-    key: "Semua",
-    label: "Semua Kategori",
-    description: "Seluruh portofolio kemasan, industri, dan keselamatan jalan",
-  },
-  {
-    key: "Kemasan Minuman & F&B",
-    label: "Kemasan Minuman & F&B",
-    description:
-      "Galon air mineral PET, botol minuman segar/jus/kopi/susu kedelai/es doger, botol minyak goreng.",
-  },
-  {
-    key: "Toples & Kemasan Makanan",
-    label: "Toples & Kemasan Makanan",
-    description:
-      "Toples bumbu (garam, ketumbar, kaldu jamur, lada, cabai, kapulaga, bawang putih), cookies, kacang, dan pasta.",
-  },
-  {
-    key: "Industri, Kimia & Logistik",
-    label: "Industri, Kimia & Logistik",
-    description:
-      "Jeriken bahan kimia (Anti Foam), jeriken minyak goreng, ember cat (wall paint pails), palet plastik, dan keranjang industri.",
-  },
-  {
-    key: "Infrastruktur & Keselamatan Jalan",
-    label: "Infrastruktur & Keselamatan Jalan",
-    description: "Road barrier (traffic block) dan traffic cone.",
-  },
-];
-
 export function ProductsPageView() {
+  const { locale } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].products;
+  const data = getLocalizedAsiaGroupData(locale);
+
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("Semua");
   const [query, setQuery] = useState("");
-  const [lightboxItem, setLightboxItem] = useState<GalleryProductItem | null>(
-    null
-  );
+  const [lightboxItemId, setLightboxItemId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!lightboxItem) return;
+    if (!lightboxItemId) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setLightboxItem(null);
+        setLightboxItemId(null);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxItem]);
+  }, [lightboxItemId]);
 
   const filteredProducts = useMemo(() => {
-    return ASIA_GROUP_DATA.galleryProducts.filter((p) => {
+    return data.galleryProducts.filter((p) => {
       if (activeCategory !== "Semua" && p.category !== activeCategory) {
         return false;
       }
@@ -83,16 +49,18 @@ export function ProductsPageView() {
           p.description.toLowerCase().includes(q) ||
           p.material.toLowerCase().includes(q) ||
           p.entity.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q)
+          p.categoryLabel.toLowerCase().includes(q)
         );
       }
       return true;
     });
-  }, [activeCategory, query]);
+  }, [data.galleryProducts, activeCategory, query]);
 
-  const activeCategoryMeta = GALLERY_CATEGORIES.find(
-    (c) => c.key === activeCategory
-  );
+  const lightboxItem = lightboxItemId
+    ? (data.galleryProducts.find((p) => p.id === lightboxItemId) ?? null)
+    : null;
+
+  const activeCategoryMeta = t.categories.find((c) => c.key === activeCategory);
 
   return (
     <div className="min-h-screen bg-[#FBF9F5] text-[#0F3460] flex flex-col">
@@ -101,15 +69,13 @@ export function ProductsPageView() {
 
         <section className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 pb-10 text-center space-y-5">
           <span className="inline-flex rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-4 py-1.5 text-xs font-medium shadow-xs">
-            Galeri Produk · {ASIA_GROUP_DATA.galleryProducts.length} Item
+            {t.badgePrefix} {data.galleryProducts.length} {t.badgeSuffix}
           </span>
           <h1 className="font-serif text-4xl sm:text-5xl text-[#0F3460]">
-            Portofolio Produk Asia Group
+            {t.h1}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Dokumentasi resmi kemasan minuman &amp; F&amp;B, toples bumbu dan
-            makanan, wadah kimia &amp; logistik industri, hingga perlengkapan
-            keselamatan jalan.
+            {t.subtitle}
           </p>
 
           <div className="relative max-w-md mx-auto">
@@ -118,17 +84,17 @@ export function ProductsPageView() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Cari produk (galon, toples bumbu, palet)..."
+              placeholder={t.searchPlaceholder}
               className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
           <div className="flex flex-wrap justify-center gap-2 pt-1">
-            {GALLERY_CATEGORIES.map((category) => {
+            {t.categories.map((category) => {
               const count =
                 category.key === "Semua"
-                  ? ASIA_GROUP_DATA.galleryProducts.length
-                  : ASIA_GROUP_DATA.galleryProducts.filter(
+                  ? data.galleryProducts.length
+                  : data.galleryProducts.filter(
                       (p) => p.category === category.key
                     ).length;
               return (
@@ -160,21 +126,21 @@ export function ProductsPageView() {
               {activeCategoryMeta.description}
             </span>
             <span className="font-semibold text-[#2563EB]">
-              Menampilkan {filteredProducts.length} item
+              {t.showingPrefix} {filteredProducts.length} {t.showingSuffix}
             </span>
           </div>
         )}
 
         {filteredProducts.length === 0 ? (
           <div className="bg-white rounded-3xl border border-[#EAE4D7] p-12 text-center text-sm text-slate-500">
-            Tidak ada produk yang cocok dengan pencarian &ldquo;{query}&rdquo;.
+            {t.emptyPrefix} &ldquo;{query}&rdquo;.
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {filteredProducts.map((prod) => (
               <figure
                 key={prod.id}
-                onClick={() => setLightboxItem(prod)}
+                onClick={() => setLightboxItemId(prod.id)}
                 className="bg-white rounded-3xl border border-[#EAE4D7] p-3 hover:border-[#93C5FD] hover:shadow-md transition cursor-pointer flex flex-col justify-between group"
               >
                 <div>
@@ -193,7 +159,7 @@ export function ProductsPageView() {
                   </div>
                   <figcaption className="p-2.5 pt-3">
                     <span className="text-[10px] font-semibold text-[#2563EB]">
-                      {prod.category}
+                      {prod.categoryLabel}
                     </span>
                     <h3 className="font-serif text-base text-[#0F3460] mt-0.5">
                       {prod.name}
@@ -218,8 +184,8 @@ export function ProductsPageView() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Foto produk ${lightboxItem.name}`}
-          onClick={() => setLightboxItem(null)}
+          aria-label={lightboxItem.name}
+          onClick={() => setLightboxItemId(null)}
           className="fixed inset-0 z-50 bg-[#0F3460]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
         >
           <div
@@ -229,7 +195,7 @@ export function ProductsPageView() {
             <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#EAE4D7] bg-[#FBF9F5]">
               <div className="min-w-0">
                 <div className="text-xs font-medium text-[#2563EB]">
-                  {lightboxItem.category} · {lightboxItem.material}
+                  {lightboxItem.categoryLabel} · {lightboxItem.material}
                 </div>
                 <h3 className="font-serif text-lg sm:text-xl text-[#0F3460] truncate">
                   {lightboxItem.name}
@@ -237,8 +203,8 @@ export function ProductsPageView() {
               </div>
               <button
                 type="button"
-                onClick={() => setLightboxItem(null)}
-                aria-label="Tutup foto produk"
+                onClick={() => setLightboxItemId(null)}
+                aria-label={`${t.closeAriaPrefix} ${lightboxItem.name}`}
                 className="p-2 rounded-full border border-[#DCE6F2] bg-white text-[#0F3460] hover:bg-[#EFF6FF] transition cursor-pointer shrink-0"
               >
                 <X className="h-5 w-5" />
@@ -257,7 +223,7 @@ export function ProductsPageView() {
               <div>
                 <p className="text-slate-700">{lightboxItem.description}</p>
                 <p className="text-[11px] text-slate-500 mt-0.5">
-                  Diproduksi oleh: <strong>{lightboxItem.entity}</strong>
+                  {t.producedBy} <strong>{lightboxItem.entity}</strong>
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -272,12 +238,12 @@ export function ProductsPageView() {
                         (idx - 1 + filteredProducts.length) %
                           filteredProducts.length
                       ];
-                    if (prev) setLightboxItem(prev);
+                    if (prev) setLightboxItemId(prev.id);
                   }}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#DCE6F2] hover:bg-[#EFF6FF] text-[#0F3460] font-medium cursor-pointer"
                 >
                   <ChevronLeft className="h-4 w-4" />
-                  Sebelumnya
+                  {t.prevBtn}
                 </button>
                 <button
                   type="button"
@@ -287,11 +253,11 @@ export function ProductsPageView() {
                     );
                     const next =
                       filteredProducts[(idx + 1) % filteredProducts.length];
-                    if (next) setLightboxItem(next);
+                    if (next) setLightboxItemId(next.id);
                   }}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#DCE6F2] hover:bg-[#EFF6FF] text-[#0F3460] font-medium cursor-pointer"
                 >
-                  Berikutnya
+                  {t.nextBtn}
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>

@@ -2,53 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
-
-interface FacilitySlide {
-  image: string;
-  title: string;
-  location: string;
-  objectPositionClass?: string;
-}
-
-const FACILITY_SLIDES: FacilitySlide[] = [
-  {
-    image: "/images/hero-building-hq.jpg",
-    title: "Kantor Pusat Asia Group & CV Asia",
-    location: "Kawasan Industri SIER, Surabaya",
-    objectPositionClass: "object-top",
-  },
-  {
-    image: "/images/foto/gn%20gangsir.jpg",
-    title: "Fasilitas Daur Ulang 15 Ha — PT Asia Plastik",
-    location: "Gunung Gangsir, Pasuruan",
-    objectPositionClass: "object-center",
-  },
-  {
-    image: "/images/crops/div-aspra.jpg",
-    title: "Fasilitas Manufaktur PT Asia Pramulia Tbk (ASPRA)",
-    location: "Sidoarjo & Pasuruan, Jawa Timur",
-    objectPositionClass: "object-center",
-  },
-  {
-    image: "/images/foto/siaplast.jpg",
-    title: "Distribusi & Armada PT Sinergi Abadi Plastik",
-    location: "Siaplast · Jaringan B2B Nasional",
-    objectPositionClass: "object-center",
-  },
-  {
-    image: "/images/web/heritage-sidodadi-1962.jpg",
-    title: "Cikal Bakal Asia Plastik (Berdiri 1962)",
-    location: "Jl. Sidodadi No. 144, Surabaya",
-    objectPositionClass: "object-center",
-  },
-];
+import { useLanguage } from "@/i18n/LanguageContext";
+import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
 
 export function HeroFacilityCarousel() {
+  const { locale } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].heroCarousel;
+  const slides = t.slides;
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
-  const total = FACILITY_SLIDES.length;
+  const total = slides.length;
 
   const goPrev = () => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
@@ -66,7 +32,7 @@ export function HeroFacilityCarousel() {
     return () => window.clearInterval(timer);
   }, [isPaused, total]);
 
-  const currentSlide = FACILITY_SLIDES[activeIndex] ?? FACILITY_SLIDES[0];
+  const currentSlide = slides[activeIndex] ?? slides[0];
 
   return (
     <div
@@ -89,7 +55,7 @@ export function HeroFacilityCarousel() {
         className="flex h-full transition-transform duration-700 ease-out"
         style={{ transform: `translateX(-${activeIndex * 100}%)` }}
       >
-        {FACILITY_SLIDES.map((slide) => (
+        {slides.map((slide) => (
           <div key={slide.image} className="w-full h-full shrink-0 relative">
             <img
               src={slide.image}
@@ -122,7 +88,7 @@ export function HeroFacilityCarousel() {
       <button
         type="button"
         onClick={goPrev}
-        aria-label="Foto fasilitas sebelumnya"
+        aria-label={t.prevAria}
         className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white/90 backdrop-blur-md border border-[#DCE6F2] text-[#0F3460] hover:bg-[#2563EB] hover:text-white hover:border-[#2563EB] transition shadow-md flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
       >
         <ChevronLeft className="h-5 w-5" />
@@ -131,7 +97,7 @@ export function HeroFacilityCarousel() {
       <button
         type="button"
         onClick={goNext}
-        aria-label="Foto fasilitas berikutnya"
+        aria-label={t.nextAria}
         className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white/90 backdrop-blur-md border border-[#DCE6F2] text-[#0F3460] hover:bg-[#2563EB] hover:text-white hover:border-[#2563EB] transition shadow-md flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
       >
         <ChevronRight className="h-5 w-5" />

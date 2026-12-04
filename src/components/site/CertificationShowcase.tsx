@@ -12,7 +12,10 @@ import {
   X,
   ZoomIn,
 } from "lucide-react";
-import { ASIA_GROUP_DATA, CertificationItem } from "@/data/asiaGroupData";
+import { CertificationItem } from "@/data/asiaGroupData";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
+import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
 
 interface CertificationShowcaseProps {
   showDetailsBox?: boolean;
@@ -23,38 +26,42 @@ export function CertificationShowcase({
   showDetailsBox = true,
   showDetailedCards = false,
 }: CertificationShowcaseProps) {
+  const { locale } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].certShowcase;
+  const certifications = getLocalizedAsiaGroupData(locale).certifications;
+
   const [selectedCertId, setSelectedCertId] = useState<string | null>(
-    showDetailsBox ? ASIA_GROUP_DATA.certifications[0].id : null
+    showDetailsBox ? certifications[0].id : null
   );
-  const [lightboxCert, setLightboxCert] = useState<CertificationItem | null>(
-    null
-  );
+  const [lightboxCertId, setLightboxCertId] = useState<string | null>(null);
 
   const selectedCert =
-    ASIA_GROUP_DATA.certifications.find((c) => c.id === selectedCertId) ??
-    ASIA_GROUP_DATA.certifications[0];
+    certifications.find((c) => c.id === selectedCertId) ?? certifications[0];
+  const lightboxCert: CertificationItem | null = lightboxCertId
+    ? (certifications.find((c) => c.id === lightboxCertId) ?? null)
+    : null;
 
   useEffect(() => {
-    if (!lightboxCert) return;
+    if (!lightboxCertId) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setLightboxCert(null);
+        setLightboxCertId(null);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxCert]);
+  }, [lightboxCertId]);
 
   return (
     <div>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-        {ASIA_GROUP_DATA.certifications.map((cert) => (
+        {certifications.map((cert) => (
           <button
             key={cert.id}
             type="button"
             onClick={() => {
               setSelectedCertId(cert.id);
-              setLightboxCert(cert);
+              setLightboxCertId(cert.id);
             }}
             className={`group text-left bg-[#FBF9F5] rounded-2xl border p-3 transition cursor-pointer ${
               (showDetailsBox && selectedCertId === cert.id) ||
@@ -105,11 +112,11 @@ export function CertificationShowcase({
               </span>
               <button
                 type="button"
-                onClick={() => setLightboxCert(selectedCert)}
+                onClick={() => setLightboxCertId(selectedCert.id)}
                 className="inline-flex items-center gap-1.5 rounded-full text-xs font-semibold bg-[#0F3460] text-white px-4 py-1.5 hover:bg-[#2563EB] transition cursor-pointer"
               >
                 <ZoomIn className="h-3.5 w-3.5" />
-                Lihat Penuh
+                {t.viewFull}
               </button>
             </div>
           </div>
@@ -119,7 +126,7 @@ export function CertificationShowcase({
 
       {showDetailedCards && (
         <div className="mt-8 space-y-5">
-          {ASIA_GROUP_DATA.certifications.map((cert, index) => (
+          {certifications.map((cert, index) => (
             <div
               key={`detail-${cert.id}`}
               className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] hover:border-[#93C5FD] transition grid grid-cols-1 lg:grid-cols-12 overflow-hidden"
@@ -128,7 +135,7 @@ export function CertificationShowcase({
                 type="button"
                 onClick={() => {
                   setSelectedCertId(cert.id);
-                  setLightboxCert(cert);
+                  setLightboxCertId(cert.id);
                 }}
                 className="lg:col-span-3 p-5 bg-[#EFF6FF]/50 border-b lg:border-b-0 lg:border-r border-[#EAE4D7] flex items-center justify-center group cursor-pointer relative"
               >
@@ -139,7 +146,7 @@ export function CertificationShowcase({
                 />
                 <span className="absolute bottom-4 right-4 inline-flex items-center gap-1 rounded-full bg-[#0F3460]/90 text-white text-[10px] font-medium px-3 py-1 group-hover:bg-[#2563EB] transition">
                   <ZoomIn className="h-3 w-3" />
-                  Perbesar
+                  {t.zoomIn}
                 </span>
               </button>
 
@@ -184,7 +191,7 @@ export function CertificationShowcase({
                     <Building2 className="h-3.5 w-3.5 text-[#2563EB] mt-0.5 shrink-0" />
                     <div>
                       <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                        Pemegang &amp; Penerbit
+                        {t.holderIssuerLabel}
                       </div>
                       <div className="font-semibold text-[#0F3460]">
                         {cert.holder}
@@ -199,13 +206,21 @@ export function CertificationShowcase({
                     <Calendar className="h-3.5 w-3.5 text-[#2563EB] mt-0.5 shrink-0" />
                     <div>
                       <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                        Masa Berlaku
+                        {t.validityLabel}
                       </div>
-                      {cert.initialDate && <div>Awal: {cert.initialDate}</div>}
-                      {cert.issuedDate && <div>Terbit: {cert.issuedDate}</div>}
+                      {cert.initialDate && (
+                        <div>
+                          {t.initialPrefix} {cert.initialDate}
+                        </div>
+                      )}
+                      {cert.issuedDate && (
+                        <div>
+                          {t.issuedPrefix} {cert.issuedDate}
+                        </div>
+                      )}
                       {cert.validUntil && (
                         <div className="font-semibold text-[#0F3460]">
-                          Hingga: {cert.validUntil}
+                          {t.untilPrefix} {cert.validUntil}
                         </div>
                       )}
                     </div>
@@ -216,7 +231,7 @@ export function CertificationShowcase({
                       <MapPin className="h-3.5 w-3.5 text-[#2563EB] mt-0.5 shrink-0" />
                       <div>
                         <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                          Lokasi Tercakup
+                          {t.locationLabel}
                         </div>
                         <div className="text-[11px] text-slate-600 leading-snug">
                           {cert.address}
@@ -235,8 +250,8 @@ export function CertificationShowcase({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Pratinjau penuh ${lightboxCert.name}`}
-          onClick={() => setLightboxCert(null)}
+          aria-label={lightboxCert.name}
+          onClick={() => setLightboxCertId(null)}
           className="fixed inset-0 z-50 bg-[#0F3460]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
         >
           <div
@@ -254,8 +269,8 @@ export function CertificationShowcase({
               </div>
               <button
                 type="button"
-                onClick={() => setLightboxCert(null)}
-                aria-label="Tutup pratinjau sertifikat"
+                onClick={() => setLightboxCertId(null)}
+                aria-label={t.closeAria}
                 className="p-2 rounded-full border border-[#DCE6F2] bg-white text-[#0F3460] hover:bg-[#EFF6FF] transition cursor-pointer shrink-0"
               >
                 <X className="h-5 w-5" />
@@ -272,44 +287,42 @@ export function CertificationShowcase({
 
             <div className="flex items-center justify-between gap-4 px-6 py-3.5 border-t border-[#EAE4D7] bg-white text-xs text-slate-600">
               <span className="truncate">
-                Diterbitkan oleh: <strong>{lightboxCert.issuer}</strong>
+                {t.issuedBy} <strong>{lightboxCert.issuer}</strong>
               </span>
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => {
-                    const idx = ASIA_GROUP_DATA.certifications.findIndex(
+                    const idx = certifications.findIndex(
                       (c) => c.id === lightboxCert.id
                     );
                     const prev =
-                      ASIA_GROUP_DATA.certifications[
-                        (idx - 1 + ASIA_GROUP_DATA.certifications.length) %
-                          ASIA_GROUP_DATA.certifications.length
+                      certifications[
+                        (idx - 1 + certifications.length) %
+                          certifications.length
                       ];
                     setSelectedCertId(prev.id);
-                    setLightboxCert(prev);
+                    setLightboxCertId(prev.id);
                   }}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#DCE6F2] hover:bg-[#EFF6FF] text-[#0F3460] font-medium cursor-pointer"
                 >
                   <ChevronLeft className="h-4 w-4" />
-                  Sebelumnya
+                  {t.prevBtn}
                 </button>
                 <button
                   type="button"
                   onClick={() => {
-                    const idx = ASIA_GROUP_DATA.certifications.findIndex(
+                    const idx = certifications.findIndex(
                       (c) => c.id === lightboxCert.id
                     );
                     const next =
-                      ASIA_GROUP_DATA.certifications[
-                        (idx + 1) % ASIA_GROUP_DATA.certifications.length
-                      ];
+                      certifications[(idx + 1) % certifications.length];
                     setSelectedCertId(next.id);
-                    setLightboxCert(next);
+                    setLightboxCertId(next.id);
                   }}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#DCE6F2] hover:bg-[#EFF6FF] text-[#0F3460] font-medium cursor-pointer"
                 >
-                  Berikutnya
+                  {t.nextBtn}
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
