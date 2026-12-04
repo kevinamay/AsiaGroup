@@ -40,11 +40,29 @@ export interface CsrInitiative {
 export interface CertificationItem {
   id: string;
   name: string;
+  englishTitle?: string;
   issuer: string;
   holder: string;
   identifier: string;
+  initialDate?: string;
+  issuedDate?: string;
+  validUntil?: string;
+  address?: string;
   scope: string;
+  highlights?: string[];
   image: string;
+}
+
+export type CustomerLogoSector =
+  | "F&B & Konsumsi"
+  | "Kosmetik & Farmasi"
+  | "Kimia, Agrokimia & Cat"
+  | "Manufaktur & Institusi";
+
+export interface CustomerLogoItem {
+  name: string;
+  image: string;
+  sector: CustomerLogoSector;
 }
 
 export interface ProductItem {
@@ -561,7 +579,7 @@ export const ASIA_GROUP_DATA = {
     "AIM Biscuits",
     "PT Tunas Baru Lampung",
     "SIMP",
-    "PT Pomal Eka Mandiri",
+    "PT Pomal Beka Mandiri",
     "MAK",
     "PIM Pharmaceuticals",
     "Nippon Paint",
@@ -589,97 +607,307 @@ export const ASIA_GROUP_DATA = {
   customersGridImage: "/images/crops/customers-grid.jpg",
 
   customerLogos: [
-    { name: "MS Glow Skincare", image: "/images/logo/ms-glow.webp" },
-    { name: "Sinarmas Agribusiness & Food", image: "/images/logo/sinarmas.webp" },
-    { name: "Petrokimia Kayaku", image: "/images/logo/petrokimia.webp" },
-    { name: "Kelaya Hair Treatment", image: "/images/logo/kelaya.webp" },
-    { name: "Additon", image: "/images/logo/additon.webp" },
-    { name: "Wilmar", image: "/images/logo/wilmar.webp" },
-    { name: "PT Megasurya Mas", image: "/images/logo/megasurya.webp" },
-    { name: "PT Multi Sarana Indotani", image: "/images/logo/multi-sarana.webp" },
-    { name: "Greenfields", image: "/images/logo/greenfields.webp" },
-    { name: "Indana", image: "/images/logo/indana.webp" },
-    { name: "PT Indo Acidatama Tbk", image: "/images/logo/indo-acidatama.webp" },
-    { name: "Kimia Farma", image: "/images/logo/kimia-farma.webp" },
-    { name: "PT Petrosida Gresik", image: "/images/logo/petrosida.webp" },
-    { name: "Tjiwi Kimia Paper Products", image: "/images/logo/twijikimia.webp" },
-    { name: "AIM Biscuits", image: "/images/logo/aim-biscuits.webp" },
-    { name: "PT Tunas Baru Lampung", image: "/images/logo/tunasbaru.webp" },
-    { name: "SIMP", image: "/images/logo/simp.webp" },
-    { name: "PT Pomal Eka Mandiri", image: "/images/logo/pomal.webp" },
-    { name: "MAK", image: "/images/logo/mak.webp" },
-    { name: "PIM Pharmaceuticals", image: "/images/logo/pim.webp" },
-    { name: "Nippon Paint", image: "/images/logo/nippon-paint.webp" },
-    { name: "PT HM Sampoerna Tbk", image: "/images/logo/sampoerna.webp" },
-    { name: "Orang Tua (OT)", image: "/images/logo/ot.webp" },
-    { name: "Indofood", image: "/images/logo/indofood.webp" },
-    { name: "Ron 88", image: "/images/logo/ron88.webp" },
-    { name: "Cheers", image: "/images/logo/cheers.webp" },
-    { name: "KemenkopUKM", image: "/images/logo/kemenkopukm.webp" },
-    { name: "Rumah Kreatif BUMN", image: "/images/logo/rumah-bumn.webp" },
-    { name: "Pacific Paint", image: "/images/logo/pacific-paint.webp" },
-    { name: "Dua Kelinci", image: "/images/logo/dua-kelinci.webp" },
-    { name: "Purbasari", image: "/images/logo/purbasari.webp" },
-    { name: "Konimex", image: "/images/logo/konimex.webp" },
-    { name: "Faber-Castell", image: "/images/logo/faber-castell.webp" },
-    { name: "Mako", image: "/images/logo/mako.webp" },
-    { name: "Asian Agri", image: "/images/logo/asian-agri.webp" },
-    { name: "Jacobis", image: "/images/logo/jacobis.webp" },
-    { name: "ALP Petro Industry", image: "/images/logo/alp-petro.webp" },
-    { name: "Realfood", image: "/images/logo/realfood.webp" },
-    { name: "Serena", image: "/images/logo/serena.webp" },
-    { name: "Mikatasa", image: "/images/logo/mikatasa.webp" },
-  ],
+    {
+      name: "MS Glow Skincare",
+      image: "/images/logo/ms-glow.webp",
+      sector: "Kosmetik & Farmasi",
+    },
+    {
+      name: "Sinarmas Agribusiness & Food",
+      image: "/images/logo/sinarmas.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "Petrokimia Kayaku",
+      image: "/images/logo/petrokimia.webp",
+      sector: "Kimia, Agrokimia & Cat",
+    },
+    {
+      name: "Kelaya Hair Treatment",
+      image: "/images/logo/kelaya.webp",
+      sector: "Kosmetik & Farmasi",
+    },
+    {
+      name: "Additon",
+      image: "/images/logo/additon.webp",
+      sector: "Kimia, Agrokimia & Cat",
+    },
+    {
+      name: "Wilmar",
+      image: "/images/logo/wilmar.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "PT Megasurya Mas",
+      image: "/images/logo/megasurya.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "PT Multi Sarana Indotani",
+      image: "/images/logo/multi-sarana.webp",
+      sector: "Kimia, Agrokimia & Cat",
+    },
+    {
+      name: "Greenfields",
+      image: "/images/logo/greenfields.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "Indana",
+      image: "/images/logo/indana.webp",
+      sector: "Kimia, Agrokimia & Cat",
+    },
+    {
+      name: "PT Indo Acidatama Tbk",
+      image: "/images/logo/indo-acidatama.webp",
+      sector: "Kimia, Agrokimia & Cat",
+    },
+    {
+      name: "Kimia Farma",
+      image: "/images/logo/kimia-farma.webp",
+      sector: "Kosmetik & Farmasi",
+    },
+    {
+      name: "PT Petrosida Gresik",
+      image: "/images/logo/petrosida.webp",
+      sector: "Kimia, Agrokimia & Cat",
+    },
+    {
+      name: "Tjiwi Kimia Paper Products",
+      image: "/images/logo/twijikimia.webp",
+      sector: "Manufaktur & Institusi",
+    },
+    {
+      name: "AIM Biscuits",
+      image: "/images/logo/aim-biscuits.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "PT Tunas Baru Lampung",
+      image: "/images/logo/tunasbaru.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "SIMP",
+      image: "/images/logo/simp.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "PT Pomal Beka Mandiri",
+      image: "/images/logo/pomal.webp",
+      sector: "Manufaktur & Institusi",
+    },
+    {
+      name: "MAK",
+      image: "/images/logo/mak.webp",
+      sector: "Manufaktur & Institusi",
+    },
+    {
+      name: "PIM Pharmaceuticals",
+      image: "/images/logo/pim.webp",
+      sector: "Kosmetik & Farmasi",
+    },
+    {
+      name: "Nippon Paint",
+      image: "/images/logo/nippon-paint.webp",
+      sector: "Kimia, Agrokimia & Cat",
+    },
+    {
+      name: "PT HM Sampoerna Tbk",
+      image: "/images/logo/sampoerna.webp",
+      sector: "Manufaktur & Institusi",
+    },
+    {
+      name: "Orang Tua (OT)",
+      image: "/images/logo/ot.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "Indofood",
+      image: "/images/logo/indofood.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "Ron 88",
+      image: "/images/logo/ron88.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "Cheers",
+      image: "/images/logo/cheers.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "KemenkopUKM",
+      image: "/images/logo/kemenkopukm.webp",
+      sector: "Manufaktur & Institusi",
+    },
+    {
+      name: "Rumah Kreatif BUMN",
+      image: "/images/logo/rumah-bumn.webp",
+      sector: "Manufaktur & Institusi",
+    },
+    {
+      name: "Pacific Paint",
+      image: "/images/logo/pacific-paint.webp",
+      sector: "Kimia, Agrokimia & Cat",
+    },
+    {
+      name: "Dua Kelinci",
+      image: "/images/logo/dua-kelinci.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "Purbasari",
+      image: "/images/logo/purbasari.webp",
+      sector: "Kosmetik & Farmasi",
+    },
+    {
+      name: "Konimex",
+      image: "/images/logo/konimex.webp",
+      sector: "Kosmetik & Farmasi",
+    },
+    {
+      name: "Faber-Castell",
+      image: "/images/logo/faber-castell.webp",
+      sector: "Manufaktur & Institusi",
+    },
+    {
+      name: "Mako",
+      image: "/images/logo/mako.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "Asian Agri",
+      image: "/images/logo/asian-agri.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "Jacobis",
+      image: "/images/logo/jacobis.webp",
+      sector: "Manufaktur & Institusi",
+    },
+    {
+      name: "ALP Petro Industry",
+      image: "/images/logo/alp-petro.webp",
+      sector: "Kimia, Agrokimia & Cat",
+    },
+    {
+      name: "Realfood",
+      image: "/images/logo/realfood.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "Serena",
+      image: "/images/logo/serena.webp",
+      sector: "F&B & Konsumsi",
+    },
+    {
+      name: "Mikatasa",
+      image: "/images/logo/mikatasa.webp",
+      sector: "Kimia, Agrokimia & Cat",
+    },
+  ] as CustomerLogoItem[],
 
   certifications: [
     {
       id: "food-grade",
       name: "Sertifikasi Food Grade",
+      englishTitle: "Food Grade Certification",
       issuer: "PT Lotte Chemical Titan Nusantara",
-      holder: "Material Asia Group (Titanvene HD5401GA)",
+      holder: "Resin Titanvene® HD5401GA (Standar Material Asia Group)",
       identifier: "QAI-4-REC-A-13116",
+      issuedDate: "18 Februari 2013",
+      address:
+        "Pabrik Cilegon, Banten & Pasir Gudang, Johor — Standar Bahan Baku Grup",
       scope:
-        "Pernyataan kepatuhan terhadap regulasi kontak pangan: EU Regulation No. 10/2011, US FDA 21 CFR Part 177, dan BPOM RI HK.03.1.23.07.11.6664.",
+        "Surat konfirmasi PT Lotte Chemical Titan Nusantara bahwa resin Titanvene® HD5401GA memenuhi regulasi kontak pangan EU Regulation (EU) No 10/2011, US FDA 21 CFR Part 177 Subpart B, dan Peraturan BPOM RI No. HK.03.1.23.07.11.6664.",
+      highlights: [
+        "EU Regulation No. 10/2011",
+        "US FDA 21 CFR Part 177",
+        "BPOM RI HK.03.1.23.07.11.6664",
+      ],
       image: "/images/sertifikat/sertifikat4.jpeg",
     },
     {
       id: "halal",
       name: "Sertifikasi Halal",
-      issuer: "BPJPH Republik Indonesia / LPPOM MUI",
-      holder: "CV. Asia",
+      englishTitle: "Halal Certification",
+      issuer: "BPJPH Republik Indonesia (Ketetapan Halal LPPOM MUI)",
+      holder: "CV Asia",
       identifier: "ID00410000251901021",
+      issuedDate: "22 Februari 2022",
+      validUntil: "22 Februari 2026",
+      address: "Jl. Rungkut Industri III No. 27A, Kota Surabaya, Jawa Timur 60293",
       scope:
-        "Sertifikat jaminan halal untuk produk kemasan plastik yang diproduksi di Jl. Rungkut Industri III No. 27A, Surabaya.",
+        "Sertifikat Halal BPJPH (ID00410000251901021) berdasarkan ketetapan halal LPPOM MUI (LPPOM JI-07170009460222) untuk produk kemasan plastik CV Asia.",
+      highlights: [
+        "No. Sertifikat: ID00410000251901021",
+        "Terbit: 22 Februari 2022",
+        "Berlaku hingga: 22 Februari 2026",
+      ],
       image: "/images/sertifikat/sertifikat3.jpeg",
     },
     {
       id: "haccp",
       name: "Sertifikasi HACCP",
-      issuer: "Global System International (GSI)",
-      holder: "PT. Asia Pramulia",
+      englishTitle: "HACCP Certification",
+      issuer: "PT Global System International (GSI)",
+      holder: "PT Asia Pramulia",
       identifier: "ID-00079-21-11-2024-GSI",
+      initialDate: "21 November 2022",
+      issuedDate: "21 November 2024",
+      validUntil: "21 November 2025",
+      address:
+        "Jl. Raya Kedung Asem No. 9, Kedung Baruk, Kec. Rungkut, Surabaya 60298",
       scope:
-        "Hazard Analysis & Critical Control Points untuk manufaktur kemasan plastik pangan (penerimaan material, molding, injection, blowing, cutting, packing & pengiriman).",
+        "Sertifikasi Hazard Analysis & Critical Control Points (CXC 1-1969 Rev. 2020) untuk manufaktur kemasan plastik makanan (penerimaan material, molding, injection, blowing, cutting, packing & pengiriman).",
+      highlights: [
+        "Sertifikasi Awal: 21 November 2022",
+        "Terbit: 21 November 2024",
+        "Berlaku hingga: 21 November 2025",
+      ],
       image: "/images/sertifikat/sertifikat2.jpeg",
     },
     {
       id: "iso9001",
       name: "Sertifikasi ISO 9001:2015",
-      issuer: "SAI Global (Terakreditasi JAS-ANZ & KAN)",
-      holder: "CV. Asia",
+      englishTitle: "ISO 9001:2015 Quality Management",
+      issuer: "Intertek SAI Global (Terakreditasi JAS-ANZ & KAN)",
+      holder: "CV Asia",
       identifier: "QEC22404",
+      initialDate: "23 Juni 2005",
+      issuedDate: "3 April 2023",
+      validUntil: "22 Juni 2026",
+      address:
+        "Jl. Rungkut Industri III/27A & Jl. Rungkut Industri III No. 52, Surabaya, Jawa Timur",
       scope:
-        "Sistem Manajemen Mutu untuk desain, pengembangan, dan manufaktur kemasan plastik (pertama kali tersertifikasi pada 23 Juni 2005).",
+        "Sertifikat Sistem Manajemen Mutu ISO 9001:2015 untuk desain, pengembangan, dan manufaktur kemasan plastik di fasilitas Rungkut Industri III/27A & III No. 52 Surabaya.",
+      highlights: [
+        "No. Sertifikat: QEC22404",
+        "Tersertifikasi Sejak 23 Juni 2005",
+        "Berlaku hingga: 22 Juni 2026",
+      ],
       image: "/images/sertifikat/sertifikat5.jpeg",
     },
     {
       id: "tkdn",
       name: "Sertifikasi TKDN (48,51%)",
-      issuer: "Kementerian Perindustrian RI",
+      englishTitle: "TKDN Certification",
+      issuer: "Kementerian Perindustrian Republik Indonesia",
       holder: "CV Asia",
       identifier: "4204/SJ-IND.8/E-TKDN/3/2025",
+      issuedDate: "25 Maret 2025",
+      validUntil: "3 tahun sejak tanggal tanda sah",
+      address:
+        "Jl. Rungkut Industri III/27A & III/52, Rungkut Menanggal, Gunung Anyar, Surabaya 60293",
       scope:
-        "Sertifikat Tingkat Komponen Dalam Negeri sebesar 48,51% untuk Botol PET Warna (100 ml – 500 ml), Kode HS 39233090, KBLI 22220.",
+        "Sertifikat Tingkat Komponen Dalam Negeri sebesar 48,51% untuk produk Botol PET warna (100 ml – 500 ml), Kode HS 39233090, KBLI 22220 (No. Laporan TKDN-1611-2501711).",
+      highlights: [
+        "Nilai TKDN: 48,51%",
+        "Botol PET Warna (100 ml – 500 ml)",
+        "Terbit: 25 Maret 2025",
+      ],
       image: "/images/sertifikat/sertifikat1.jpeg",
     },
   ] as CertificationItem[],
