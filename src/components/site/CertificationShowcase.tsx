@@ -23,8 +23,8 @@ export function CertificationShowcase({
   showDetailsBox = true,
   showDetailedCards = false,
 }: CertificationShowcaseProps) {
-  const [selectedCertId, setSelectedCertId] = useState<string>(
-    ASIA_GROUP_DATA.certifications[0].id
+  const [selectedCertId, setSelectedCertId] = useState<string | null>(
+    showDetailsBox ? ASIA_GROUP_DATA.certifications[0].id : null
   );
   const [lightboxCert, setLightboxCert] = useState<CertificationItem | null>(
     null
@@ -57,7 +57,8 @@ export function CertificationShowcase({
               setLightboxCert(cert);
             }}
             className={`group text-left bg-[#FBF9F5] rounded-2xl border p-3 transition cursor-pointer ${
-              selectedCertId === cert.id
+              (showDetailsBox && selectedCertId === cert.id) ||
+              lightboxCert?.id === cert.id
                 ? "border-[#2563EB] ring-2 ring-[#2563EB]/15"
                 : "border-[#EAE4D7] hover:border-[#93C5FD]"
             }`}
