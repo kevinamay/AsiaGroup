@@ -89,10 +89,12 @@ export const ASIA_GROUP_DATA = {
       "Afrika Selatan",
     ],
     aboutParagraphs: [
-      "Asia Group adalah perusahaan manufaktur plastik terkemuka di Indonesia dengan pengalaman lebih dari 40 tahun. Berawal dari usaha keluarga yang didirikan pada tahun 1962 di Sidodadi, Surabaya, Asia Group telah berkembang menjadi mitra tepercaya dalam menghadirkan solusi kemasan berkualitas tinggi bagi berbagai industri.",
-      "Dengan fondasi kuat yang dibangun melalui puluhan tahun pengalaman dan kemajuan teknologi, Asia Group berfokus pada teknik injection moulding dan blow moulding untuk menghasilkan beragam produk kemasan plastik bagi sektor makanan dan minuman, kosmetik, hingga kebutuhan rumah tangga.",
-      "Bisnis kami terus berkembang melampaui batas Indonesia. Saat ini, produk kami telah menjangkau pelanggan di Malaysia, Filipina, India, Vietnam, Australia, Singapura, dan Afrika Selatan—membuktikan daya saing global kami dengan tetap menjaga standar mutu tertinggi.",
-      "Selain manufaktur plastik, Asia Group juga melakukan diversifikasi ke bisnis daur ulang dan perdagangan sebagai wujud komitmen terhadap keberlanjutan lingkungan serta penciptaan nilai industri.",
+      "Asia Group adalah perusahaan manufaktur plastik terkemuka di Indonesia dengan pengalaman lebih dari 40 tahun. Berawal dari usaha keluarga yang didirikan pada tahun 1962 di Sidodadi, Surabaya, Asia Group telah berkembang menjadi nama tepercaya dalam menghadirkan solusi kemasan berkualitas tinggi bagi berbagai industri.",
+      "Dengan fondasi kuat yang dibangun melalui puluhan tahun pengalaman dan kemajuan teknologi, Asia Group berfokus pada injection moulding dan blow moulding, memproduksi beragam produk kemasan plastik yang disesuaikan untuk sektor makanan dan minuman, kosmetik, serta perlengkapan rumah tangga.",
+      "Seiring terus berkembangnya kebutuhan konsumen dan tren pasar, kami tetap berkomitmen pada inovasi—secara konsisten meningkatkan kualitas produk dan keunggulan layanan. Kepuasan serta kepercayaan pelanggan menjadi landasan utama operasional kami.",
+      "Selama bertahun-tahun, Asia Group telah menjalin kemitraan strategis dengan berbagai korporasi besar di seluruh Indonesia, membantu menghadirkan solusi kemasan yang tidak hanya fungsional, tetapi juga aman dan bertanggung jawab terhadap lingkungan.",
+      "Bisnis kami juga telah berkembang melampaui batas Indonesia. Saat ini, produk kami menjangkau pelanggan di Malaysia, Filipina, India, Vietnam, Australia, Singapura, dan Afrika Selatan—membuktikan daya saing global kami dengan tetap menjaga standar tertinggi.",
+      "Selain manufaktur plastik, Asia Group juga melakukan diversifikasi ke bisnis daur ulang dan perdagangan sebagai wujud komitmen terhadap pelestarian lingkungan serta penciptaan nilai industri—menghadirkan pendekatan manufaktur modern yang lebih terintegrasi dan bertanggung jawab.",
     ],
   },
 
@@ -101,11 +103,11 @@ export const ASIA_GROUP_DATA = {
     title: "Pendiri Asia Group",
     birth: "Surabaya, 21 Januari 1955",
     photo: "/images/crops/founder-alex-yoe.jpg",
-    bio: "Bapak Alex Yoe lahir di Surabaya pada 21 Januari 1955. Tumbuh dalam keluarga dengan latar belakang manufaktur plastik membuatnya akrab dengan seluk-beluk industri ini sejak usia muda. Pada usia dua puluhan, beliau mulai mengembangkan fasilitas manufaktur helm plastik sendiri yang sukses besar di pasaran. Hingga kini, semangat terbesar Bapak Alex adalah terus belajar dan mengadopsi teknologi terbaru di industri manufaktur plastik.",
+    bio: "Bapak Alex Yoe lahir di Surabaya pada 21 Januari 1955. Tumbuh dalam keluarga dengan latar belakang industri manufaktur plastik membuatnya akrab dengan seluk-beluk bisnis ini sejak usia muda. Pada usia 20-an, beliau mulai merintis fasilitas manufaktur helm plastik sendiri yang sukses besar di pasaran. Hingga kini, semangat terbesar Bapak Alex adalah terus belajar dan mengadopsi teknologi manufaktur terbaru di industri plastik.",
     vision:
-      "Hidup adalah terus mengejar pengetahuan dan inovasi, didorong oleh rasa ingin tahu serta semangat bertumbuh yang berkelanjutan.",
+      "Terus mengejar pengetahuan dan inovasi yang didorong oleh rasa ingin tahu serta pertumbuhan yang berkelanjutan.",
     mission:
-      "Memberikan kontribusi terbaik bagi masyarakat dan lingkungan melalui setiap langkah yang kami ambil, demi menghadirkan dampak positif, keberlanjutan, dan manfaat nyata di seluruh aspek kehidupan.",
+      "Memberi kembali secara tulus kepada masyarakat dan lingkungan melalui setiap tindakan untuk menghadirkan dampak positif, keberlanjutan, dan kontribusi nyata di seluruh aspek kehidupan.",
   },
 
   timeline: [
@@ -114,8 +116,8 @@ export const ASIA_GROUP_DATA = {
       entity: "CV Asia",
       location: "Kawasan Industri SIER, Surabaya",
       description:
-        "Asia Group membangun pabrik pertamanya, CV Asia, di Kawasan Industri SIER Surabaya di atas lahan seluas 4.600 meter persegi.",
-      logo: "/images/crops/logo-cv-asia.jpg",
+        "Pada tahun 1982, Asia Group membangun pabrik pertamanya, CV Asia, di Kawasan Industri SIER, Surabaya, di atas lahan seluas 4.600 meter persegi.",
+      logo: "/images/logo_perusahaan/CV%20ASIA%202.png",
       category: "Manufaktur Plastik",
     },
     {
@@ -123,18 +125,18 @@ export const ASIA_GROUP_DATA = {
       entity: "CV Asia Maju",
       location: "Jawa Tengah",
       description:
-        "Bekerja sama dengan mitra bisnis, Asia Plastik melakukan ekspansi ke Jawa Tengah dengan mendirikan CV Asia Maju sebagai bagian dari pertumbuhan strategisnya.",
+        "Pada tahun 1985, bekerja sama dengan mitra bisnis, Asia Plastik berekspansi ke Jawa Tengah dengan mendirikan CV Asia Maju sebagai bagian dari pertumbuhan strategisnya.",
       logo: "/images/crops/logo-cv-asia-maju.jpg",
       category: "Warisan",
     },
     {
       year: "1991",
-      entity: "PT Asia Pramulia Tbk",
+      entity: "PT Asia Pramulia Tbk (ASPRA)",
       subtitle: "Sebelumnya PT Naralex",
       location: "Sidoarjo, Jawa Timur",
       description:
         "Untuk memenuhi meningkatnya kebutuhan kemasan plastik di Jawa Timur, Asia Group mendirikan PT Naralex di Sidoarjo pada tahun 1991, yang kemudian dikenal sebagai PT Asia Pramulia Tbk.",
-      logo: "/images/crops/logo-aspra.jpg",
+      logo: "/images/logo_perusahaan/aspra.png",
       category: "Manufaktur Plastik",
     },
     {
@@ -143,56 +145,54 @@ export const ASIA_GROUP_DATA = {
       subtitle: "Sebelumnya Central Asia",
       location: "Pasar Kemis, Tangerang, Jawa Barat",
       description:
-        "Asia Plastik berekspansi ke Jawa Barat dengan mendirikan pabrik Central Asia di Pasar Kemis, Tangerang, yang kini beroperasi dengan nama PT Bioplast Unggul.",
+        "Pada tahun 2000, Asia Plastik melakukan ekspansi ke Jawa Barat dengan mendirikan pabrik Central Asia di Pasar Kemis, Tangerang, yang kini beroperasi dengan nama PT Bioplast Unggul.",
       logo: "/images/crops/logo-bioplast.jpg",
       category: "Manufaktur Plastik",
     },
     {
       year: "2002",
-      entity: "PT Sinergi Abadi Plastik",
-      subtitle: "Sebelumnya Himpunan Abadi · Siaplast",
+      entity: "PT Sinergi Abadi Plastik (Siaplast)",
+      subtitle: "Sebelumnya Himpunan Abadi",
       location: "Indonesia",
       description:
-        "Didirikan pada tahun 2002 sebagai perusahaan perdagangan resin plastik, yang kemudian pada tahun 2024 berganti nama menjadi Sinergi Abadi Plastik (dikenal sebagai Siaplast).",
-      logo: "/images/crops/logo-siaplast.jpg",
+        "Didirikan pada tahun 2002 sebagai perusahaan trading bijih/resin plastik bernama Himpunan Abadi, yang kemudian pada tahun 2024 berganti nama menjadi PT Sinergi Abadi Plastik (Siaplast).",
+      logo: "/images/logo_perusahaan/siaplast%20.png",
       category: "Perusahaan Dagang",
     },
     {
       year: "2009",
-      entity: "PT Yoewono Jaya Mandiri",
-      subtitle: "YJM",
+      entity: "PT Yoewono Jaya Mandiri (YJM)",
       location: "Surabaya, Indonesia",
       description:
-        "Dikembangkan sebagai perusahaan perdagangan penyedia cetakan preform, yang kini telah berkembang ke produk geosintetik, PVD, dan sistem draincell.",
-      logo: "/images/crops/logo-yjm.jpg",
+        "Dikembangkan sebagai perusahaan perdagangan penyedia preform mold, yang kini telah berkembang menyediakan geosintetik, Prefabricated Vertical Drain (PVD), dan sistem draincell.",
+      logo: "/images/logo_perusahaan/JYM%20BLUR.png",
       category: "Perusahaan Dagang",
     },
     {
       year: "2011",
-      entity: "PT Asia Plastik (Ekspansi SIER)",
+      entity: "PT Asia Plastik",
       location: "Kawasan Industri SIER, Surabaya",
       description:
-        "Untuk meningkatkan kapasitas produksi, Asia Plastik memperluas fasilitasnya dengan mengakuisisi tambahan lahan seluas 1,25 hektare di Kawasan Industri SIER, Surabaya.",
-      logo: "/images/crops/logo-asia-plastik.jpg",
+        "Pada tahun 2011, untuk meningkatkan kapasitas produksi, Asia Plastik melakukan ekspansi dengan mengakuisisi lahan tambahan seluas 1,25 hektare di Kawasan Industri SIER, Surabaya.",
+      logo: "/images/logo_perusahaan/PT%20ASIA%20PLASTIK.png",
       category: "Manufaktur Plastik",
     },
     {
       year: "2015",
-      entity: "PT Asia Plastik (Pusat Daur Ulang)",
+      entity: "PT Asia Plastik (Gunung Gangsir)",
       location: "Kawasan Industri Gunung Gangsir, Pasuruan",
       description:
-        "Asia Plastik mengakuisisi lahan seluas 15 hektare di Kawasan Industri Gunung Gangsir, Pasuruan, untuk mendirikan pusat daur ulang plastik sebagai wujud komitmen pelestarian lingkungan.",
-      logo: "/images/crops/logo-asia-plastik.jpg",
+        "Pada tahun 2015, Asia Plastik mengakuisisi lahan seluas 15 hektare di Kawasan Industri Gunung Gangsir, Pasuruan, untuk mendirikan pusat daur ulang plastik sebagai komitmen pelestarian lingkungan.",
+      logo: "/images/logo_perusahaan/PT%20ASIA%20PLASTIK.png",
       category: "Daur Ulang",
     },
     {
       year: "2024",
-      entity: "PT Jaya Inovatif Masindo",
-      subtitle: "JIM",
+      entity: "PT Jaya Inovatif Masindo (JIM)",
       location: "Indonesia",
       description:
-        "PT Jaya Inovatif Masindo berfokus melayani kebutuhan mesin kemasan plastik, khususnya teknologi PET blow-molding. Pada tahun yang sama, PT Asia Pramulia Tbk juga membuka fasilitas pabrik baru di Gunung Gangsir untuk produksi galon air PET.",
-      logo: "/images/crops/logo-jim.jpg",
+        "PT Jaya Inovatif Masindo berfokus melayani kebutuhan mesin kemasan plastik, khususnya teknologi PET blow-molding.",
+      logo: "/images/logo_perusahaan/JIM.png",
       category: "Perusahaan Dagang",
     },
   ] as TimelineMilestone[],
@@ -244,7 +244,7 @@ export const ASIA_GROUP_DATA = {
       ],
       materialsOrFocus: ["PET", "HDPE", "Injection Moulding", "Blow Moulding"],
       sectors: ["Makanan & Minuman", "Bahan Kimia", "Kosmetik", "Logistik & Perikanan"],
-      logo: "/images/crops/logo-cv-asia.jpg",
+      logo: "/images/logo_perusahaan/CV%20ASIA%202.png",
       photo: "/images/crops/div-cv-asia.jpg",
     },
     {
@@ -265,7 +265,7 @@ export const ASIA_GROUP_DATA = {
       ],
       materialsOrFocus: ["PET", "HDPE", "PP", "Kemasan Kustom"],
       sectors: ["Makanan & Minuman", "Air Minum", "Kosmetik", "Bahan Kimia"],
-      logo: "/images/crops/logo-aspra.jpg",
+      logo: "/images/logo_perusahaan/aspra.png",
       photo: "/images/crops/div-aspra.jpg",
     },
     {
@@ -307,7 +307,7 @@ export const ASIA_GROUP_DATA = {
       ],
       materialsOrFocus: ["Daur Ulang PET", "Daur Ulang HDPE", "Daur Ulang PP", "Ekonomi Sirkular"],
       sectors: ["Rantai Pasok Sirkular", "Produsen Domestik & Ekspor"],
-      logo: "/images/crops/logo-asia-plastik.jpg",
+      logo: "/images/logo_perusahaan/PT%20ASIA%20PLASTIK.png",
       photo: "/images/crops/div-asia-plastik.jpg",
     },
     {
@@ -328,7 +328,7 @@ export const ASIA_GROUP_DATA = {
       ],
       materialsOrFocus: ["Geosintetik", "PVD", "Sistem Draincell", "Preform Mold"],
       sectors: ["Teknik Sipil", "Konstruksi", "Infrastruktur & Reklamasi"],
-      logo: "/images/crops/logo-yjm.jpg",
+      logo: "/images/logo_perusahaan/JYM%20BLUR.png",
       photo: "/images/crops/div-yjm.jpg",
     },
     {
@@ -349,7 +349,7 @@ export const ASIA_GROUP_DATA = {
       ],
       materialsOrFocus: ["PET Blow-Molding", "Mesin Kemasan", "Layanan Purna Jual"],
       sectors: ["Produsen Kemasan Plastik", "Pabrik Pembotolan & Minuman"],
-      logo: "/images/crops/logo-jim.jpg",
+      logo: "/images/logo_perusahaan/JIM.png",
       photo: "/images/crops/div-jim.jpg",
     },
     {
@@ -376,7 +376,7 @@ export const ASIA_GROUP_DATA = {
         "Komponen Otomotif",
         "Furnitur & Mainan",
       ],
-      logo: "/images/crops/logo-siaplast.jpg",
+      logo: "/images/logo_perusahaan/siaplast%20.png",
       photo: "/images/crops/div-siaplast.jpg",
     },
   ] as Subsidiary[],
