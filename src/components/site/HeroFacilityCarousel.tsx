@@ -36,7 +36,7 @@ const FACILITY_SLIDES: FacilitySlide[] = [
     objectPositionClass: "object-center",
   },
   {
-    image: "/images/foto/IMG_2943%20edited.jpg",
+    image: "/images/web/heritage-sidodadi-1962.jpg",
     title: "Cikal Bakal Asia Plastik (Berdiri 1962)",
     location: "Jl. Sidodadi No. 144, Surabaya",
     objectPositionClass: "object-center",

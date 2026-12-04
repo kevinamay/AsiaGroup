@@ -22,7 +22,7 @@ const BUSINESS_PILLAR_CARDS = [
     slug: "manufaktur",
     title: "Plastic Manufacture",
     subtitle: "Manufaktur Plastik",
-    image: "/images/foto/asia%20plastik%20foto%2002%2012%202025.jpg",
+    image: "/images/web/pillar-manufacture.jpg",
     summary:
       "Fasilitas injection moulding dan blow moulding presisi di Jawa Timur dan Jawa Barat untuk kemasan pangan, minuman, kosmetik, kimia, hingga logistik industri.",
     entities: ["CV Asia", "PT Asia Pramulia Tbk", "PT Bioplast Unggul"],
@@ -31,7 +31,7 @@ const BUSINESS_PILLAR_CARDS = [
     slug: "daur-ulang",
     title: "Recycling",
     subtitle: "Daur Ulang Plastik",
-    image: "/images/foto/hdpe.jpg",
+    image: "/images/web/pillar-recycling.jpg",
     summary:
       "Pusat daur ulang sirkular seluas 15 hektare di Gunung Gangsir, Pasuruan yang mengolah limbah PET, HDPE, dan PP menjadi bahan baku berkualitas bagi pasar domestik & ekspor.",
     entities: ["PT Asia Plastik"],
@@ -40,7 +40,7 @@ const BUSINESS_PILLAR_CARDS = [
     slug: "perusahaan-dagang",
     title: "Trading Company",
     subtitle: "Perdagangan & Rekayasa",
-    image: "/images/foto/industrial-port-container-yard.jpg",
+    image: "/images/web/pillar-trading.jpg",
     summary:
       "Distribusi resin polimer untuk 500+ klien B2B, penyediaan mesin PET blow-molding, serta solusi geosintetik, PVD, dan draincell infrastruktur sipil.",
     entities: [

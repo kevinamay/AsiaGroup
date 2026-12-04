@@ -106,7 +106,7 @@ export const ASIA_GROUP_DATA = {
     tagline: "Perusahaan manufaktur plastik terkemuka bertaraf global.",
     logo: "/images/logo_perusahaan/asiagroup-header.png",
     heroBuilding: "/images/crops/hero-building.jpg",
-    heritageStore: "/images/foto/IMG_2943%20edited.jpg",
+    heritageStore: "/images/web/heritage-sidodadi-1962.jpg",
     foundedYear: 1962,
     experienceLabel: "Pengalaman Lebih dari 40 Tahun",
     origin: "Sidodadi, Surabaya, Indonesia",
@@ -240,21 +240,21 @@ export const ASIA_GROUP_DATA = {
   businessCategories: [
     {
       name: "Manufaktur Plastik" as const,
-      coverPhoto: "/images/foto/asia%20plastik%20foto%2002%2012%202025.jpg",
+      coverPhoto: "/images/web/pillar-manufacture.jpg",
       summary:
         "Fasilitas injection moulding dan blow moulding presisi di Jawa Timur dan Jawa Barat yang melayani pelaku UMKM hingga merek multinasional FMCG, kimia, dan kosmetik.",
       entities: ["CV Asia", "PT Asia Pramulia Tbk", "PT Bioplast Unggul"],
     },
     {
       name: "Daur Ulang" as const,
-      coverPhoto: "/images/foto/hdpe.jpg",
+      coverPhoto: "/images/web/pillar-recycling.jpg",
       summary:
         "Pusat daur ulang plastik sirkular seluas 15 hektare di Gunung Gangsir, Pasuruan yang mengolah limbah plastik pascakonsumsi dan industri menjadi bahan baku siap pakai.",
       entities: ["PT Asia Plastik"],
     },
     {
       name: "Perusahaan Dagang" as const,
-      coverPhoto: "/images/foto/industrial-port-container-yard.jpg",
+      coverPhoto: "/images/web/pillar-trading.jpg",
       summary:
         "Pasokan terintegrasi untuk resin plastik, mesin PET blow-molding, serta solusi rekayasa geosintetik sipil ke seluruh Indonesia.",
       entities: [
@@ -530,7 +530,7 @@ export const ASIA_GROUP_DATA = {
         "Berbekal komitmen keberlanjutan sejak tahun 1991, kegiatan ini melibatkan 30–40 anggota tim ASPRA yang turun langsung mengumpulkan dan memilah sampah pesisir. Ke depan, ASPRA juga berkolaborasi aktif dalam daur ulang plastik PET demi menghadirkan dampak lingkungan positif jangka panjang.",
       ],
       metricBadge: "30–40 Anggota Tim",
-      photo: "/images/foto/csr%20pantai%20kenjeran.jpg",
+      photo: "/images/web/csr-kenjeran-hd.jpg",
     },
     {
       id: "wonorejo-mangrove",
@@ -548,7 +548,7 @@ export const ASIA_GROUP_DATA = {
         "Upaya ini dirancang untuk melindungi ekosistem pesisir, menekan pencemaran plastik, serta menjaga keanekaragaman hayati setempat sehingga memberikan manfaat sosial, lingkungan, dan ekonomi yang berkelanjutan bagi masyarakat dan perusahaan.",
       ],
       metricBadge: "500 Bibit Mangrove",
-      photo: "/images/foto/DSC00204x%20edit.jpg",
+      photo: "/images/web/csr-wonorejo-hd.jpg",
     },
     {
       id: "hargo-dedali",
