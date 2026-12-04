@@ -117,22 +117,10 @@ export function SiteFooter() {
 
         {/* Main 4-Column Corporate Information */}
         <div className="py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 items-start">
-          {/* Column 1: Profile, Standards & Export Markets */}
+          {/* Column 1: Standards & Export Markets */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="space-y-2.5">
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
-                Profil Singkat
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
-                Grup manufaktur plastik terintegrasi dengan pengalaman lebih
-                dari 40 tahun (berawal sejak 1962 di Sidodadi, Surabaya),
-                mencakup <em>injection &amp; blow moulding</em>, daur ulang
-                sirkular, hingga perdagangan industri.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#93C5FD]">
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 <span>Standar Mutu &amp; Sertifikasi</span>
               </div>
@@ -149,7 +137,7 @@ export function SiteFooter() {
               </div>
             </div>
 
-            <div className="text-xs text-slate-300 leading-relaxed pt-1 border-t border-white/10">
+            <div className="text-xs text-slate-300 leading-relaxed pt-4 border-t border-white/10">
               <span className="font-semibold text-white">
                 Jangkauan Pasar:
               </span>{" "}
