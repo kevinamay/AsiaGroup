@@ -774,12 +774,51 @@ export function VariantA({ isPrototype = false }: VariantAProps) {
                   : `Lihat Daftar ${ASIA_GROUP_DATA.customers.length} Klien`}
               </button>
             </div>
-            <div className="lg:col-span-8">
-              <img
-                src={ASIA_GROUP_DATA.customersGridImage}
-                alt="Logo Pelanggan Asia Group"
-                className="w-full h-auto object-contain border border-[#E5E0D5]"
-              />
+            <div className="lg:col-span-8 min-w-0 relative overflow-hidden py-2 marquee-wrapper space-y-4">
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-white to-transparent z-10" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent z-10" />
+
+              {/* Baris 1: Bergulir ke kiri */}
+              <div className="overflow-hidden">
+                <div className="animate-marquee-left">
+                  {[
+                    ...ASIA_GROUP_DATA.customerLogos.slice(0, 20),
+                    ...ASIA_GROUP_DATA.customerLogos.slice(0, 20),
+                  ].map((brand, idx) => (
+                    <div
+                      key={`row1-${brand.name}-${idx}`}
+                      className="w-36 sm:w-44 h-20 sm:h-24 mr-4 shrink-0 border border-[#E5E0D5] bg-white p-3 flex items-center justify-center"
+                    >
+                      <img
+                        src={brand.image}
+                        alt={brand.name}
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Baris 2: Bergulir ke kanan */}
+              <div className="overflow-hidden">
+                <div className="animate-marquee-right">
+                  {[
+                    ...ASIA_GROUP_DATA.customerLogos.slice(20, 40),
+                    ...ASIA_GROUP_DATA.customerLogos.slice(20, 40),
+                  ].map((brand, idx) => (
+                    <div
+                      key={`row2-${brand.name}-${idx}`}
+                      className="w-36 sm:w-44 h-20 sm:h-24 mr-4 shrink-0 border border-[#E5E0D5] bg-white p-3 flex items-center justify-center"
+                    >
+                      <img
+                        src={brand.image}
+                        alt={brand.name}
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
