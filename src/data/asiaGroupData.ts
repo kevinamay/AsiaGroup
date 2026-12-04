@@ -525,11 +525,11 @@ export const ASIA_GROUP_DATA = {
       id: "food-grade",
       name: "Sertifikasi Food Grade",
       issuer: "PT Lotte Chemical Titan Nusantara",
-      holder: "Material Asia Group (Titanvene HD5403GA)",
-      identifier: "QAT-4-REC-A-17016",
+      holder: "Material Asia Group (Titanvene HD5401GA)",
+      identifier: "QAI-4-REC-A-13116",
       scope:
         "Pernyataan kepatuhan terhadap regulasi kontak pangan: EU Regulation No. 10/2011, US FDA 21 CFR Part 177, dan BPOM RI HK.03.1.23.07.11.6664.",
-      image: "/images/crops/cert-food-grade.jpg",
+      image: "/images/sertifikat/sertifikat4.jpeg",
     },
     {
       id: "halal",
@@ -539,7 +539,7 @@ export const ASIA_GROUP_DATA = {
       identifier: "ID00410000251901021",
       scope:
         "Sertifikat jaminan halal untuk produk kemasan plastik yang diproduksi di Jl. Rungkut Industri III No. 27A, Surabaya.",
-      image: "/images/crops/cert-halal.jpg",
+      image: "/images/sertifikat/sertifikat3.jpeg",
     },
     {
       id: "haccp",
@@ -549,7 +549,7 @@ export const ASIA_GROUP_DATA = {
       identifier: "ID-00079-21-11-2024-GSI",
       scope:
         "Hazard Analysis & Critical Control Points untuk manufaktur kemasan plastik pangan (penerimaan material, molding, injection, blowing, cutting, packing & pengiriman).",
-      image: "/images/crops/cert-haccp.jpg",
+      image: "/images/sertifikat/sertifikat2.jpeg",
     },
     {
       id: "iso9001",
@@ -559,7 +559,7 @@ export const ASIA_GROUP_DATA = {
       identifier: "QEC22404",
       scope:
         "Sistem Manajemen Mutu untuk desain, pengembangan, dan manufaktur kemasan plastik (pertama kali tersertifikasi pada 23 Juni 2005).",
-      image: "/images/crops/cert-iso9001.jpg",
+      image: "/images/sertifikat/sertifikat5.jpeg",
     },
     {
       id: "tkdn",
@@ -569,7 +569,7 @@ export const ASIA_GROUP_DATA = {
       identifier: "4204/SJ-IND.8/E-TKDN/3/2025",
       scope:
         "Sertifikat Tingkat Komponen Dalam Negeri sebesar 48,51% untuk Botol PET Warna (100 ml – 500 ml), Kode HS 39233090, KBLI 22220.",
-      image: "/images/crops/cert-tkdn.jpg",
+      image: "/images/sertifikat/sertifikat1.jpeg",
     },
   ] as CertificationItem[],
 
