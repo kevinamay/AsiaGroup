@@ -24,6 +24,7 @@ const TIMELINE_FILTERS: TimelineFilter[] = [
 
 export function AboutPageView() {
   const [timelineFilter, setTimelineFilter] = useState<TimelineFilter>("Semua");
+  const [activeYear, setActiveYear] = useState<string | null>(null);
 
   const visibleMilestones: TimelineMilestone[] =
     timelineFilter === "Semua"
@@ -174,43 +175,98 @@ export function AboutPageView() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Year Quick-Jump Capsules */}
+          <div className="flex flex-wrap gap-2">
             {visibleMilestones.map((m) => (
-              <article
-                key={`${m.year}-${m.entity}`}
-                className="bg-white rounded-3xl border border-[#EAE4D7] p-6 space-y-3 shadow-[0_6px_28px_rgba(15,52,96,0.03)]"
+              <a
+                key={`jump-${m.year}-${m.entity}`}
+                href={`#milestone-${m.year}`}
+                onClick={() => setActiveYear(m.year)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+                  activeYear === m.year
+                    ? "bg-[#0F3460] text-white shadow-xs"
+                    : "bg-[#EFF6FF] text-[#0F3460] hover:bg-[#DBEAFE]"
+                }`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-[#EFF6FF] text-[#2563EB] px-3 py-1 text-xs font-semibold">
-                    {m.year}
-                  </span>
-                  <div className="h-10 w-16 flex items-center justify-end">
-                    <img
-                      src={m.logo}
-                      alt={m.entity}
-                      className="max-h-full max-w-full object-contain"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-serif text-xl text-[#0F3460]">
-                    {m.entity}
-                  </h3>
-                  {m.subtitle && (
-                    <div className="text-[11px] text-slate-500">
-                      ({m.subtitle})
-                    </div>
-                  )}
-                </div>
-                <div className="inline-flex items-center gap-1 text-[11px] text-[#2563EB]">
-                  <MapPin className="h-3 w-3 shrink-0" />
-                  {m.location}
-                </div>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {m.description}
-                </p>
-              </article>
+                {m.year} · {m.entity.split(" (")[0]}
+              </a>
             ))}
+          </div>
+
+          {/* Vertical Connected Point-by-Point Timeline */}
+          <div className="relative pl-10 sm:pl-14">
+            {/* Continuous Vertical Connecting Line */}
+            <div
+              aria-hidden="true"
+              className="absolute left-[14.5px] sm:left-[18.5px] top-8 bottom-8 w-[3px] rounded-full bg-gradient-to-b from-[#2563EB] via-[#60A5FA] to-[#BFDBFE]"
+            />
+
+            <div className="space-y-6">
+              {visibleMilestones.map((m, idx) => {
+                const isSelected = activeYear === m.year;
+                return (
+                  <article
+                    key={`${m.year}-${m.entity}`}
+                    id={`milestone-${m.year}`}
+                    className={`relative bg-white rounded-3xl border p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center scroll-mt-24 transition shadow-[0_6px_28px_rgba(15,52,96,0.03)] ${
+                      isSelected
+                        ? "border-[#2563EB] ring-2 ring-[#2563EB]/15"
+                        : "border-[#EAE4D7] hover:border-[#93C5FD]"
+                    }`}
+                  >
+                    {/* Connected Timeline Point / Node on the Vertical Spine */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-10 sm:-left-14 top-8 h-8 w-8 sm:h-10 sm:w-10 rounded-full flex items-center justify-center font-mono text-[11px] font-bold transition ring-4 ring-[#FBF9F5] ${
+                        isSelected
+                          ? "bg-[#0F3460] text-white scale-105"
+                          : "bg-[#2563EB] text-white"
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+
+                    {/* Official Company Logo Frame */}
+                    <div className="md:col-span-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] p-4 h-28 flex items-center justify-center">
+                      <img
+                        src={m.logo}
+                        alt={`Logo ${m.entity}`}
+                        className="max-h-20 max-w-full object-contain"
+                      />
+                    </div>
+
+                    {/* Milestone Narrative */}
+                    <div className="md:col-span-9 space-y-2">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-serif text-2xl sm:text-3xl font-bold text-[#2563EB]">
+                          {m.year}
+                        </span>
+                        <span className="rounded-full bg-[#EFF6FF] text-[#0F3460] px-3 py-1 text-[11px] font-medium">
+                          {m.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+                          <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                          {m.location}
+                        </span>
+                      </div>
+
+                      <h3 className="font-serif text-xl sm:text-2xl text-[#0F3460]">
+                        {m.entity}
+                        {m.subtitle && (
+                          <span className="font-sans text-xs sm:text-sm font-normal text-slate-500 ml-2">
+                            ({m.subtitle})
+                          </span>
+                        )}
+                      </h3>
+
+                      <p className="text-sm text-slate-600 leading-relaxed">
+                        {m.description}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
 
           <div className="rounded-3xl bg-[#EFF6FF]/70 border border-[#DCE6F2] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
