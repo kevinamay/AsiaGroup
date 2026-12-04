@@ -5,6 +5,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CustomerMarquee } from "./CustomerMarquee";
 import { CertificationShowcase } from "./CertificationShowcase";
+import { HeroFacilityCarousel } from "./HeroFacilityCarousel";
 
 const EXPORT_COUNTRIES = [
   "Malaysia",
@@ -97,13 +98,7 @@ export function HomePageView() {
 
           {/* Wide Rounded Showcase + Floating Frosted Stats Card */}
           <div className="mt-12 relative sm:pb-12">
-            <div className="rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(15,52,96,0.12)] border border-white aspect-[16/9] sm:aspect-[21/9] bg-white">
-              <img
-                src="/images/hero-building-hq.jpg"
-                alt="Kantor Pusat Asia Group Surabaya"
-                className="w-full h-full object-cover object-center"
-              />
-            </div>
+            <HeroFacilityCarousel />
 
             <div className="sm:absolute sm:bottom-0 sm:left-1/2 sm:-translate-x-1/2 mt-4 sm:mt-0 w-full sm:w-[92%] max-w-4xl rounded-2xl bg-white/95 backdrop-blur-md border border-[#DCE6F2] shadow-lg p-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div className="text-center">
