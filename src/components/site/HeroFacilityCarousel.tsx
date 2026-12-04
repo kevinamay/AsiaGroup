@@ -7,6 +7,7 @@ interface FacilitySlide {
   image: string;
   title: string;
   location: string;
+  objectPositionClass?: string;
 }
 
 const FACILITY_SLIDES: FacilitySlide[] = [
@@ -14,26 +15,31 @@ const FACILITY_SLIDES: FacilitySlide[] = [
     image: "/images/hero-building-hq.jpg",
     title: "Kantor Pusat Asia Group & CV Asia",
     location: "Kawasan Industri SIER, Surabaya",
+    objectPositionClass: "object-top",
   },
   {
     image: "/images/foto/gn%20gangsir.jpg",
     title: "Fasilitas Daur Ulang 15 Ha — PT Asia Plastik",
     location: "Gunung Gangsir, Pasuruan",
+    objectPositionClass: "object-center",
   },
   {
     image: "/images/crops/div-aspra.jpg",
     title: "Fasilitas Manufaktur PT Asia Pramulia Tbk (ASPRA)",
     location: "Sidoarjo & Pasuruan, Jawa Timur",
+    objectPositionClass: "object-center",
   },
   {
     image: "/images/foto/siaplast.jpg",
     title: "Distribusi & Armada PT Sinergi Abadi Plastik",
     location: "Siaplast · Jaringan B2B Nasional",
+    objectPositionClass: "object-center",
   },
   {
     image: "/images/foto/IMG_2943%20edited.jpg",
     title: "Cikal Bakal Asia Plastik (Berdiri 1962)",
     location: "Jl. Sidodadi No. 144, Surabaya",
+    objectPositionClass: "object-center",
   },
 ];
 
@@ -88,7 +94,9 @@ export function HeroFacilityCarousel() {
             <img
               src={slide.image}
               alt={`${slide.title} — ${slide.location}`}
-              className="w-full h-full object-cover object-center"
+              className={`w-full h-full object-cover ${
+                slide.objectPositionClass ?? "object-center"
+              }`}
             />
             <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0F3460]/40 to-transparent" />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0F3460]/35 to-transparent" />
