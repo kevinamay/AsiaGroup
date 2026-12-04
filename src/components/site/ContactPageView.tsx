@@ -169,7 +169,7 @@ export function ContactPageView() {
               </div>
             </div>
 
-            <div className="bg-white rounded-3xl border border-[#EAE4D7] overflow-hidden shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
+            <div className="group bg-white rounded-3xl border border-[#EAE4D7] overflow-hidden shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
               <div className="px-6 py-3.5 bg-[#FBF9F5] border-b border-[#EAE4D7] flex items-center justify-between text-xs">
                 <span className="font-semibold text-[#0F3460]">
                   Jalan Rungkut Industri III/52, Surabaya
@@ -186,7 +186,7 @@ export function ContactPageView() {
               <iframe
                 title="Peta Lokasi Asia Group - Jalan Rungkut Industri III/52, Surabaya"
                 src={GOOGLE_MAPS_EMBED_URL}
-                className="w-full h-64 border-0"
+                className="w-full h-64 border-0 grayscale group-hover:grayscale-0 transition-all duration-500"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
