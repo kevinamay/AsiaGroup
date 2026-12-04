@@ -8,7 +8,6 @@ import {
   Globe2,
   Layers,
   Recycle,
-  ShieldCheck,
   Truck,
   Users,
 } from "lucide-react";
@@ -77,42 +76,37 @@ export function HomePageView() {
             {/* Left Editorial Narrative & CTAs */}
             <div className="lg:col-span-7 px-6 py-14 lg:py-20 lg:pr-12 border-b lg:border-b-0 lg:border-r border-[#D8D3C8] flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-4 mb-7">
-                  <div className="bg-white border border-[#D8D3C8] px-3 py-2 shadow-xs">
-                    <img
-                      src={ASIA_GROUP_DATA.brand.logo}
-                      alt="Asia Group"
-                      className="h-9 w-auto object-contain"
-                    />
-                  </div>
-                  <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] font-semibold text-[#C8102E]">
-                    <span className="h-2 w-2 bg-[#C8102E]" />
-                    Surabaya · Indonesia · Sejak 1962
-                  </div>
+                <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] font-semibold text-[#C8102E] mb-6">
+                  <span className="h-2 w-2 bg-[#C8102E]" />
+                  Surabaya · Indonesia · Kemasan Global
                 </div>
-
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight text-[#0B2C59]">
-                  A Global Leading Plastic Manufacturing Company
+                <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.03] tracking-tight text-[#0B2C59]">
+                  {ASIA_GROUP_DATA.brand.name}
+                  <span className="block italic font-normal text-slate-700 text-3xl sm:text-4xl lg:text-5xl mt-3">
+                    {ASIA_GROUP_DATA.brand.tagline}
+                  </span>
                 </h1>
-
-                <p className="mt-6 text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
-                  Berakar sejak 1962 di Sidodadi, Surabaya, Asia Group tumbuh
-                  menjadi grup industri terintegrasi yang memadukan manufaktur
-                  kemasan plastik presisi, pusat daur ulang sirkular 15 hektare,
-                  serta jaringan perdagangan resin, mesin, dan geosintetik.
+                <p className="mt-8 text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
+                  Didirikan pada tahun {ASIA_GROUP_DATA.brand.foundedYear} sebagai
+                  usaha keluarga di {ASIA_GROUP_DATA.brand.origin}, Asia Group
+                  membawa lebih dari 40 tahun pengalaman industri di bidang{" "}
+                  {ASIA_GROUP_DATA.brand.techniques[0].toLowerCase()},{" "}
+                  {ASIA_GROUP_DATA.brand.techniques[1].toLowerCase()}, daur ulang
+                  plastik, serta perdagangan khusus—melayani Indonesia dan 7 pasar
+                  internasional.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <Link
                     href="/tentang-kami"
-                    className="inline-flex items-center gap-2 bg-[#0B2C59] text-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#C8102E] transition"
+                    className="inline-flex items-center gap-2 bg-[#0B2C59] text-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#C8102E] transition"
                   >
                     Tentang Kami
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/lini-bisnis"
-                    className="inline-flex items-center gap-2 bg-white text-[#0B2C59] border border-[#0B2C59] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#0B2C59] hover:text-white transition"
+                    className="inline-flex items-center gap-2 bg-white text-[#0B2C59] border border-[#0B2C59] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#0B2C59] hover:text-white transition"
                   >
                     Jelajahi Lini Bisnis
                     <ArrowUpRight className="h-4 w-4" />
@@ -120,20 +114,39 @@ export function HomePageView() {
                 </div>
               </div>
 
-              {/* Compact Heritage Footnote in Hero */}
-              <div className="mt-12 pt-6 border-t border-[#D8D3C8] flex flex-wrap items-center gap-x-8 gap-y-3 text-xs text-slate-600">
-                <span className="inline-flex items-center gap-2">
-                  <Factory className="h-4 w-4 text-[#C8102E]" />
-                  Injection Moulding &amp; Blow Moulding
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Recycle className="h-4 w-4 text-[#C8102E]" />
-                  15 Ha Pusat Daur Ulang Pasuruan
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-[#C8102E]" />
-                  ISO 9001:2015 · HACCP · Halal · TKDN
-                </span>
+              <div className="mt-12 pt-8 border-t border-[#D8D3C8] grid grid-cols-2 sm:grid-cols-4 gap-6">
+                <div>
+                  <div className="font-serif text-3xl font-bold text-[#0B2C59]">
+                    {ASIA_GROUP_DATA.brand.foundedYear}
+                  </div>
+                  <div className="text-[11px] uppercase tracking-[0.16em] text-slate-500 mt-1">
+                    Asal Sidodadi
+                  </div>
+                </div>
+                <div>
+                  <div className="font-serif text-3xl font-bold text-[#0B2C59]">
+                    40+
+                  </div>
+                  <div className="text-[11px] uppercase tracking-[0.16em] text-slate-500 mt-1">
+                    Tahun Pengalaman
+                  </div>
+                </div>
+                <div>
+                  <div className="font-serif text-3xl font-bold text-[#0B2C59]">
+                    {ASIA_GROUP_DATA.subsidiaries.length}
+                  </div>
+                  <div className="text-[11px] uppercase tracking-[0.16em] text-slate-500 mt-1">
+                    Entitas Beroperasi
+                  </div>
+                </div>
+                <div>
+                  <div className="font-serif text-3xl font-bold text-[#C8102E]">
+                    {ASIA_GROUP_DATA.brand.exportMarkets.length}
+                  </div>
+                  <div className="text-[11px] uppercase tracking-[0.16em] text-slate-500 mt-1">
+                    Negara Jangkauan
+                  </div>
+                </div>
               </div>
             </div>
 
