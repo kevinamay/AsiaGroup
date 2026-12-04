@@ -43,7 +43,7 @@ export default function RootLayout({
       lang="id"
       className={`${plusJakarta.variable} ${playfair.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full font-sans bg-white text-slate-900">
+      <body className="min-h-full font-sans bg-[#FBF9F5] text-[#0F3460] selection:bg-[#0F3460] selection:text-white">
         {children}
       </body>
     </html>

@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
   ArrowUpRight,
-  Building2,
   CheckCircle2,
   ExternalLink,
   Factory,
@@ -26,22 +24,19 @@ type InquiryDivision = "Plastic Manufacture" | "Recycling" | "Trading";
 const DIVISION_OPTIONS: {
   value: InquiryDivision;
   label: string;
-  entities: string;
   summary: string;
   icon: typeof Factory;
 }[] = [
   {
     value: "Plastic Manufacture",
     label: "Plastic Manufacture",
-    entities: "CV Asia · PT Asia Pramulia Tbk (ASPRA) · PT Bioplast Unggul",
     summary:
-      "Kemasan F&B (botol, galon PET, toples), jerigen, ember cat, palet plastik, dan produk custom.",
+      "Kemasan F&B (botol, galon PET, toples), jerigen, ember cat, palet plastik, dan custom.",
     icon: Factory,
   },
   {
     value: "Recycling",
     label: "Recycling",
-    entities: "PT Asia Plastik (Gunung Gangsir, Pasuruan)",
     summary:
       "Pasokan bahan baku daur ulang PET, HDPE, dan PP untuk manufaktur domestik & ekspor.",
     icon: Recycle,
@@ -49,10 +44,8 @@ const DIVISION_OPTIONS: {
   {
     value: "Trading",
     label: "Trading",
-    entities:
-      "PT Sinergi Abadi Plastik · PT Jaya Inovatif Masindo · PT Yoewono Jaya Mandiri",
     summary:
-      "Distribusi resin polimer (PE, PP, PET, ABS), mesin PET blow-molding, & geosintetik (PVD/draincell).",
+      "Distribusi resin polimer (PE, PP, PET, ABS), mesin PET blow-molding, & geosintetik.",
     icon: Truck,
   },
 ];
@@ -71,11 +64,6 @@ export function ContactPageView() {
     useState<InquiryDivision>("Plastic Manufacture");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
 
   const mailtoHref = (() => {
     const subject = encodeURIComponent(
@@ -102,241 +90,153 @@ export function ContactPageView() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#111827] selection:bg-[#0B2C59] selection:text-white flex flex-col">
-      <SiteHeader />
+    <div className="min-h-screen bg-[#FBF9F5] text-[#0F3460] flex flex-col">
+      <div className="bg-gradient-to-b from-[#EFF6FF] via-[#F5F9FF] to-[#FBF9F5]">
+        <SiteHeader />
 
-      <main className="flex-1">
-        {/* Editorial Hero Banner */}
-        <section className="border-b border-[#D8D3C8] bg-[#EFECE4]/60">
-          <div className="max-w-7xl mx-auto px-6 py-14 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div>
-              <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-[#C8102E] font-bold">
-                <span className="h-2 w-2 bg-[#C8102E]" />
-                Hubungi Kami · Kantor Pusat Surabaya
-              </span>
-              <h1 className="font-serif text-4xl sm:text-5xl text-[#0B2C59] mt-3 leading-tight">
-                Bermitra Bersama{" "}
-                <span className="italic font-normal text-slate-700">
-                  Asia Group
-                </span>
-              </h1>
-              <p className="mt-4 text-slate-700 max-w-2xl leading-relaxed">
-                {ASIA_GROUP_DATA.contact.commitment} Silakan hubungi kantor pusat
-                kami di kawasan industri SIER Surabaya atau kirimkan kebutuhan
-                Anda melalui formulir inquiry sesuai divisi tujuan.
-              </p>
-            </div>
-
-            <div className="bg-white border border-[#D8D3C8] px-5 py-4 shrink-0">
-              <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#C8102E] font-bold">
-                Saluran Resmi
-              </div>
-              <div className="font-serif text-xl font-bold text-[#0B2C59] mt-1">
-                {ASIA_GROUP_DATA.contact.phone}
-              </div>
-              <div className="text-xs text-slate-500 mt-0.5">
-                {ASIA_GROUP_DATA.contact.email}
-              </div>
-            </div>
-          </div>
+        <section className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 pb-10 text-center space-y-4">
+          <span className="inline-flex rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-4 py-1.5 text-xs font-medium shadow-xs">
+            Hubungi Kami · Kantor Pusat Surabaya
+          </span>
+          <h1 className="font-serif text-4xl sm:text-5xl text-[#0F3460]">
+            Terhubung Bersama Tim Asia Group
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            {ASIA_GROUP_DATA.contact.commitment}
+          </p>
         </section>
+      </div>
 
-        {/* Main Contact Details, Map & Inquiry Form */}
-        <section className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Official Contact Card + Google Maps Embed */}
+      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Informasi Kontak & Peta Google Maps */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white border border-[#D8D3C8] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-3xl border border-[#EAE4D7] p-7 shadow-[0_6px_28px_rgba(15,52,96,0.04)] space-y-4 text-sm text-slate-600">
               <div>
-                <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E] font-bold">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                   Informasi Kontak Resmi
-                </span>
-                <h2 className="font-serif text-2xl sm:text-3xl text-[#0B2C59] mt-2">
-                  Kantor Pusat Asia Group
+                </div>
+                <h2 className="font-serif text-2xl text-[#0F3460] mt-1">
+                  {ASIA_GROUP_DATA.contact.company}
                 </h2>
               </div>
 
-              <div className="space-y-4 text-sm text-slate-700 border-t border-[#E5E0D5] pt-5">
+              <div className="space-y-3 pt-2 border-t border-[#F0EAE0]">
                 <div className="flex items-start gap-3">
-                  <MapPin className="h-4 w-4 text-[#C8102E] mt-1 shrink-0" />
-                  <div>
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                      Alamat
-                    </div>
-                    <div className="font-medium text-[#0B2C59] leading-relaxed">
-                      {ASIA_GROUP_DATA.contact.company},{" "}
-                      {ASIA_GROUP_DATA.contact.address}
-                    </div>
-                  </div>
+                  <MapPin className="h-4 w-4 text-[#2563EB] mt-1 shrink-0" />
+                  <span>
+                    {ASIA_GROUP_DATA.contact.company},{" "}
+                    {ASIA_GROUP_DATA.contact.address}
+                  </span>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="flex items-start gap-3">
-                    <Phone className="h-4 w-4 text-[#C8102E] mt-1 shrink-0" />
-                    <div>
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                        Telepon
-                      </div>
-                      <a
-                        href={`tel:${ASIA_GROUP_DATA.contact.phone.replace(
-                          /\s+/g,
-                          ""
-                        )}`}
-                        className="font-semibold text-[#0B2C59] hover:text-[#C8102E] transition"
-                      >
-                        {ASIA_GROUP_DATA.contact.phone}
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Printer className="h-4 w-4 text-[#C8102E] mt-1 shrink-0" />
-                    <div>
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                        Faks
-                      </div>
-                      <div className="font-semibold text-[#0B2C59]">
-                        {ASIA_GROUP_DATA.contact.fax}
-                      </div>
-                    </div>
-                  </div>
+                <div className="flex items-center gap-3">
+                  <Phone className="h-4 w-4 text-[#2563EB] shrink-0" />
+                  <a
+                    href={`tel:${ASIA_GROUP_DATA.contact.phone.replace(
+                      /\s+/g,
+                      ""
+                    )}`}
+                    className="hover:text-[#2563EB]"
+                  >
+                    Telepon: {ASIA_GROUP_DATA.contact.phone}
+                  </a>
                 </div>
-
-                <div className="flex items-start gap-3">
-                  <Mail className="h-4 w-4 text-[#C8102E] mt-1 shrink-0" />
-                  <div>
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                      Email
-                    </div>
-                    <a
-                      href={`mailto:${ASIA_GROUP_DATA.contact.email}`}
-                      className="font-semibold text-[#0B2C59] hover:text-[#C8102E] underline decoration-[#D8D3C8] hover:decoration-[#C8102E] transition"
-                    >
-                      {ASIA_GROUP_DATA.contact.email}
-                    </a>
-                  </div>
+                <div className="flex items-center gap-3">
+                  <Printer className="h-4 w-4 text-[#2563EB] shrink-0" />
+                  <span>Faks: {ASIA_GROUP_DATA.contact.fax}</span>
                 </div>
-
-                <div className="flex items-start gap-3">
-                  <Globe2 className="h-4 w-4 text-[#C8102E] mt-1 shrink-0" />
-                  <div>
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                      Website
-                    </div>
-                    <a
-                      href={`https://${ASIA_GROUP_DATA.contact.website}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono font-semibold text-[#0B2C59] hover:text-[#C8102E] transition"
-                    >
-                      {ASIA_GROUP_DATA.contact.website}
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
+                <div className="flex items-center gap-3">
+                  <Mail className="h-4 w-4 text-[#2563EB] shrink-0" />
+                  <a
+                    href={`mailto:${ASIA_GROUP_DATA.contact.email}`}
+                    className="hover:text-[#2563EB] underline decoration-[#DCE6F2]"
+                  >
+                    {ASIA_GROUP_DATA.contact.email}
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Globe2 className="h-4 w-4 text-[#2563EB] shrink-0" />
+                  <a
+                    href={`https://${ASIA_GROUP_DATA.contact.website}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-[#2563EB]"
+                  >
+                    {ASIA_GROUP_DATA.contact.website}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </div>
             </div>
 
-            {/* Google Maps Location Embed */}
-            <div className="bg-white border border-[#D8D3C8] overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-[#D8D3C8] bg-[#F7F5F0] flex items-center justify-between gap-2">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#C8102E] font-bold">
-                    Peta Lokasi
-                  </div>
-                  <div className="text-xs font-semibold text-[#0B2C59]">
-                    Jalan Rungkut Industri III/52, Surabaya
-                  </div>
-                </div>
+            <div className="bg-white rounded-3xl border border-[#EAE4D7] overflow-hidden shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
+              <div className="px-6 py-3.5 bg-[#FBF9F5] border-b border-[#EAE4D7] flex items-center justify-between text-xs">
+                <span className="font-semibold text-[#0F3460]">
+                  Jalan Rungkut Industri III/52, Surabaya
+                </span>
                 <a
                   href={GOOGLE_MAPS_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#0B2C59] hover:text-[#C8102E] font-semibold"
+                  className="inline-flex items-center gap-1 font-medium text-[#2563EB] hover:underline"
                 >
-                  Buka Maps
-                  <ExternalLink className="h-3 w-3" />
+                  Buka Maps <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
-              <div className="aspect-[4/3] w-full bg-slate-100">
-                <iframe
-                  title="Peta Lokasi Asia Group - Jalan Rungkut Industri III/52, Surabaya"
-                  src={GOOGLE_MAPS_EMBED_URL}
-                  className="w-full h-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
-              </div>
+              <iframe
+                title="Peta Lokasi Asia Group - Jalan Rungkut Industri III/52, Surabaya"
+                src={GOOGLE_MAPS_EMBED_URL}
+                className="w-full h-64 border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
 
-          {/* Right Column: Interactive B2B Inquiry Form */}
-          <div className="lg:col-span-7 bg-white border border-[#D8D3C8] p-6 sm:p-10">
-            <div className="pb-6 border-b border-[#E5E0D5]">
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E] font-bold">
-                Formulir Inquiry Klien &amp; Mitra B2B
+          {/* Formulir Inquiry */}
+          <div className="lg:col-span-7 bg-white rounded-3xl border border-[#EAE4D7] p-7 sm:p-10 shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
+            <div className="pb-5 border-b border-[#F0EAE0] mb-6">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                Formulir Inquiry B2B
               </span>
-              <h2 className="font-serif text-3xl text-[#0B2C59] mt-2">
+              <h2 className="font-serif text-3xl text-[#0F3460] mt-1">
                 Kirim Permintaan Penawaran atau Konsultasi
               </h2>
-              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                Pilih divisi tujuan sesuai kebutuhan kemasan, bahan baku daur
-                ulang, resin polimer, mesin produksi, ataupun material
-                geosintetik Anda.
-              </p>
             </div>
 
             {submitted ? (
-              <div className="mt-8 bg-[#F7F5F0] border-l-4 border-[#0B2C59] border border-[#D8D3C8] p-6 space-y-5">
+              <div className="rounded-2xl bg-[#EFF6FF]/60 border border-[#DCE6F2] p-6 space-y-5">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="h-6 w-6 text-[#0B2C59] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-6 w-6 text-[#2563EB] shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="font-serif text-2xl font-bold text-[#0B2C59]">
-                      Ringkasan Inquiry Anda Siap Dikirim
+                    <h3 className="font-serif text-2xl text-[#0F3460]">
+                      Ringkasan Inquiry Siap Dikirim
                     </h3>
-                    <p className="text-sm text-slate-700 mt-1">
-                      Terima kasih, <strong>{name}</strong> dari{" "}
-                      <strong>{company}</strong>. Detail permintaan Anda untuk
-                      divisi <strong>{division}</strong> telah tercatat. Klik
-                      tombol di bawah untuk meneruskannya langsung ke email
-                      resmi Asia Group.
+                    <p className="text-sm text-slate-600 mt-1">
+                      Terima kasih, <strong>{name}</strong> ({company}).
+                      Permintaan Anda untuk divisi <strong>{division}</strong>{" "}
+                      sudah siap diteruskan ke email resmi Asia Group.
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-white border border-[#D8D3C8] p-4 text-xs space-y-2 text-slate-700">
+                <div className="rounded-2xl bg-white border border-[#DCE6F2] p-4 text-xs text-slate-600 space-y-1.5">
                   <div>
-                    <span className="font-mono uppercase text-slate-400">
-                      Divisi Tujuan:
-                    </span>{" "}
-                    <strong className="text-[#0B2C59]">{division}</strong>
+                    <strong>Divisi:</strong> {division}
                   </div>
                   <div>
-                    <span className="font-mono uppercase text-slate-400">
-                      Nama / Perusahaan:
-                    </span>{" "}
-                    {name} — {company}
+                    <strong>Kontak:</strong> {contactInfo}
                   </div>
                   <div>
-                    <span className="font-mono uppercase text-slate-400">
-                      Kontak:
-                    </span>{" "}
-                    {contactInfo}
-                  </div>
-                  <div className="pt-2 border-t border-[#E5E0D5]">
-                    <span className="font-mono uppercase text-slate-400 block mb-1">
-                      Pesan:
-                    </span>
-                    <p className="whitespace-pre-line text-slate-700">
-                      {message}
-                    </p>
+                    <strong>Pesan:</strong> {message}
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap gap-3">
                   <a
                     href={mailtoHref}
-                    className="inline-flex items-center gap-2 bg-[#0B2C59] text-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#C8102E] transition"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#0F3460] transition"
                   >
                     <Mail className="h-4 w-4" />
                     Kirim via Email ({ASIA_GROUP_DATA.contact.email})
@@ -344,21 +244,27 @@ export function ContactPageView() {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-2 bg-white border border-[#D8D3C8] text-[#0B2C59] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] hover:border-[#0B2C59] transition cursor-pointer"
+                    className="rounded-full bg-white border border-[#EAE4D7] px-5 py-2.5 text-xs font-medium hover:border-[#93C5FD] cursor-pointer"
                   >
                     Buat Inquiry Baru
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-8 space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setSubmitted(true);
+                }}
+                className="space-y-5"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="inquiry-name"
-                      className="block text-[11px] font-mono uppercase tracking-[0.16em] text-[#0B2C59] font-bold mb-2"
+                      className="block text-xs font-semibold text-[#0F3460] mb-1.5"
                     >
-                      Nama Lengkap <span className="text-[#C8102E]">*</span>
+                      Nama Lengkap *
                     </label>
                     <input
                       id="inquiry-name"
@@ -367,16 +273,15 @@ export function ContactPageView() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Contoh: Budi Santoso"
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#F7F5F0]/50 border border-[#D8D3C8] focus:bg-white focus:outline-none focus:border-[#0B2C59]"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
-
                   <div>
                     <label
                       htmlFor="inquiry-company"
-                      className="block text-[11px] font-mono uppercase tracking-[0.16em] text-[#0B2C59] font-bold mb-2"
+                      className="block text-xs font-semibold text-[#0F3460] mb-1.5"
                     >
-                      Nama Perusahaan <span className="text-[#C8102E]">*</span>
+                      Nama Perusahaan *
                     </label>
                     <input
                       id="inquiry-company"
@@ -385,7 +290,7 @@ export function ContactPageView() {
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Contoh: PT Maju Sejahtera"
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#F7F5F0]/50 border border-[#D8D3C8] focus:bg-white focus:outline-none focus:border-[#0B2C59]"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
                 </div>
@@ -393,10 +298,9 @@ export function ContactPageView() {
                 <div>
                   <label
                     htmlFor="inquiry-contact"
-                    className="block text-[11px] font-mono uppercase tracking-[0.16em] text-[#0B2C59] font-bold mb-2"
+                    className="block text-xs font-semibold text-[#0F3460] mb-1.5"
                   >
-                    Email / Telepon (WhatsApp){" "}
-                    <span className="text-[#C8102E]">*</span>
+                    Email / Telepon *
                   </label>
                   <input
                     id="inquiry-contact"
@@ -405,18 +309,16 @@ export function ContactPageView() {
                     value={contactInfo}
                     onChange={(e) => setContactInfo(e.target.value)}
                     placeholder="Contoh: procurement@perusahaan.co.id / 0812-xxxx-xxxx"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F7F5F0]/50 border border-[#D8D3C8] focus:bg-white focus:outline-none focus:border-[#0B2C59]"
+                    className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
 
-                {/* Division Target Selector */}
                 <div>
                   <label
                     htmlFor="inquiry-division"
-                    className="block text-[11px] font-mono uppercase tracking-[0.16em] text-[#0B2C59] font-bold mb-2"
+                    className="block text-xs font-semibold text-[#0F3460] mb-1.5"
                   >
-                    Pilihan Divisi Tujuan{" "}
-                    <span className="text-[#C8102E]">*</span>
+                    Pilihan Divisi Tujuan *
                   </label>
                   <select
                     id="inquiry-division"
@@ -424,7 +326,7 @@ export function ContactPageView() {
                     onChange={(e) =>
                       setDivision(e.target.value as InquiryDivision)
                     }
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8D3C8] focus:outline-none focus:border-[#0B2C59] mb-3"
+                    className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB] mb-3"
                   >
                     {DIVISION_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -442,24 +344,17 @@ export function ContactPageView() {
                           key={opt.value}
                           type="button"
                           onClick={() => setDivision(opt.value)}
-                          className={`text-left p-3.5 border transition cursor-pointer ${
+                          className={`text-left p-3.5 rounded-2xl border transition cursor-pointer ${
                             selected
-                              ? "border-[#C8102E] bg-[#F7F5F0] ring-1 ring-[#C8102E]/20"
-                              : "border-[#D8D3C8] bg-white hover:border-[#0B2C59]"
+                              ? "border-[#2563EB] bg-[#EFF6FF]/60"
+                              : "border-[#EAE4D7] bg-[#FBF9F5]/60 hover:border-[#93C5FD]"
                           }`}
                         >
-                          <div className="flex items-center justify-between text-[#C8102E]">
-                            <Icon className="h-4 w-4" />
-                            <span
-                              className={`h-2 w-2 rounded-full ${
-                                selected ? "bg-[#C8102E]" : "bg-[#D8D3C8]"
-                              }`}
-                            />
-                          </div>
-                          <div className="font-serif font-bold text-sm text-[#0B2C59] mt-2">
+                          <Icon className="h-4 w-4 text-[#2563EB]" />
+                          <div className="font-semibold text-xs text-[#0F3460] mt-2">
                             {opt.label}
                           </div>
-                          <div className="text-[11px] text-slate-600 mt-1 leading-snug">
+                          <div className="text-[11px] text-slate-500 mt-1 leading-snug">
                             {opt.summary}
                           </div>
                         </button>
@@ -471,80 +366,32 @@ export function ContactPageView() {
                 <div>
                   <label
                     htmlFor="inquiry-message"
-                    className="block text-[11px] font-mono uppercase tracking-[0.16em] text-[#0B2C59] font-bold mb-2"
+                    className="block text-xs font-semibold text-[#0F3460] mb-1.5"
                   >
-                    Pesan / Kebutuhan Proyek{" "}
-                    <span className="text-[#C8102E]">*</span>
+                    Pesan / Kebutuhan Proyek *
                   </label>
                   <textarea
                     id="inquiry-message"
-                    rows={5}
+                    rows={4}
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tuliskan jenis kemasan/produk, estimasi volume kebutuhan, spesifikasi material (PET/HDPE/PP), atau pertanyaan kerja sama..."
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F7F5F0]/50 border border-[#D8D3C8] focus:bg-white focus:outline-none focus:border-[#0B2C59]"
+                    placeholder="Tuliskan jenis kemasan/produk, estimasi volume, material (PET/HDPE/PP), atau pertanyaan kerja sama..."
+                    className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
 
-                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <p className="text-xs text-slate-500">
-                    Inquiry akan diteruskan ke email resmi{" "}
-                    <span className="font-mono text-[#0B2C59]">
-                      {ASIA_GROUP_DATA.contact.email}
-                    </span>
-                    .
-                  </p>
-                  <button
-                    type="submit"
-                    className="inline-flex items-center justify-center gap-2 bg-[#0B2C59] text-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#C8102E] transition cursor-pointer shrink-0"
-                  >
-                    <Send className="h-4 w-4" />
-                    Kirim Inquiry
-                  </button>
-                </div>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] text-white px-7 py-3 text-sm font-medium hover:bg-[#2563EB] transition cursor-pointer"
+                >
+                  <Send className="h-4 w-4" />
+                  Kirim Inquiry
+                </button>
               </form>
             )}
           </div>
-        </section>
-
-        {/* Bottom Cross-Links */}
-        <section className="border-t border-[#D8D3C8] bg-white">
-          <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <Building2 className="h-5 w-5 text-[#C8102E] shrink-0" />
-              <div>
-                <div className="font-serif text-lg font-bold text-[#0B2C59]">
-                  Ingin meninjau katalog produk atau entitas anak perusahaan?
-                </div>
-                <p className="text-xs text-slate-600">
-                  Pelajari profil 7 anak perusahaan serta dokumentasi produk
-                  kami sebelum berdiskusi dengan tim.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <Link
-                href="/lini-bisnis"
-                className="px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] border border-[#D8D3C8] text-[#0B2C59] hover:border-[#0B2C59] transition"
-              >
-                Lini Bisnis
-              </Link>
-              <Link
-                href="/produk"
-                className="px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] border border-[#D8D3C8] text-[#0B2C59] hover:border-[#0B2C59] transition"
-              >
-                Galeri Produk
-              </Link>
-              <Link
-                href="/kredibilitas"
-                className="px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] bg-[#0B2C59] text-white hover:bg-[#C8102E] transition"
-              >
-                Sertifikasi &amp; Pelanggan
-              </Link>
-            </div>
-          </div>
-        </section>
+        </div>
       </main>
 
       <SiteFooter />

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Award, Building, HeartHandshake, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import {
   ASIA_GROUP_DATA,
   CustomerLogoSector,
@@ -45,237 +45,154 @@ export function CredibilityPageView() {
   }, [activeSector, customerQuery]);
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#111827] selection:bg-[#0B2C59] selection:text-white flex flex-col">
-      <SiteHeader />
+    <div className="min-h-screen bg-[#FBF9F5] text-[#0F3460] flex flex-col">
+      <div className="bg-gradient-to-b from-[#EFF6FF] via-[#F5F9FF] to-[#FBF9F5]">
+        <SiteHeader />
 
-      <main className="flex-1">
-        {/* Page Title Banner */}
-        <section className="border-b border-[#D8D3C8] bg-[#EFECE4]/60">
-          <div className="max-w-7xl mx-auto px-6 py-14">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-              <div>
-                <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-[#C8102E] font-bold">
-                  <span className="h-2 w-2 bg-[#C8102E]" />
-                  Sertifikasi &amp; Pelanggan · Kredibilitas Bisnis
-                </span>
-                <h1 className="font-serif text-4xl sm:text-5xl text-[#0B2C59] mt-3 leading-tight">
-                  Sertifikasi Resmi &amp;{" "}
-                  <span className="italic font-normal text-slate-700">
-                    Kepercayaan Mitra
-                  </span>
-                </h1>
-                <p className="mt-4 text-slate-700 max-w-2xl leading-relaxed">
-                  Jaminan kepatuhan mutu, keamanan pangan, kehalalan produk, serta
-                  tingkat komponen dalam negeri (TKDN) yang terverifikasi untuk
-                  melayani lebih dari 40 perusahaan terkemuka di Indonesia dan
-                  pasar ekspor.
-                </p>
-              </div>
+        <section className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 pb-10 text-center space-y-4">
+          <span className="inline-flex rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-4 py-1.5 text-xs font-medium shadow-xs">
+            Sertifikasi &amp; Pelanggan · {ASIA_GROUP_DATA.certifications.length}{" "}
+            Standar · {ASIA_GROUP_DATA.customerLogos.length}+ Mitra
+          </span>
+          <h1 className="font-serif text-4xl sm:text-5xl text-[#0F3460]">
+            Sertifikasi Resmi &amp; Mitra Pelanggan
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Standar kepatuhan mutu, keamanan pangan, kehalalan, dan TKDN yang
+            terverifikasi untuk mendukung perusahaan terkemuka di Indonesia dan
+            pasar ekspor.
+          </p>
+        </section>
+      </div>
 
-              <div className="grid grid-cols-2 gap-3 shrink-0">
-                <div className="bg-white border border-[#D8D3C8] px-5 py-4">
-                  <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#C8102E] font-bold">
-                    Standar Terverifikasi
-                  </div>
-                  <div className="font-serif text-2xl font-bold text-[#0B2C59] mt-1">
-                    {ASIA_GROUP_DATA.certifications.length} Sertifikasi
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">
-                    Food Grade · Halal · HACCP · ISO · TKDN
-                  </div>
-                </div>
-                <div className="bg-white border border-[#D8D3C8] px-5 py-4">
-                  <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#C8102E] font-bold">
-                    Jaringan Klien
-                  </div>
-                  <div className="font-serif text-2xl font-bold text-[#0B2C59] mt-1">
-                    {ASIA_GROUP_DATA.customerLogos.length}+ Mitra
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">
-                    Nasional &amp; Multinasional
-                  </div>
-                </div>
-              </div>
+      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-8 space-y-16">
+        {/* Bagian 1: 5 Sertifikasi Resmi */}
+        <section className="space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                General Certification
+              </span>
+              <h2 className="font-serif text-3xl text-[#0F3460] mt-1">
+                Daftar Sertifikasi Resmi
+              </h2>
             </div>
+            <span className="text-xs text-slate-500">
+              Klik gambar dokumen untuk pratinjau resolusi penuh
+            </span>
           </div>
+
+          <CertificationShowcase showDetailsBox={false} showDetailedCards />
         </section>
 
-        <section className="max-w-7xl mx-auto px-6 py-16 space-y-20">
-          {/* 1. DAFTAR SERTIFIKASI */}
-          <div>
-            <div className="flex flex-wrap items-end justify-between gap-4 mb-6 pb-4 border-b border-[#D8D3C8]">
-              <div>
-                <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E] font-bold">
-                  <Award className="h-4 w-4" />
-                  Bagian 1 · General Certification
-                </div>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#0B2C59] mt-2">
-                  Daftar Sertifikasi Resmi
-                </h2>
-              </div>
-              <div className="inline-flex items-center gap-2 text-xs text-slate-600 bg-white border border-[#D8D3C8] px-3.5 py-2">
-                <ShieldCheck className="h-4 w-4 text-[#C8102E]" />
-                <span>
-                  Klik gambar dokumen untuk pratinjau resolusi penuh
-                </span>
-              </div>
-            </div>
-
-            <CertificationShowcase
-              showDetailsBox={false}
-              showDetailedCards
-            />
-          </div>
-
-          {/* 2. DAFTAR PELANGGAN (OUR CUSTOMERS) */}
-          <div id="pelanggan">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6 pb-4 border-b border-[#D8D3C8]">
-              <div>
-                <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E] font-bold">
-                  <Building className="h-4 w-4" />
-                  Bagian 2 · Our Customers
-                </div>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#0B2C59] mt-2">
-                  Mitra &amp; Pelanggan Kami
-                </h2>
-                <p className="text-sm text-slate-600 mt-2 max-w-2xl leading-relaxed">
-                  Dipercaya oleh perusahaan FMCG, makanan &amp; minuman, farmasi,
-                  kosmetik, agribisnis, cat &amp; kimia, hingga institusi nasional.
-                </p>
-              </div>
-
-              <div className="relative w-full lg:w-72 shrink-0">
-                <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={customerQuery}
-                  onChange={(e) => setCustomerQuery(e.target.value)}
-                  placeholder="Cari nama pelanggan..."
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#D8D3C8] focus:outline-none focus:border-[#0B2C59]"
-                />
-              </div>
-            </div>
-
-            {/* Sector Filter Tabs */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-              <div className="flex flex-wrap gap-2">
-                {CUSTOMER_SECTORS.map((sector) => {
-                  const count =
-                    sector.key === "Semua"
-                      ? ASIA_GROUP_DATA.customerLogos.length
-                      : ASIA_GROUP_DATA.customerLogos.filter(
-                          (b) => b.sector === sector.key
-                        ).length;
-                  return (
-                    <button
-                      key={sector.key}
-                      type="button"
-                      onClick={() => setActiveSector(sector.key)}
-                      className={`px-3.5 py-2 text-[11px] uppercase tracking-[0.12em] font-semibold border transition cursor-pointer ${
-                        activeSector === sector.key
-                          ? "bg-[#0B2C59] text-white border-[#0B2C59]"
-                          : "bg-white text-slate-700 border-[#D8D3C8] hover:border-[#0B2C59]"
-                      }`}
-                    >
-                      {sector.label} ({count})
-                    </button>
-                  );
-                })}
-              </div>
-              <span className="text-xs font-mono text-[#C8102E] font-bold">
-                Menampilkan {filteredCustomers.length} dari{" "}
-                {ASIA_GROUP_DATA.customerLogos.length} pelanggan
+        {/* Bagian 2: Grid 40 Logo Pelanggan */}
+        <section
+          id="pelanggan"
+          className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-7 sm:p-10 space-y-6"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                Our Customers
               </span>
+              <h2 className="font-serif text-3xl text-[#0F3460] mt-1">
+                Mitra &amp; Pelanggan ({ASIA_GROUP_DATA.customerLogos.length})
+              </h2>
             </div>
 
-            {/* Complete Customer Logo Grid */}
-            {filteredCustomers.length === 0 ? (
-              <div className="bg-white border border-[#D8D3C8] p-12 text-center text-sm text-slate-500">
-                Tidak ada pelanggan yang cocok dengan pencarian &ldquo;
-                {customerQuery}&rdquo;.
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4">
-                {filteredCustomers.map((brand) => (
-                  <div
-                    key={brand.name}
-                    className="bg-white border border-[#D8D3C8] hover:border-[#0B2C59] transition flex flex-col justify-between p-4 group"
-                  >
-                    <div className="h-20 sm:h-24 flex items-center justify-center p-2">
-                      <img
-                        src={brand.image}
-                        alt={brand.name}
-                        className="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
-                      />
-                    </div>
-                    <div className="pt-3 mt-2 border-t border-[#E5E0D5] text-center">
-                      <div className="font-serif font-bold text-xs sm:text-sm text-[#0B2C59] leading-snug">
-                        {brand.name}
-                      </div>
-                      <div className="text-[10px] font-mono text-slate-500 mt-0.5">
-                        {brand.sector}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
+            <div className="relative w-full lg:w-72">
+              <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={customerQuery}
+                onChange={(e) => setCustomerQuery(e.target.value)}
+                placeholder="Cari nama pelanggan..."
+                className="w-full pl-10 pr-4 py-2 rounded-full text-xs bg-[#FBF9F5] border border-[#EAE4D7] focus:outline-none focus:border-[#2563EB]"
+              />
+            </div>
           </div>
 
-          {/* 3. TANGGUNG JAWAB SOSIAL PERUSAHAAN (CSR) */}
-          <div className="pt-4 border-t border-[#D8D3C8]">
-            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-              <div>
-                <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8102E] font-bold">
-                  <HeartHandshake className="h-4 w-4" />
-                  Bagian 3 · Tanggung Jawab Sosial Perusahaan (CSR)
-                </div>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#0B2C59] mt-2">
-                  Memberi Manfaat bagi Masyarakat &amp; Ekosistem Pesisir
-                </h2>
-              </div>
-              <Link
-                href="/csr"
-                className="text-xs font-semibold uppercase tracking-[0.14em] bg-[#0B2C59] text-white px-4 py-2.5 hover:bg-[#C8102E] transition"
-              >
-                Buka Halaman CSR Lengkap
-              </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              {CUSTOMER_SECTORS.map((sector) => {
+                const count =
+                  sector.key === "Semua"
+                    ? ASIA_GROUP_DATA.customerLogos.length
+                    : ASIA_GROUP_DATA.customerLogos.filter(
+                        (b) => b.sector === sector.key
+                      ).length;
+                return (
+                  <button
+                    key={sector.key}
+                    type="button"
+                    onClick={() => setActiveSector(sector.key)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
+                      activeSector === sector.key
+                        ? "bg-[#2563EB] text-white"
+                        : "bg-[#FBF9F5] border border-[#EAE4D7] text-slate-600 hover:border-[#93C5FD]"
+                    }`}
+                  >
+                    {sector.label} ({count})
+                  </button>
+                );
+              })}
             </div>
+            <span className="text-xs font-medium text-[#2563EB]">
+              Menampilkan {filteredCustomers.length} dari{" "}
+              {ASIA_GROUP_DATA.customerLogos.length} pelanggan
+            </span>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {ASIA_GROUP_DATA.csrInitiatives.map((csr) => (
+          {filteredCustomers.length === 0 ? (
+            <div className="py-12 text-center text-sm text-slate-500">
+              Tidak ada pelanggan yang cocok dengan pencarian &ldquo;
+              {customerQuery}&rdquo;.
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3.5">
+              {filteredCustomers.map((brand) => (
                 <div
-                  key={csr.id}
-                  className="bg-white border border-[#D8D3C8] flex flex-col sm:flex-row overflow-hidden"
+                  key={brand.name}
+                  className="rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] hover:border-[#93C5FD] transition p-3.5 text-center flex flex-col justify-between"
                 >
-                  <img
-                    src={csr.photo}
-                    alt={csr.title}
-                    className="sm:w-48 h-52 sm:h-auto object-cover shrink-0"
-                  />
-                  <div className="p-5 flex flex-col justify-between">
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#C8102E]">
-                        {csr.entity}
-                      </span>
-                      <h3 className="font-serif text-lg font-bold text-[#0B2C59] mt-1">
-                        {csr.title}
-                      </h3>
-                      <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                        {csr.details}
-                      </p>
+                  <div className="h-18 flex items-center justify-center p-1.5">
+                    <img
+                      src={brand.image}
+                      alt={brand.name}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                  <div className="pt-2 border-t border-[#EAE4D7]/80 mt-2">
+                    <div className="text-xs font-medium text-[#0F3460] leading-snug">
+                      {brand.name}
                     </div>
-                    <div className="mt-4 pt-2 border-t border-[#E5E0D5] flex items-center justify-between text-[11px] text-slate-500">
-                      <span>{csr.location}</span>
-                      <span className="font-semibold text-[#0B2C59]">
-                        {csr.metricBadge}
-                      </span>
+                    <div className="text-[10px] text-slate-400 mt-0.5">
+                      {brand.sector}
                     </div>
                   </div>
                 </div>
               ))}
             </div>
+          )}
+        </section>
+
+        {/* Tautan ke Halaman CSR */}
+        <section className="rounded-3xl bg-[#EFF6FF]/70 border border-[#DCE6F2] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <div className="font-serif text-xl text-[#0F3460]">
+              Program CSR &amp; Keberlanjutan Asia Group
+            </div>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Lihat aksi bersih pantai Kenjeran, konservasi 500 bibit mangrove
+              Wonorejo, bakti sosial Panti Werdha Hargo Dedali, dan Sola Gratia.
+            </p>
           </div>
+          <Link
+            href="/csr"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#2563EB] transition shrink-0"
+          >
+            Buka Halaman CSR <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </section>
       </main>
 
