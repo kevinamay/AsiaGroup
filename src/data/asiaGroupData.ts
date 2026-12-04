@@ -17,6 +17,8 @@ export interface Subsidiary {
   location: string;
   tagline: string;
   summary: string;
+  fullParagraphs: string[];
+  productList?: string[];
   highlights: string[];
   materialsOrFocus: string[];
   sectors: string[];
@@ -232,15 +234,38 @@ export const ASIA_GROUP_DATA = {
       shortName: "CV Asia",
       established: "1982",
       category: "Manufaktur Plastik",
-      location: "Kawasan Industri SIER, Surabaya (4.600 m² + ekspansi 1,25 ha)",
+      location: "Kawasan Industri SIER, Surabaya (4.600 m² + ekspansi 1,25 ha pada 2011)",
       tagline: "Pabrik Perintis & Pemimpin Kemasan Lintas Sektor",
       summary:
         "Didirikan pada tahun 1982 di Kawasan Industri SIER Surabaya di atas lahan 4.600 m² dan diperluas 1,25 hektare pada 2011, CV Asia memproduksi perlengkapan logistik industri tugas berat, peralatan keselamatan lalu lintas, serta kemasan food-grade.",
+      fullParagraphs: [
+        "Pada tahun 1982, Asia Group mendirikan pabrik pertamanya, CV Asia, di Kawasan Industri SIER, Surabaya, di atas lahan seluas 4.600 meter persegi. CV Asia berfokus pada manufaktur plastik dan telah berkembang menjadi salah satu pemain utama di industri ini.",
+        "Perusahaan ini memproduksi beragam produk plastik—mulai dari palet plastik, keranjang industri, foldable boxes, traffic cones, traffic blocks, botol plastik PET (untuk minuman, minyak goreng, pupuk, dan kosmetik), toples bumbu, galon plastik PET, jerigen plastik, botol plastik HDPE, kaleng plastik, ember (pails), float balls, crab baskets, hingga shell baskets.",
+        "Pada tahun 2011, untuk meningkatkan kapasitas produksi, CV Asia memperluas fasilitasnya dengan mengakuisisi lahan tambahan seluas 1,25 hektare di Kawasan Industri SIER, Surabaya, guna memenuhi permintaan pasar yang terus bertumbuh.",
+        "Melalui keahlian puluhan tahun dan komitmen pada kualitas, CV Asia terus menghadirkan produk bermutu tinggi bagi sektor makanan dan minuman, bahan kimia, dan kosmetik—dengan investasi berkelanjutan pada inovasi, keberlanjutan, serta kepuasan pelanggan.",
+      ],
+      productList: [
+        "Palet Plastik",
+        "Keranjang Industri",
+        "Foldable Boxes",
+        "Traffic Cones",
+        "Traffic Blocks",
+        "Botol PET (Minuman, Minyak Goreng, Pupuk, Kosmetik)",
+        "Toples Bumbu",
+        "Galon PET",
+        "Jerigen Plastik",
+        "Botol HDPE",
+        "Kaleng Plastik",
+        "Ember (Pails)",
+        "Float Balls",
+        "Crab Baskets",
+        "Shell Baskets",
+      ],
       highlights: [
-        "Palet plastik, keranjang industri, kotak lipat, serta keranjang kepiting & kerang",
-        "Traffic cone & traffic block untuk keselamatan jalan raya",
-        "Botol PET (minuman, minyak goreng, pupuk, kosmetik), toples bumbu & galon PET",
-        "Botol plastik HDPE, jerigen, kaleng plastik, pail, dan bola pelampung",
+        "Berdiri 1982 di Kawasan Industri SIER, Surabaya (4.600 m²)",
+        "Ekspansi fasilitas +1,25 hektare di SIER pada tahun 2011",
+        "Lini lengkap logistik industri, keselamatan jalan & kemasan F&B",
+        "Melayani sektor makanan & minuman, kimia, kosmetik & perikanan",
       ],
       materialsOrFocus: ["PET", "HDPE", "Injection Moulding", "Blow Moulding"],
       sectors: ["Makanan & Minuman", "Bahan Kimia", "Kosmetik", "Logistik & Perikanan"],
@@ -253,17 +278,30 @@ export const ASIA_GROUP_DATA = {
       shortName: "ASPRA",
       established: "1991",
       category: "Manufaktur Plastik",
-      location: "Sidoarjo, Surabaya & Gunung Gangsir (Fasilitas Galon PET 2024)",
-      tagline: "Kemasan Standar & Kustom untuk UMKM hingga Industri Besar",
+      location: "Sidoarjo & Gunung Gangsir, Pasuruan (Fasilitas Galon PET 2024)",
+      tagline: "Kemasan Standar & Custom untuk UMKM hingga Industri Besar",
       summary:
-        "Didirikan pada 1991 dengan nama PT Naralex di Sidoarjo, PT Asia Pramulia Tbk (ASPRA) menghadirkan solusi kemasan PET, HDPE, dan PP standar maupun kustom, serta berekspansi pada 2024 melalui fasilitas khusus galon air PET di Gunung Gangsir.",
-      highlights: [
-        "Botol, toples, dan wadah kemasan standar maupun desain kustom",
-        "Fasilitas produksi modern untuk melayani UMKM hingga korporasi besar",
-        "Pabrik baru 2024 di Gunung Gangsir khusus galon air PET bagi industri air minum",
-        "Operasional kemasan plastik pangan bersertifikat HACCP",
+        "Didirikan pada 1991 sebagai PT Naralex di Sidoarjo, PT Asia Pramulia Tbk (ASPRA) memproduksi kemasan PET, HDPE, dan PP standar maupun custom, serta membuka fasilitas baru di Gunung Gangsir pada 2024 khusus untuk bisnis galon air PET.",
+      fullParagraphs: [
+        "Pada tahun 1991, Asia Group mendirikan PT Naralex di Sidoarjo, Jawa Timur, untuk memenuhi meningkatnya kebutuhan kemasan plastik di kawasan tersebut. Perusahaan yang kini dikenal sebagai PT Asia Pramulia Tbk (ASPRA) berfokus menyediakan solusi kemasan bagi berbagai skala usaha—mulai dari UMKM hingga industri besar.",
+        "PT Asia Pramulia Tbk memproduksi kemasan plastik berbahan PET, HDPE, dan PP berupa botol, wadah, serta berbagai item kemasan lain untuk sektor makanan & minuman, kosmetik, dan bahan kimia, dengan pilihan produk standar maupun custom sesuai kebutuhan pelanggan.",
+        "Dengan komitmen pada inovasi, kualitas, dan keberlanjutan, fasilitas produksi modern ASPRA memastikan setiap produk memenuhi standar mutu tertinggi guna memperkuat citra merek klien melalui kemasan yang efisien dan andal.",
+        "Pada tahun 2024, PT Asia Pramulia Tbk memulai fasilitas pabrik baru di Gunung Gangsir, Pasuruan sebagai dedikasi untuk mengembangkan bisnis galon air PET guna menjawab pesatnya kebutuhan industri air minum di kawasan sekitar.",
       ],
-      materialsOrFocus: ["PET", "HDPE", "PP", "Kemasan Kustom"],
+      productList: [
+        "Botol PET, HDPE & PP",
+        "Toples & Wadah Kemasan",
+        "Kemasan Standar (Catalog)",
+        "Kemasan Custom (Desain Khusus)",
+        "Galon Air PET (Pabrik Gunung Gangsir 2024)",
+      ],
+      highlights: [
+        "Berdiri 1991 di Sidoarjo dengan nama awal PT Naralex",
+        "Fasilitas baru Gunung Gangsir (2024) khusus galon air PET",
+        "Opsi kemasan standar & custom berbahan PET, HDPE, dan PP",
+        "Melayani UMKM hingga korporasi besar (F&B, kosmetik & kimia)",
+      ],
+      materialsOrFocus: ["PET", "HDPE", "PP", "Standar & Custom"],
       sectors: ["Makanan & Minuman", "Air Minum", "Kosmetik", "Bahan Kimia"],
       logo: "/images/logo_perusahaan/aspra.png",
       photo: "/images/crops/div-aspra.jpg",
@@ -274,17 +312,29 @@ export const ASIA_GROUP_DATA = {
       shortName: "Bioplast",
       established: "2000",
       category: "Manufaktur Plastik",
-      location: "Pasar Kemis, Tangerang, Banten",
-      tagline: "Pusat Manufaktur Jawa Barat untuk Wilayah Indonesia Barat",
+      location: "Pasar Kemis, Tangerang, Jawa Barat",
+      tagline: "Pusat Manufaktur Jawa Barat untuk Pasar Indonesia Bagian Barat",
       summary:
-        "Didirikan pada tahun 2000 (sebelumnya Central Asia) sebagai pabrik manufaktur ketiga Asia Group di Pasar Kemis, Tangerang guna memperkuat distribusi wilayah Jawa Barat dan pelanggan nasional.",
-      highlights: [
-        "Pusat manufaktur strategis di Pasar Kemis, Tangerang",
-        "Beragam produk kemasan berbahan PET, HDPE, dan PP",
-        "Tersedia pilihan produk katalog standar maupun kemasan kustom",
-        "Mendukung kebutuhan pelaku UMKM dan klien industri skala besar",
+        "Berdiri tahun 2000 (awalnya bernama Central Asia) di Pasar Kemis, Tangerang, PT Bioplast Unggul memproduksi kemasan plastik PET, HDPE, dan PP (standar & custom) untuk melayani pasar Jawa Barat dan sekitarnya.",
+      fullParagraphs: [
+        "Pada tahun 2000, Asia Group memperluas operasinya ke Jawa Barat dengan mendirikan pabrik manufaktur ketiga, Central Asia, di Pasar Kemis, Tangerang. Pabrik ini kini beroperasi dengan nama PT Bioplast Unggul.",
+        "PT Bioplast Unggul berfokus pada manufaktur kemasan plastik dengan menyediakan solusi kemasan yang andal bagi pelaku usaha kecil dan menengah (UMKM) maupun industri skala besar.",
+        "Pabrik ini memproduksi beragam kemasan plastik berbahan PET, HDPE, dan PP berkualitas tinggi untuk sektor makanan dan minuman, kosmetik, bahan kimia, dan lainnya—tersedia dalam opsi kemasan standar maupun custom.",
+        "Sebagai bagian integral dari Asia Group, lokasi strategis PT Bioplast Unggul di Jawa Barat semakin memperkuat posisi grup di pasar regional dan memperluas jangkauan layanan pelanggan di wilayah barat Indonesia.",
       ],
-      materialsOrFocus: ["PET", "HDPE", "PP", "Distribusi Regional"],
+      productList: [
+        "Botol & Toples PET",
+        "Wadah Kemasan HDPE & PP",
+        "Kemasan Standar",
+        "Kemasan Custom",
+      ],
+      highlights: [
+        "Berdiri tahun 2000 (awalnya Central Asia) di Pasar Kemis, Tangerang",
+        "Pabrik manufaktur strategis melayani Jawa Barat dan sekitarnya",
+        "Kemasan PET, HDPE, dan PP tersedia dalam pilihan standar & custom",
+        "Mendukung kebutuhan UMKM hingga perusahaan industri berskala besar",
+      ],
+      materialsOrFocus: ["PET", "HDPE", "PP", "Standar & Custom"],
       sectors: ["Makanan & Minuman", "Kosmetik", "Bahan Kimia"],
       logo: "/images/logo_perusahaan/bioplas%20(1).png",
       photo: "/images/crops/div-bioplast.jpg",
@@ -299,6 +349,11 @@ export const ASIA_GROUP_DATA = {
       tagline: "Pusat Pengolahan & Daur Ulang Plastik Sirkular Seluas 15 Hektare",
       summary:
         "Fasilitas pengolahan dan daur ulang limbah plastik seluas 15 hektare di Gunung Gangsir, Pasuruan yang mengubah limbah plastik pascakonsumsi dan industri menjadi bahan baku daur ulang bagi produsen dalam dan luar negeri.",
+      fullParagraphs: [
+        "Pada tahun 2015, Asia Group memperluas inisiatif keberlanjutan lingkungannya dengan mengakuisisi lahan seluas 15 hektare di Kawasan Industri Gunung Gangsir, Pasuruan.",
+        "Pengembangan tersebut menandai berdirinya fasilitas pengolahan dan daur ulang limbah plastik PT Asia Plastik. Sebagai wujud komitmen terhadap ekonomi sirkular, PT Asia Plastik berfokus mengolah limbah plastik pascakonsumsi dan industri menjadi material daur ulang bermutu tinggi—khususnya jenis PET, HDPE, dan PP—menjadi bahan baku siap pakai bagi produsen plastik di seluruh Indonesia dan mancanegara.",
+        "Di tengah meningkatnya kesadaran global akan isu limbah plastik, PT Asia Plastik memegang peran penting dalam rantai pasok terintegrasi Asia Group—tidak hanya memenuhi kebutuhan bahan baku internal, tetapi juga mengurangi sampah TPA serta menjaga kelestarian sumber daya.",
+      ],
       highlights: [
         "Mengolah limbah PET, HDPE, dan PP menjadi bahan baku daur ulang bermutu tinggi",
         "Mendukung rantai pasok tertutup (closed-loop) terintegrasi Asia Group",
@@ -320,6 +375,11 @@ export const ASIA_GROUP_DATA = {
       tagline: "Solusi Geosintetik, Produksi Mandiri PVD & Sistem Draincell Infrastruktur Sipil",
       summary:
         "Berbasis di Surabaya, PT Yoewono Jaya Mandiri (YJM) berkembang dari perdagangan cetakan preform menjadi pemasok khusus sekaligus produsen mandiri geosintetik, Prefabricated Vertical Drains (PVD), dan sistem draincell.",
+      fullParagraphs: [
+        "PT Yoewono Jaya Mandiri (YJM) adalah perusahaan perdagangan dan manufaktur yang berfokus pada material geosintetik, sekaligus produsen mandiri Prefabricated Vertical Drains (PVD) dan sistem draincell. Berbasis di Surabaya, perusahaan ini menyediakan produk dan layanan berkualitas bagi proyek teknik sipil, konstruksi, dan infrastruktur di seluruh Indonesia.",
+        "Fokus utama YJM terletak pada penyediaan material geosintetik mutakhir untuk stabilisasi tanah, pengendalian erosi, drainase, dan perkuatan struktur—dengan produksi mandiri PVD dan draincell yang banyak diaplikasikan pada reklamasi lahan, konstruksi jalan, dan perbaikan fondasi.",
+        "Dengan tim ahli yang berdedikasi dan portofolio proyek nasional yang kuat, YJM berkomitmen menghadirkan solusi ramah lingkungan dan andal secara teknis demi membangun infrastruktur yang lebih aman, kuat, dan berkelanjutan.",
+      ],
       highlights: [
         "Produksi mandiri Prefabricated Vertical Drains (PVD) dan sistem draincell",
         "Solusi geosintetik untuk stabilisasi tanah, pengendalian erosi, dan drainase",
@@ -341,6 +401,10 @@ export const ASIA_GROUP_DATA = {
       tagline: "Mesin Kemasan Plastik & Teknologi PET Blow-Molding Berperforma Tinggi",
       summary:
         "Didukung pengalaman industri grup hampir 40 tahun, JIM menyediakan mesin produksi kemasan plastik berperforma tinggi dengan spesialisasi utama pada teknologi mesin PET blow-molding.",
+      fullParagraphs: [
+        "PT Jaya Inovatif Masindo (JIM) adalah perusahaan yang berfokus pada penyediaan mesin produksi kemasan plastik dengan spesialisasi utama pada teknologi PET blow-molding. Didukung hampir 40 tahun pengalaman industri grup, JIM berkomitmen menghadirkan solusi inovatif bagi kebutuhan pelanggan yang terus berkembang.",
+        "JIM menyediakan mesin berperforma tinggi yang dirancang untuk meningkatkan efisiensi, menjaga konsistensi produk, dan mendukung skalabilitas bisnis di berbagai ukuran usaha—didampingi tim ahli mulai dari pemilihan mesin, instalasi, hingga layanan purna jual dan dukungan teknis.",
+      ],
       highlights: [
         "Mesin PET blow-molding yang dirancang untuk efisiensi dan konsistensi produk",
         "Pendampingan menyeluruh mulai dari pemilihan mesin hingga instalasi",
@@ -362,6 +426,11 @@ export const ASIA_GROUP_DATA = {
       tagline: "Distributor Resin Plastik Tepercaya Melayani 500+ Pelanggan B2B",
       summary:
         "Didirikan pada 2002 (berganti nama dari Himpunan Abadi pada 2024), Siaplast mendistribusikan resin plastik berkualitas tinggi dari pemasok lokal dan internasional terkemuka dengan skema pembelian grosir yang fleksibel.",
+      fullParagraphs: [
+        "Didirikan pada tahun 2002, PT Sinergi Abadi Plastik (dikenal sebagai Siaplast, sebelumnya bernama Himpunan Abadi) adalah distributor tepercaya bijih/resin plastik berkualitas tinggi yang dipasok langsung dari produsen lokal dan internasional terkemuka.",
+        "Siaplast menyediakan pilihan polimer lengkap—meliputi PE, PP, PET, HDPE, LDPE, LLDPE, dan ABS—yang kompatibel dengan berbagai metode manufaktur seperti injection molding, blow molding, ekstrusi, thermoforming, dan compression molding untuk wadah makanan, kemasan industri, perlengkapan rumah tangga, otomotif, furnitur, dan mainan.",
+        "Telah melayani lebih dari 500 pelanggan B2B selama lebih dari 20 tahun, Siaplast menawarkan harga grosir yang kompetitif serta opsi pembayaran yang fleksibel sesuai kebutuhan bisnis mitra industri.",
+      ],
       highlights: [
         "Ragam polimer lengkap: PE, PP, PET, HDPE, LDPE, LLDPE, dan ABS",
         "Kompatibel dengan injection molding, blow molding, ekstrusi, thermoforming & compression molding",
