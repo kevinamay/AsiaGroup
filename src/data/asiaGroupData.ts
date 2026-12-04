@@ -345,14 +345,20 @@ export const ASIA_GROUP_DATA = {
       shortName: "Asia Plastik Daur Ulang",
       established: "2015",
       category: "Daur Ulang",
-      location: "Kawasan Industri Gunung Gangsir, Pasuruan (15 Hektare)",
+      location: "Gunung Gangsir, Pasuruan (15 Hektare)",
       tagline: "Pusat Pengolahan & Daur Ulang Plastik Sirkular Seluas 15 Hektare",
       summary:
-        "Fasilitas pengolahan dan daur ulang limbah plastik seluas 15 hektare di Gunung Gangsir, Pasuruan yang mengubah limbah plastik pascakonsumsi dan industri menjadi bahan baku daur ulang bagi produsen dalam dan luar negeri.",
+        "Berdiri pada 2015 di atas lahan 15 hektare di Gunung Gangsir, Pasuruan, PT Asia Plastik mengolah limbah plastik pascakonsumsi dan industri (PET, HDPE, PP) menjadi bahan baku daur ulang berkualitas untuk kebutuhan internal grup maupun produsen plastik dalam dan luar negeri.",
       fullParagraphs: [
         "Pada tahun 2015, Asia Group memperluas inisiatif keberlanjutan lingkungannya dengan mengakuisisi lahan seluas 15 hektare di Kawasan Industri Gunung Gangsir, Pasuruan.",
-        "Pengembangan tersebut menandai berdirinya fasilitas pengolahan dan daur ulang limbah plastik PT Asia Plastik. Sebagai wujud komitmen terhadap ekonomi sirkular, PT Asia Plastik berfokus mengolah limbah plastik pascakonsumsi dan industri menjadi material daur ulang bermutu tinggi—khususnya jenis PET, HDPE, dan PP—menjadi bahan baku siap pakai bagi produsen plastik di seluruh Indonesia dan mancanegara.",
+        "Pengembangan tersebut menandai berdirinya fasilitas pengolahan dan daur ulang limbah plastik PT Asia Plastik. Sebagai wujud komitmen terhadap ekonomi sirkular, PT Asia Plastik berfokus mengolah limbah plastik pascakonsumsi dan industri menjadi material daur ulang bermutu tinggi—khususnya jenis PET, HDPE, dan PP—untuk kebutuhan internal grup maupun produsen plastik di dalam dan luar negeri.",
         "Di tengah meningkatnya kesadaran global akan isu limbah plastik, PT Asia Plastik memegang peran penting dalam rantai pasok terintegrasi Asia Group—tidak hanya memenuhi kebutuhan bahan baku internal, tetapi juga mengurangi sampah TPA serta menjaga kelestarian sumber daya.",
+      ],
+      productList: [
+        "Bahan Baku Daur Ulang PET",
+        "Bahan Baku Daur Ulang HDPE",
+        "Bahan Baku Daur Ulang PP",
+        "Pengolahan Limbah Pascakonsumsi & Industri",
       ],
       highlights: [
         "Mengolah limbah PET, HDPE, dan PP menjadi bahan baku daur ulang bermutu tinggi",
@@ -380,6 +386,13 @@ export const ASIA_GROUP_DATA = {
         "Fokus utama YJM terletak pada penyediaan material geosintetik mutakhir untuk stabilisasi tanah, pengendalian erosi, drainase, dan perkuatan struktur—dengan produksi mandiri PVD dan draincell yang banyak diaplikasikan pada reklamasi lahan, konstruksi jalan, dan perbaikan fondasi.",
         "Dengan tim ahli yang berdedikasi dan portofolio proyek nasional yang kuat, YJM berkomitmen menghadirkan solusi ramah lingkungan dan andal secara teknis demi membangun infrastruktur yang lebih aman, kuat, dan berkelanjutan.",
       ],
+      productList: [
+        "Material Geosintetik",
+        "Prefabricated Vertical Drains (PVD) — In-House",
+        "Sistem Draincell — In-House",
+        "Stabilisasi Tanah & Pengendalian Erosi",
+        "Reklamasi Lahan, Jalan & Perbaikan Fondasi",
+      ],
       highlights: [
         "Produksi mandiri Prefabricated Vertical Drains (PVD) dan sistem draincell",
         "Solusi geosintetik untuk stabilisasi tanah, pengendalian erosi, dan drainase",
@@ -405,6 +418,12 @@ export const ASIA_GROUP_DATA = {
         "PT Jaya Inovatif Masindo (JIM) adalah perusahaan yang berfokus pada penyediaan mesin produksi kemasan plastik dengan spesialisasi utama pada teknologi PET blow-molding. Didukung hampir 40 tahun pengalaman industri grup, JIM berkomitmen menghadirkan solusi inovatif bagi kebutuhan pelanggan yang terus berkembang.",
         "JIM menyediakan mesin berperforma tinggi yang dirancang untuk meningkatkan efisiensi, menjaga konsistensi produk, dan mendukung skalabilitas bisnis di berbagai ukuran usaha—didampingi tim ahli mulai dari pemilihan mesin, instalasi, hingga layanan purna jual dan dukungan teknis.",
       ],
+      productList: [
+        "Mesin PET Blow-Molding",
+        "Mesin Produksi Kemasan Plastik",
+        "Konsultasi Pemilihan Mesin",
+        "Instalasi & Layanan Purnajual",
+      ],
       highlights: [
         "Mesin PET blow-molding yang dirancang untuk efisiensi dan konsistensi produk",
         "Pendampingan menyeluruh mulai dari pemilihan mesin hingga instalasi",
@@ -429,7 +448,14 @@ export const ASIA_GROUP_DATA = {
       fullParagraphs: [
         "Didirikan pada tahun 2002, PT Sinergi Abadi Plastik (dikenal sebagai Siaplast, sebelumnya bernama Himpunan Abadi) adalah distributor tepercaya bijih/resin plastik berkualitas tinggi yang dipasok langsung dari produsen lokal dan internasional terkemuka.",
         "Siaplast menyediakan pilihan polimer lengkap—meliputi PE, PP, PET, HDPE, LDPE, LLDPE, dan ABS—yang kompatibel dengan berbagai metode manufaktur seperti injection molding, blow molding, ekstrusi, thermoforming, dan compression molding untuk wadah makanan, kemasan industri, perlengkapan rumah tangga, otomotif, furnitur, dan mainan.",
-        "Telah melayani lebih dari 500 pelanggan B2B selama lebih dari 20 tahun, Siaplast menawarkan harga grosir yang kompetitif serta opsi pembayaran yang fleksibel sesuai kebutuhan bisnis mitra industri.",
+        "Telah melayani lebih dari 500 pelanggan B2B selama lebih dari 20 tahun, Siaplast menawarkan harga grosir yang kompetitif serta opsi pembayaran yang fleksibel sesuai kebutuhan bisnis mitra industri (siaplast.id).",
+      ],
+      productList: [
+        "Resin PE & PP",
+        "Resin PET & HDPE",
+        "Resin LDPE, LLDPE & ABS",
+        "Injection & Blow Molding",
+        "Extrusion, Thermoforming & Compression Molding",
       ],
       highlights: [
         "Ragam polimer lengkap: PE, PP, PET, HDPE, LDPE, LLDPE, dan ABS",

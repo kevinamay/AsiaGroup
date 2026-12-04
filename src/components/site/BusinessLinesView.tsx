@@ -375,7 +375,7 @@ export function BusinessLinesView() {
                               <div className="bg-[#F7F5F0] border border-[#D8D3C8] p-5">
                                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0B2C59] mb-3">
                                   <Package className="h-4 w-4 text-[#C8102E]" />
-                                  Produk yang Diproduksi ({sub.productList.length})
+                                  Produk &amp; Layanan Utama ({sub.productList.length})
                                 </div>
                                 <div className="flex flex-wrap gap-1.5">
                                   {sub.productList.map((prod) => (
