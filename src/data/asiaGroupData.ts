@@ -142,7 +142,7 @@ export const ASIA_GROUP_DATA = {
     name: "Alex Yoe",
     title: "Pendiri Asia Group",
     birth: "Surabaya, 21 Januari 1955",
-    photo: "/images/foto/FOTO%20PAK%20ALEX.jpg",
+    photo: "/images/foto/FOTO%20PAK%20ALEX%203.jpg",
     bio: "Bapak Alex Yoe lahir di Surabaya pada 21 Januari 1955. Tumbuh dalam keluarga dengan latar belakang industri manufaktur plastik membuatnya akrab dengan seluk-beluk bisnis ini sejak usia muda. Pada usia 20-an, beliau mulai merintis fasilitas manufaktur helm plastik sendiri yang sukses besar di pasaran. Hingga kini, semangat terbesar Bapak Alex adalah terus belajar dan mengadopsi teknologi manufaktur terbaru di industri plastik.",
     vision:
       "Terus mengejar pengetahuan dan inovasi yang didorong oleh rasa ingin tahu serta pertumbuhan yang berkelanjutan.",
