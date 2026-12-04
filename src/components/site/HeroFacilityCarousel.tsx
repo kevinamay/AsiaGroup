@@ -97,7 +97,7 @@ export function HeroFacilityCarousel() {
       </div>
 
       {/* Top-Left Clean Location & Building Badge */}
-      <div className="absolute top-3.5 left-3.5 sm:top-5 sm:left-5 max-w-[75%] rounded-full bg-white/90 backdrop-blur-md border border-[#DCE6F2] px-3.5 py-1.5 shadow-sm flex items-center gap-2 text-left">
+      <div className="absolute top-3.5 left-3.5 sm:top-5 sm:left-5 max-w-[85%] rounded-full bg-white/90 backdrop-blur-md border border-[#DCE6F2] px-3.5 py-1.5 shadow-sm flex items-center gap-2 text-left">
         <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
         <div className="truncate text-[11px] sm:text-xs">
           <span className="font-semibold text-[#0F3460]">
@@ -108,23 +108,6 @@ export function HeroFacilityCarousel() {
             · {currentSlide.location}
           </span>
         </div>
-      </div>
-
-      {/* Top-Right Slide Dots Indicator */}
-      <div className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 rounded-full bg-white/90 backdrop-blur-md border border-[#DCE6F2] px-2.5 py-1.5 shadow-sm flex items-center gap-1.5">
-        {FACILITY_SLIDES.map((slide, idx) => (
-          <button
-            key={slide.image}
-            type="button"
-            onClick={() => setActiveIndex(idx)}
-            aria-label={`Tampilkan foto ${slide.title}`}
-            className={`h-2 rounded-full transition-all cursor-pointer ${
-              idx === activeIndex
-                ? "w-6 bg-[#2563EB]"
-                : "w-2 bg-[#0F3460]/25 hover:bg-[#0F3460]/50"
-            }`}
-          />
-        ))}
       </div>
 
       {/* Left / Right Controls */}
