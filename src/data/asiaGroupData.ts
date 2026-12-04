@@ -166,7 +166,7 @@ export const ASIA_GROUP_DATA = {
       location: "Jawa Tengah",
       description:
         "Pada tahun 1985, bekerja sama dengan mitra bisnis, Asia Plastik berekspansi ke Jawa Tengah dengan mendirikan CV Asia Maju sebagai bagian dari pertumbuhan strategisnya.",
-      logo: "/images/crops/logo-cv-asia-maju.jpg",
+      logo: "/images/logo_perusahaan/cv-asia-maju.png",
       category: "Warisan",
     },
     {
