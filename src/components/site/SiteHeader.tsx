@@ -104,12 +104,16 @@ export function SiteHeader() {
         <div className="flex-1 lg:hidden" />
 
         {/* Far-Right Full-Height Solid CTA Block */}
-        <a
-          href="#kontak"
-          className="hidden sm:flex items-center justify-center px-6 lg:px-8 border-l border-[#D8D3C8] bg-[#0B2C59] text-white hover:bg-[#C8102E] transition font-mono text-[11px] uppercase tracking-[0.18em] font-semibold shrink-0"
+        <Link
+          href="/hubungi-kami"
+          className={`hidden sm:flex items-center justify-center px-6 lg:px-8 border-l border-[#D8D3C8] text-white transition font-mono text-[11px] uppercase tracking-[0.18em] font-semibold shrink-0 ${
+            pathname === "/hubungi-kami"
+              ? "bg-[#C8102E]"
+              : "bg-[#0B2C59] hover:bg-[#C8102E]"
+          }`}
         >
           Hubungi Kami
-        </a>
+        </Link>
 
         {/* Mobile Menu Toggle Cell */}
         <button
@@ -151,13 +155,15 @@ export function SiteHeader() {
               </div>
             );
           })}
-          <a
-            href="#kontak"
+          <Link
+            href="/hubungi-kami"
             onClick={() => setMobileMenuOpen(false)}
-            className="block sm:hidden px-6 py-4 font-mono text-xs uppercase tracking-[0.16em] font-semibold bg-[#0B2C59] text-white text-center"
+            className={`block sm:hidden px-6 py-4 font-mono text-xs uppercase tracking-[0.16em] font-semibold text-white text-center ${
+              pathname === "/hubungi-kami" ? "bg-[#C8102E]" : "bg-[#0B2C59]"
+            }`}
           >
             Hubungi Kami
-          </a>
+          </Link>
         </nav>
       )}
     </header>

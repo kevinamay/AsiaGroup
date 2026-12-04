@@ -32,6 +32,9 @@ export function SiteFooter() {
             <Link href="/csr" className="hover:text-amber-300 transition">
               CSR
             </Link>
+            <Link href="/hubungi-kami" className="hover:text-amber-300 transition">
+              Hubungi Kami
+            </Link>
           </div>
         </div>
 
