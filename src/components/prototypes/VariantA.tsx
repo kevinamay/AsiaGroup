@@ -787,7 +787,7 @@ export function VariantA({ isPrototype = false }: VariantAProps) {
                   ].map((brand, idx) => (
                     <div
                       key={`row1-${brand.name}-${idx}`}
-                      className="w-36 sm:w-44 h-20 sm:h-24 mr-4 shrink-0 border border-[#E5E0D5] bg-white p-3 flex items-center justify-center"
+                      className="w-36 sm:w-44 h-20 sm:h-24 mr-4 shrink-0 bg-white p-3 flex items-center justify-center"
                     >
                       <img
                         src={brand.image}
@@ -808,7 +808,7 @@ export function VariantA({ isPrototype = false }: VariantAProps) {
                   ].map((brand, idx) => (
                     <div
                       key={`row2-${brand.name}-${idx}`}
-                      className="w-36 sm:w-44 h-20 sm:h-24 mr-4 shrink-0 border border-[#E5E0D5] bg-white p-3 flex items-center justify-center"
+                      className="w-36 sm:w-44 h-20 sm:h-24 mr-4 shrink-0 bg-white p-3 flex items-center justify-center"
                     >
                       <img
                         src={brand.image}
