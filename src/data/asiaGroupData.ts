@@ -146,7 +146,7 @@ export const ASIA_GROUP_DATA = {
       location: "Pasar Kemis, Tangerang, Jawa Barat",
       description:
         "Pada tahun 2000, Asia Plastik melakukan ekspansi ke Jawa Barat dengan mendirikan pabrik Central Asia di Pasar Kemis, Tangerang, yang kini beroperasi dengan nama PT Bioplast Unggul.",
-      logo: "/images/crops/logo-bioplast.jpg",
+      logo: "/images/logo_perusahaan/bioplas%20(1).png",
       category: "Manufaktur Plastik",
     },
     {
@@ -286,7 +286,7 @@ export const ASIA_GROUP_DATA = {
       ],
       materialsOrFocus: ["PET", "HDPE", "PP", "Distribusi Regional"],
       sectors: ["Makanan & Minuman", "Kosmetik", "Bahan Kimia"],
-      logo: "/images/crops/logo-bioplast.jpg",
+      logo: "/images/logo_perusahaan/bioplas%20(1).png",
       photo: "/images/crops/div-bioplast.jpg",
     },
     {
