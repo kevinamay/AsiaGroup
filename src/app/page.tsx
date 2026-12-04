@@ -1,5 +1,5 @@
-import { VariantA } from "@/components/prototypes/VariantA";
+import { HomePageView } from "@/components/site/HomePageView";
 
 export default function HomePage() {
-  return <VariantA />;
+  return <HomePageView />;
 }
