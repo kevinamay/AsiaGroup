@@ -64,7 +64,7 @@ export const ASIA_GROUP_DATA = {
   brand: {
     name: "Asia Group",
     tagline: "Perusahaan manufaktur plastik terkemuka bertaraf global.",
-    logo: "/images/crops/logo-asia-group.jpg",
+    logo: "/images/logo_perusahaan/asiagroup.png",
     heroBuilding: "/images/crops/hero-building.jpg",
     heritageStore: "/images/crops/heritage-1962-store.jpg",
     foundedYear: 1962,

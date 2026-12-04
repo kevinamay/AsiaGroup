@@ -32,12 +32,12 @@ export function SiteHeader() {
         {/* Left Brand Cell */}
         <Link
           href="/"
-          className="flex items-center px-5 sm:px-7 border-r border-[#D8D3C8] shrink-0 hover:bg-[#F7F5F0]/60 transition"
+          className="flex items-center px-5 sm:px-7 py-1 border-r border-[#D8D3C8] shrink-0 hover:bg-[#F7F5F0]/60 transition"
         >
           <img
             src={ASIA_GROUP_DATA.brand.logo}
             alt="Logo Asia Group"
-            className="h-9 sm:h-10 w-auto object-contain"
+            className="h-11 sm:h-12 w-auto object-contain"
           />
         </Link>
 
