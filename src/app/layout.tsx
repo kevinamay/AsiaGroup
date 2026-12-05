@@ -7,8 +7,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/i18n/LanguageContext";
-import { FloatingWhatsAppWidget } from "@/components/site/FloatingWhatsAppWidget";
-import { AiAssistantWidget } from "@/components/site/AiAssistantWidget";
+import { FloatingActionDock } from "@/components/site/FloatingActionDock";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -49,8 +48,7 @@ export default function RootLayout({
       <body className="min-h-full font-sans bg-[#FBF9F5] text-[#0F3460] selection:bg-[#0F3460] selection:text-white">
         <LanguageProvider>
           {children}
-          <FloatingWhatsAppWidget />
-          <AiAssistantWidget />
+          <FloatingActionDock />
         </LanguageProvider>
       </body>
     </html>

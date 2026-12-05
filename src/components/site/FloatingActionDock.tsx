@@ -1,0 +1,44 @@
+"use client";
+
+import { useState } from "react";
+import { AiAssistantPanel, AiAssistantTrigger } from "./AiAssistantWidget";
+import {
+  WhatsAppDialogPanel,
+  WhatsAppTrigger,
+} from "./FloatingWhatsAppWidget";
+
+type ActivePanel = "ai" | "whatsapp" | null;
+
+export function FloatingActionDock() {
+  const [activePanel, setActivePanel] = useState<ActivePanel>(null);
+
+  return (
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5 print:hidden">
+      {/* Dialog Slot (renders cleanly above both stacked buttons) */}
+      <AiAssistantPanel
+        isOpen={activePanel === "ai"}
+        onClose={() => setActivePanel(null)}
+      />
+
+      {activePanel === "whatsapp" && (
+        <WhatsAppDialogPanel onClose={() => setActivePanel(null)} />
+      )}
+
+      {/* Vertical Stack: AI Button directly above Chat Sales B2B */}
+      <div className="flex flex-col items-end gap-2">
+        <AiAssistantTrigger
+          isOpen={activePanel === "ai"}
+          onClick={() =>
+            setActivePanel((prev) => (prev === "ai" ? null : "ai"))
+          }
+        />
+        <WhatsAppTrigger
+          isOpen={activePanel === "whatsapp"}
+          onClick={() =>
+            setActivePanel((prev) => (prev === "whatsapp" ? null : "whatsapp"))
+          }
+        />
+      </div>
+    </div>
+  );
+}

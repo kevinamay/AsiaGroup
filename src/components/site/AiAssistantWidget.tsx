@@ -96,11 +96,16 @@ const AI_WIDGET_TEXTS: Record<Locale, WidgetTexts> = {
   },
 };
 
-export function AiAssistantWidget() {
+export function AiAssistantPanel({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   const { locale } = useLanguage();
   const t = AI_WIDGET_TEXTS[locale];
 
-  const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState("");
@@ -183,182 +188,190 @@ export function AiAssistantWidget() {
     messages.length === 0 ? t.starterPrompts : suggestions;
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 print:hidden">
-      {isOpen && (
-        <div
-          role="dialog"
-          aria-label={t.title}
-          className="w-[calc(100vw-2.5rem)] sm:w-96 rounded-3xl bg-white border border-[#DCE6F2] shadow-2xl overflow-hidden flex flex-col max-h-[78vh]"
-        >
-          {/* Header */}
-          <div className="bg-gradient-to-r from-[#0F3460] via-[#174680] to-[#2563EB] text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">
-            <div className="flex items-start gap-2.5 min-w-0">
-              <span className="h-8 w-8 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0 mt-0.5">
-                <Sparkles className="h-4 w-4 text-[#93C5FD]" />
-              </span>
-              <div className="min-w-0">
-                <div className="font-serif text-base font-medium flex items-center gap-2">
-                  <span className="truncate">{t.title}</span>
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
-                </div>
-                <p className="text-[11px] text-slate-200 mt-0.5 leading-snug">
-                  {t.subtitle}
-                </p>
-              </div>
+    <div
+      role="dialog"
+      aria-label={t.title}
+      aria-hidden={!isOpen}
+      className={`${
+        isOpen ? "flex" : "hidden"
+      } w-[calc(100vw-2.5rem)] sm:w-96 rounded-3xl bg-white border border-[#DCE6F2] shadow-2xl overflow-hidden flex-col max-h-[70vh]`}
+    >
+      {/* Header */}
+      <div className="bg-gradient-to-r from-[#0F3460] via-[#174680] to-[#2563EB] text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">
+        <div className="flex items-start gap-2.5 min-w-0">
+          <span className="h-8 w-8 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0 mt-0.5">
+            <Sparkles className="h-4 w-4 text-[#93C5FD]" />
+          </span>
+          <div className="min-w-0">
+            <div className="font-serif text-base font-medium flex items-center gap-2">
+              <span className="truncate">{t.title}</span>
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
             </div>
-
-            <div className="flex items-center gap-1 shrink-0">
-              {messages.length > 0 && (
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  aria-label={t.resetAria}
-                  title={t.resetAria}
-                  className="p-1.5 rounded-full bg-white/15 hover:bg-white/25 transition cursor-pointer"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label={t.closeAria}
-                className="p-1.5 rounded-full bg-white/15 hover:bg-white/25 transition cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+            <p className="text-[11px] text-slate-200 mt-0.5 leading-snug">
+              {t.subtitle}
+            </p>
           </div>
+        </div>
 
-          {/* Chat Message Stream */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FBF9F5]">
-            {/* Initial Greeting */}
-            <div className="flex items-start gap-2.5">
+        <div className="flex items-center gap-1 shrink-0">
+          {messages.length > 0 && (
+            <button
+              type="button"
+              onClick={handleReset}
+              aria-label={t.resetAria}
+              title={t.resetAria}
+              className="p-1.5 rounded-full bg-white/15 hover:bg-white/25 transition cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t.closeAria}
+            className="p-1.5 rounded-full bg-white/15 hover:bg-white/25 transition cursor-pointer"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Chat Message Stream */}
+      <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FBF9F5]">
+        {/* Initial Greeting */}
+        <div className="flex items-start gap-2.5">
+          <span className="h-7 w-7 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
+            <Bot className="h-3.5 w-3.5" />
+          </span>
+          <div className="rounded-2xl rounded-tl-xs bg-white border border-[#EAE4D7] px-3.5 py-2.5 text-xs text-[#0F3460] leading-relaxed shadow-2xs">
+            {t.welcome}
+          </div>
+        </div>
+
+        {messages.map((msg) => (
+          <div
+            key={msg.id}
+            className={`flex ${
+              msg.role === "user" ? "justify-end" : "items-start gap-2.5"
+            }`}
+          >
+            {msg.role === "assistant" && (
               <span className="h-7 w-7 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
                 <Bot className="h-3.5 w-3.5" />
               </span>
-              <div className="rounded-2xl rounded-tl-xs bg-white border border-[#EAE4D7] px-3.5 py-2.5 text-xs text-[#0F3460] leading-relaxed shadow-2xs">
-                {t.welcome}
-              </div>
+            )}
+
+            <div
+              className={`max-w-[85%] space-y-2 ${
+                msg.role === "user"
+                  ? "rounded-2xl rounded-tr-xs bg-[#0F3460] text-white px-3.5 py-2.5 text-xs leading-relaxed"
+                  : "rounded-2xl rounded-tl-xs bg-white border border-[#EAE4D7] px-3.5 py-2.5 text-xs text-slate-700 leading-relaxed shadow-2xs"
+              }`}
+            >
+              <div className="whitespace-pre-line">{msg.content}</div>
+
+              {msg.role === "assistant" && msg.links && msg.links.length > 0 && (
+                <div className="pt-2 border-t border-[#F0EAE0] flex flex-wrap gap-1.5">
+                  {msg.links.map((link) => (
+                    <Link
+                      key={`${msg.id}-${link.href}-${link.label}`}
+                      href={link.href}
+                      onClick={onClose}
+                      className="inline-flex items-center gap-1 rounded-full bg-[#EFF6FF] hover:bg-[#2563EB] text-[#2563EB] hover:text-white px-2.5 py-1 text-[10px] font-semibold transition"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
-
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex ${
-                  msg.role === "user" ? "justify-end" : "items-start gap-2.5"
-                }`}
-              >
-                {msg.role === "assistant" && (
-                  <span className="h-7 w-7 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
-                    <Bot className="h-3.5 w-3.5" />
-                  </span>
-                )}
-
-                <div
-                  className={`max-w-[85%] space-y-2 ${
-                    msg.role === "user"
-                      ? "rounded-2xl rounded-tr-xs bg-[#0F3460] text-white px-3.5 py-2.5 text-xs leading-relaxed"
-                      : "rounded-2xl rounded-tl-xs bg-white border border-[#EAE4D7] px-3.5 py-2.5 text-xs text-slate-700 leading-relaxed shadow-2xs"
-                  }`}
-                >
-                  <div className="whitespace-pre-line">{msg.content}</div>
-
-                  {msg.role === "assistant" &&
-                    msg.links &&
-                    msg.links.length > 0 && (
-                      <div className="pt-2 border-t border-[#F0EAE0] flex flex-wrap gap-1.5">
-                        {msg.links.map((link) => (
-                          <Link
-                            key={`${msg.id}-${link.href}-${link.label}`}
-                            href={link.href}
-                            onClick={() => setIsOpen(false)}
-                            className="inline-flex items-center gap-1 rounded-full bg-[#EFF6FF] hover:bg-[#2563EB] text-[#2563EB] hover:text-white px-2.5 py-1 text-[10px] font-semibold transition"
-                          >
-                            <span>{link.label}</span>
-                            <ArrowUpRight className="h-3 w-3" />
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                </div>
-              </div>
-            ))}
-
-            {isLoading && (
-              <div className="flex items-start gap-2.5">
-                <span className="h-7 w-7 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
-                  <Bot className="h-3.5 w-3.5" />
-                </span>
-                <div className="rounded-2xl rounded-tl-xs bg-white border border-[#EAE4D7] px-4 py-2.5 flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB] animate-bounce" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB] animate-bounce [animation-delay:150ms]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB] animate-bounce [animation-delay:300ms]" />
-                </div>
-              </div>
-            )}
-
-            {/* Quick Prompt Chips */}
-            {!isLoading && activeSuggestions.length > 0 && (
-              <div className="pt-1 flex flex-wrap gap-1.5">
-                {activeSuggestions.map((prompt) => (
-                  <button
-                    key={prompt}
-                    type="button"
-                    onClick={() => void sendQuestion(prompt)}
-                    className="text-left rounded-full bg-white hover:bg-[#EFF6FF] border border-[#DCE6F2] hover:border-[#2563EB] px-3 py-1.5 text-[11px] font-medium text-[#0F3460] transition cursor-pointer"
-                  >
-                    {prompt}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <div ref={scrollEndRef} />
           </div>
+        ))}
 
-          {/* Input Bar */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void sendQuestion(inputValue);
-            }}
-            className="p-3 bg-white border-t border-[#EAE4D7] space-y-1.5 shrink-0"
-          >
-            <div className="flex items-center gap-2">
-              <input
-                type="text"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                placeholder={t.placeholder}
-                disabled={isLoading}
-                className="flex-1 px-4 py-2 rounded-full bg-[#FBF9F5] border border-[#EAE4D7] text-xs text-[#0F3460] focus:outline-none focus:border-[#2563EB] disabled:opacity-60"
-              />
+        {isLoading && (
+          <div className="flex items-start gap-2.5">
+            <span className="h-7 w-7 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
+              <Bot className="h-3.5 w-3.5" />
+            </span>
+            <div className="rounded-2xl rounded-tl-xs bg-white border border-[#EAE4D7] px-4 py-2.5 flex items-center gap-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB] animate-bounce" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB] animate-bounce [animation-delay:150ms]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB] animate-bounce [animation-delay:300ms]" />
+            </div>
+          </div>
+        )}
+
+        {/* Quick Prompt Chips */}
+        {!isLoading && activeSuggestions.length > 0 && (
+          <div className="pt-1 flex flex-wrap gap-1.5">
+            {activeSuggestions.map((prompt) => (
               <button
-                type="submit"
-                disabled={isLoading || !inputValue.trim()}
-                aria-label={t.sendAria}
-                className="h-9 w-9 rounded-full bg-[#0F3460] hover:bg-[#2563EB] disabled:opacity-40 text-white flex items-center justify-center transition cursor-pointer shrink-0"
+                key={prompt}
+                type="button"
+                onClick={() => void sendQuestion(prompt)}
+                className="text-left rounded-full bg-white hover:bg-[#EFF6FF] border border-[#DCE6F2] hover:border-[#2563EB] px-3 py-1.5 text-[11px] font-medium text-[#0F3460] transition cursor-pointer"
               >
-                <Send className="h-3.5 w-3.5" />
+                {prompt}
               </button>
-            </div>
-            <div className="text-[10px] text-slate-400 px-2">
-              {t.disclaimer}
-            </div>
-          </form>
-        </div>
-      )}
+            ))}
+          </div>
+        )}
 
-      {/* Floating Toggle Button */}
-      <button
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0F3460] to-[#2563EB] hover:from-[#174680] hover:to-[#3B82F6] text-white px-4 py-3 text-xs font-semibold shadow-[0_10px_28px_rgba(37,99,235,0.35)] transition hover:scale-[1.02] cursor-pointer"
+        <div ref={scrollEndRef} />
+      </div>
+
+      {/* Input Bar */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void sendQuestion(inputValue);
+        }}
+        className="p-3 bg-white border-t border-[#EAE4D7] space-y-1.5 shrink-0"
       >
-        <Sparkles className="h-4 w-4 text-[#93C5FD]" />
-        <span>{t.triggerLabel}</span>
-      </button>
+        <div className="flex items-center gap-2">
+          <input
+            type="text"
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            placeholder={t.placeholder}
+            disabled={isLoading}
+            className="flex-1 px-4 py-2 rounded-full bg-[#FBF9F5] border border-[#EAE4D7] text-xs text-[#0F3460] focus:outline-none focus:border-[#2563EB] disabled:opacity-60"
+          />
+          <button
+            type="submit"
+            disabled={isLoading || !inputValue.trim()}
+            aria-label={t.sendAria}
+            className="h-9 w-9 rounded-full bg-[#0F3460] hover:bg-[#2563EB] disabled:opacity-40 text-white flex items-center justify-center transition cursor-pointer shrink-0"
+          >
+            <Send className="h-3.5 w-3.5" />
+          </button>
+        </div>
+        <div className="text-[10px] text-slate-400 px-2">{t.disclaimer}</div>
+      </form>
     </div>
+  );
+}
+
+export function AiAssistantTrigger({
+  isOpen,
+  onClick,
+}: {
+  isOpen: boolean;
+  onClick: () => void;
+}) {
+  const { locale } = useLanguage();
+  const t = AI_WIDGET_TEXTS[locale];
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-expanded={isOpen}
+      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0F3460] to-[#2563EB] hover:from-[#174680] hover:to-[#3B82F6] text-white px-4 py-2.5 text-xs font-semibold shadow-[0_10px_28px_rgba(37,99,235,0.35)] transition hover:scale-[1.02] cursor-pointer"
+    >
+      <Sparkles className="h-4 w-4 text-[#93C5FD]" />
+      <span>{t.triggerLabel}</span>
+    </button>
   );
 }
