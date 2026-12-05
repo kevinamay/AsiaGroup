@@ -13,7 +13,7 @@ export function FloatingWhatsAppWidget() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 print:hidden">
+    <div className="fixed bottom-5 left-5 z-40 flex flex-col items-start gap-3 print:hidden">
       {isOpen && (
         <div
           role="dialog"

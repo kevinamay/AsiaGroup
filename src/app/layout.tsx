@@ -8,6 +8,7 @@ import {
 import "./globals.css";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { FloatingWhatsAppWidget } from "@/components/site/FloatingWhatsAppWidget";
+import { AiAssistantWidget } from "@/components/site/AiAssistantWidget";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -49,6 +50,7 @@ export default function RootLayout({
         <LanguageProvider>
           {children}
           <FloatingWhatsAppWidget />
+          <AiAssistantWidget />
         </LanguageProvider>
       </body>
     </html>
