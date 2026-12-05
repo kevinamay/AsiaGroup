@@ -92,10 +92,27 @@ export function WhatsAppTrigger({
       type="button"
       onClick={onClick}
       aria-expanded={isOpen}
-      className="inline-flex items-center gap-2 rounded-full bg-[#128C7E] hover:bg-[#0F766E] text-white px-4 py-2.5 text-xs font-semibold shadow-[0_10px_28px_rgba(18,140,126,0.35)] transition hover:scale-[1.02] cursor-pointer"
+      aria-label={t.buttonLabel}
+      className={`group flex items-center justify-end h-11 rounded-full border backdrop-blur-md transition-all duration-300 ease-out cursor-pointer overflow-hidden active:scale-95 ${
+        isOpen
+          ? "bg-[#0F766E] border-[#14B8A6] text-white px-4 shadow-xl"
+          : "bg-white/95 border-[#DCE6F2] text-[#0F3460] px-3 hover:px-4 shadow-[0_8px_24px_rgba(15,52,96,0.12)] hover:border-[#0F766E]"
+      }`}
     >
-      <MessageCircle className="h-4 w-4 fill-current" />
-      <span>{t.buttonLabel}</span>
+      <span
+        className={`text-xs font-semibold whitespace-nowrap overflow-hidden transition-all duration-300 ${
+          isOpen
+            ? "max-w-44 opacity-100 mr-2.5"
+            : "max-w-0 opacity-0 group-hover:max-w-44 group-hover:opacity-100 group-hover:mr-2.5"
+        }`}
+      >
+        {t.buttonLabel}
+      </span>
+      <MessageCircle
+        className={`h-4.5 w-4.5 shrink-0 transition-transform duration-300 group-hover:scale-110 ${
+          isOpen ? "text-white fill-current" : "text-[#0F766E] fill-current"
+        }`}
+      />
     </button>
   );
 }

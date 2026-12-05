@@ -368,10 +368,23 @@ export function AiAssistantTrigger({
       type="button"
       onClick={onClick}
       aria-expanded={isOpen}
-      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0F3460] to-[#2563EB] hover:from-[#174680] hover:to-[#3B82F6] text-white px-4 py-2.5 text-xs font-semibold shadow-[0_10px_28px_rgba(37,99,235,0.35)] transition hover:scale-[1.02] cursor-pointer"
+      aria-label={t.triggerLabel}
+      className={`group flex items-center justify-end h-11 rounded-full border transition-all duration-300 ease-out cursor-pointer overflow-hidden active:scale-95 ${
+        isOpen
+          ? "bg-[#2563EB] border-[#60A5FA] text-white px-4 shadow-xl"
+          : "bg-[#0F3460] border-[#1E4B85] text-white px-3 hover:px-4 shadow-[0_8px_24px_rgba(15,52,96,0.24)] hover:bg-[#1D4ED8]"
+      }`}
     >
-      <Sparkles className="h-4 w-4 text-[#93C5FD]" />
-      <span>{t.triggerLabel}</span>
+      <span
+        className={`text-xs font-semibold whitespace-nowrap overflow-hidden transition-all duration-300 ${
+          isOpen
+            ? "max-w-44 opacity-100 mr-2.5"
+            : "max-w-0 opacity-0 group-hover:max-w-44 group-hover:opacity-100 group-hover:mr-2.5"
+        }`}
+      >
+        {t.triggerLabel}
+      </span>
+      <Sparkles className="h-4.5 w-4.5 text-[#93C5FD] group-hover:text-white shrink-0 transition-transform duration-300 group-hover:rotate-12" />
     </button>
   );
 }

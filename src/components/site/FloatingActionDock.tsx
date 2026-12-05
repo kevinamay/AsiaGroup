@@ -14,7 +14,7 @@ export function FloatingActionDock() {
 
   return (
     <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5 print:hidden">
-      {/* Dialog Slot (renders cleanly above both stacked buttons) */}
+      {/* Dialog Slot (renders cleanly above both stacked orbs) */}
       <AiAssistantPanel
         isOpen={activePanel === "ai"}
         onClose={() => setActivePanel(null)}
@@ -24,7 +24,7 @@ export function FloatingActionDock() {
         <WhatsAppDialogPanel onClose={() => setActivePanel(null)} />
       )}
 
-      {/* Vertical Stack: AI Button directly above Chat Sales B2B */}
+      {/* Vertical Stack: Expanding Minimal Orbs (AI on top, Sales B2B below) */}
       <div className="flex flex-col items-end gap-2">
         <AiAssistantTrigger
           isOpen={activePanel === "ai"}
