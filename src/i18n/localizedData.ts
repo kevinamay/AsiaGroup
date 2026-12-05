@@ -113,11 +113,11 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       ],
       aboutParagraphs: [
         "Asia Group is a leading plastic manufacturing group in Indonesia with over 40 years of industrial experience. Starting from a family business established in 1962 in Sidodadi, Surabaya, Asia Group has grown into a trusted partner delivering high-quality packaging solutions across diverse industries.",
-        "Built on decades of operational expertise and technological advancement, Asia Group focuses on injection moulding and blow moulding—producing a wide portfolio of precision plastic packaging tailored for food and beverage, cosmetics, and household goods.",
-        "As consumer expectations and market dynamics continue to evolve, we remain steadfast in innovation—consistently raising product quality and service excellence. Customer trust and satisfaction sit at the center of our operations.",
+        "Built on decades of operational expertise and technological advancement, Asia Group focuses on injection moulding and blow moulding, producing a wide portfolio of precision plastic packaging tailored for food and beverage, cosmetics, and household goods.",
+        "As consumer expectations and market dynamics continue to evolve, we remain steadfast in innovation, consistently raising product quality and service excellence. Customer trust and satisfaction sit at the center of our operations.",
         "Over the years, Asia Group has forged strategic partnerships with major corporations across Indonesia, delivering packaging that is not only functional and durable, but also safe and environmentally responsible.",
-        "Our footprint extends well beyond Indonesia. Today, our products reach customers in Malaysia, the Philippines, India, Vietnam, Australia, Singapore, and South Africa—demonstrating global competitiveness backed by uncompromising quality standards.",
-        "Alongside plastic manufacturing, Asia Group has diversified into circular plastic recycling and industrial trading—reflecting our commitment to environmental stewardship and integrated industrial value creation.",
+        "Our footprint extends well beyond Indonesia. Today, our products reach customers in Malaysia, the Philippines, India, Vietnam, Australia, Singapore, and South Africa, demonstrating global competitiveness backed by uncompromising quality standards.",
+        "Alongside plastic manufacturing, Asia Group has diversified into circular plastic recycling and industrial trading, reflecting our commitment to environmental stewardship and integrated industrial value creation.",
       ],
     },
     founder: {
@@ -187,7 +187,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         subtitle: "Formerly Central Asia",
         location: "Pasar Kemis, Tangerang, West Java",
         description:
-          "In 2000, Asia Plastik expanded into West Java by establishing the Central Asia plant in Pasar Kemis, Tangerang—now operating as PT Bioplast Unggul.",
+          "In 2000, Asia Plastik expanded into West Java by establishing the Central Asia plant in Pasar Kemis, Tangerang, now operating as PT Bioplast Unggul.",
       },
       "2002-PT Sinergi Abadi Plastik (Siaplast)": {
         categoryLabel: "Trading Company",
@@ -229,7 +229,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         tagline: "Pioneering Plant & Multi-Sector Packaging Leader",
         fullParagraphs: [
           "In 1982, Asia Group founded its very first plant, CV Asia, inside the SIER Industrial Estate, Surabaya, spanning 4,600 square meters. Focused on plastic manufacturing, CV Asia has grown into a premier industry leader.",
-          "The facility produces a comprehensive range of plastic products—including plastic pallets, industrial crates, foldable boxes, traffic cones, traffic barriers, PET bottles (for beverages, cooking oil, fertilizers, and cosmetics), spice jars, PET water gallons, jerrycans, HDPE bottles, plastic cans, pails, float balls, crab baskets, and shell baskets.",
+          "The facility produces a comprehensive range of plastic products, including plastic pallets, industrial crates, foldable boxes, traffic cones, traffic barriers, PET bottles (for beverages, cooking oil, fertilizers, and cosmetics), spice jars, PET water gallons, jerrycans, HDPE bottles, plastic cans, pails, float balls, crab baskets, and shell baskets.",
           "In 2011, CV Asia expanded its manufacturing footprint by acquiring an additional 1.25 hectares in the SIER Industrial Estate to keep pace with rising market demand.",
           "Backed by decades of craftsmanship and strict quality standards, CV Asia continues to deliver high-grade packaging for food & beverage, chemical, and cosmetic brands through continuous investment in innovation and sustainability.",
         ],
@@ -264,7 +264,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         tagline: "Standard & Custom Packaging for SMEs to Large Enterprises",
         fullParagraphs: [
           "In 1991, Asia Group founded PT Naralex in Sidoarjo, East Java, to meet rapidly growing regional demand for plastic packaging. Now known as PT Asia Pramulia Tbk (ASPRA), the company provides tailored packaging solutions ranging from SMEs to large enterprises.",
-          "ASPRA manufactures PET, HDPE, and PP bottles, jars, and containers for food & beverage, cosmetics, and chemical industries—offering both catalog standard moulds and custom designs.",
+          "ASPRA manufactures PET, HDPE, and PP bottles, jars, and containers for food & beverage, cosmetics, and chemical industries, offering both catalog standard moulds and custom designs.",
           "Committed to innovation, quality, and sustainability, ASPRA's modern facilities uphold strict quality standards that elevate partner brand value with reliable, efficient packaging.",
           "In 2024, PT Asia Pramulia Tbk launched a dedicated new facility in Gunung Gangsir, Pasuruan focused on PET water gallon production to serve the growing drinking water industry.",
         ],
@@ -287,9 +287,9 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         location: "Pasar Kemis, Tangerang, West Java",
         tagline: "West Java Manufacturing Hub Serving Western Indonesia",
         fullParagraphs: [
-          "In 2000, Asia Group expanded into West Java by establishing its third manufacturing plant, Central Asia, in Pasar Kemis, Tangerang—now operating as PT Bioplast Unggul.",
+          "In 2000, Asia Group expanded into West Java by establishing its third manufacturing plant, Central Asia, in Pasar Kemis, Tangerang, now operating as PT Bioplast Unggul.",
           "PT Bioplast Unggul specializes in plastic packaging manufacturing, delivering dependable packaging for both small-to-medium enterprises and major industrial corporations.",
-          "The plant manufactures high-quality PET, HDPE, and PP packaging for food & beverage, cosmetics, chemicals, and beyond—available in both standard and custom specifications.",
+          "The plant manufactures high-quality PET, HDPE, and PP packaging for food & beverage, cosmetics, chemicals, and beyond, available in both standard and custom specifications.",
           "As an integral part of Asia Group, its strategic location in Greater Jakarta strengthens regional distribution and customer responsiveness across Western Indonesia.",
         ],
         productList: [
@@ -312,7 +312,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         fullParagraphs: [
           "In 2015, Asia Group expanded its sustainability initiatives by acquiring 15 hectares in the Gunung Gangsir Industrial Area, Pasuruan.",
           "This site houses PT Asia Plastik's integrated plastic waste processing and recycling plant. Committed to the circular economy, PT Asia Plastik transforms post-consumer and industrial plastic waste into high-grade recycled PET, HDPE, and PP raw materials for internal group manufacturing and external domestic/export producers.",
-          "Amid rising global focus on plastic stewardship, PT Asia Plastik plays a vital role in Asia Group's closed-loop supply chain—reducing landfill waste while conserving virgin resources.",
+          "Amid rising global focus on plastic stewardship, PT Asia Plastik plays a vital role in Asia Group's closed-loop supply chain, helping reduce landfill waste while conserving virgin resources.",
         ],
         productList: [
           "Recycled PET Raw Material",
@@ -334,13 +334,13 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
           "Geosynthetics, In-House PVD & Draincell Systems for Civil Infrastructure",
         fullParagraphs: [
           "PT Yoewono Jaya Mandiri (YJM) is a trading and engineering manufacturer specializing in geosynthetic materials as well as an in-house producer of Prefabricated Vertical Drains (PVD) and draincell systems. Headquartered in Surabaya, YJM serves civil engineering, construction, and infrastructure projects across Indonesia.",
-          "YJM focuses on advanced geosynthetic solutions for soil stabilization, erosion control, drainage, and structural reinforcement—with in-house PVD and draincell widely deployed in land reclamation, highway construction, and foundation improvement.",
+          "YJM focuses on advanced geosynthetic solutions for soil stabilization, erosion control, drainage, and structural reinforcement, with in-house PVD and draincell widely deployed in land reclamation, highway construction, and foundation improvement.",
           "Backed by a dedicated engineering team and strong nationwide project portfolio, YJM delivers technically reliable and environmentally responsible infrastructure solutions.",
         ],
         productList: [
           "Geosynthetic Materials",
-          "Prefabricated Vertical Drains (PVD) — In-House",
-          "Draincell Systems — In-House",
+          "Prefabricated Vertical Drains (PVD) (In-House)",
+          "Draincell Systems (In-House)",
           "Soil Stabilization & Erosion Control",
           "Land Reclamation, Road & Foundation Improvement",
         ],
@@ -358,7 +358,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
           "High-Performance Plastic Packaging Machinery & PET Blow-Molding Technology",
         fullParagraphs: [
           "PT Jaya Inovatif Masindo (JIM) specializes in supplying plastic packaging manufacturing machinery, with core expertise in PET blow-molding systems. Backed by nearly 40 years of group industrial experience, JIM delivers innovative solutions tailored to evolving client production needs.",
-          "JIM provides high-efficiency machinery engineered to boost output, safeguard product consistency, and scale with businesses of every size—supported end-to-end from machine selection and commissioning through after-sales technical service.",
+          "JIM provides high-efficiency machinery engineered to boost output, safeguard product consistency, and scale with businesses of every size, supported end-to-end from machine selection and commissioning through after-sales technical service.",
         ],
         productList: [
           "PET Blow-Molding Machines",
@@ -378,8 +378,8 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         location: "Indonesia (siaplast.id)",
         tagline: "Trusted Polymer Resin Distributor Serving 500+ B2B Clients",
         fullParagraphs: [
-          "Founded in 2002 (formerly Himpunan Abadi, rebranded in 2024), PT Sinergi Abadi Plastik—widely known as Siaplast—is a trusted distributor of high-grade polymer resins sourced directly from premier domestic and international producers.",
-          "Siaplast offers a complete polymer lineup—including PE, PP, PET, HDPE, LDPE, LLDPE, and ABS—compatible with injection molding, blow molding, extrusion, thermoforming, and compression molding for food containers, industrial packaging, housewares, automotive parts, furniture, and toys.",
+          "Founded in 2002 (formerly Himpunan Abadi, rebranded in 2024), PT Sinergi Abadi Plastik, widely known as Siaplast, is a trusted distributor of high-grade polymer resins sourced directly from premier domestic and international producers.",
+          "Siaplast offers a complete polymer lineup, including PE, PP, PET, HDPE, LDPE, LLDPE, and ABS, compatible with injection molding, blow molding, extrusion, thermoforming, and compression molding for food containers, industrial packaging, housewares, automotive parts, furniture, and toys.",
           "Having served over 500 B2B clients across more than 20 years, Siaplast provides competitive wholesale pricing and flexible payment terms tailored to partner businesses (siaplast.id).",
         ],
         productList: [
@@ -457,7 +457,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         issuer: "PT Lotte Chemical Titan Nusantara",
         issuedDate: "February 18, 2013",
         address:
-          "Cilegon Plant, Banten & Pasir Gudang, Johor — Group Raw Material Standard",
+          "Cilegon Plant, Banten & Pasir Gudang, Johor (Group Raw Material Standard)",
         scope:
           "Confirmation statement from PT Lotte Chemical Titan Nusantara verifying Titanvene® HD5401GA resin compliance with EU Regulation (EU) No 10/2011, US FDA 21 CFR Part 177 Subpart B, and BPOM RI Regulation HK.03.1.23.07.11.6664 for food-contact applications.",
         highlights: [
@@ -922,8 +922,8 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         ],
         productList: [
           "土工合成材料系列",
-          "预制垂直排水板 (PVD) — 自主生产",
-          "蓄排水格栅系统 (Draincell) — 自主生产",
+          "预制垂直排水板 (PVD) (自主生产)",
+          "蓄排水格栅系统 (Draincell) (自主生产)",
           "软土路基加固与水土保持",
           "围垦工程、公路与地基改良方案",
         ],
@@ -961,7 +961,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         tagline: "备受信赖的塑料树脂分销商 · 服务 500+ B2B 企业客户",
         fullParagraphs: [
           "PT Sinergi Abadi Plastik（简称 Siaplast，前身为 2002 年创立的 Himpunan Abadi，于 2024 年更名）是一家备受行业信赖的高品质塑料树脂分销商，货源直采自国内外头部石化生产商。",
-          "Siaplast 供应品类齐全的聚合物原料——涵盖 PE、PP、PET、HDPE、LDPE、LLDPE 与 ABS，全面适配注塑、吹塑、挤出、热成型及模压等各类加工工艺，满足食品容器、工业包装、家居用品、汽车配件、家具与玩具制造需求。",
+          "Siaplast 供应品类齐全的聚合物原料（涵盖 PE、PP、PET、HDPE、LDPE、LLDPE 与 ABS），全面适配注塑、吹塑、挤出、热成型及模压等各类加工工艺，满足食品容器、工业包装、家居用品、汽车配件、家具与玩具制造需求。",
           "二十余年来累计服务超过 500 家 B2B 制造客户，Siaplast 以极具竞争力的批发价格与灵活账期方案助力合作伙伴稳健成长（siaplast.id）。",
         ],
         productList: [
@@ -1038,7 +1038,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         holder: "Titanvene® HD5401GA 树脂（Asia Group 原料标准）",
         issuer: "PT Lotte Chemical Titan Nusantara",
         issuedDate: "2013 年 2 月 18 日",
-        address: "万丹省芝勒贡工厂 & 柔佛巴西古当 — 集团原料标准",
+        address: "万丹省芝勒贡工厂 & 柔佛巴西古当（集团原料标准）",
         scope:
           "PT Lotte Chemical Titan Nusantara 出具官方确认函，证明所供 Titanvene® HD5401GA 树脂符合欧盟法规 (EU) No 10/2011、美国 FDA 21 CFR Part 177 Subpart B 及印尼食药监局 BPOM RI HK.03.1.23.07.11.6664 食品接触材料安全标准。",
         highlights: [

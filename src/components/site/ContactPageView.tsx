@@ -63,7 +63,7 @@ export function ContactPageView() {
   const [contactInfo, setContactInfo] = useState("");
   const [division, setDivision] = useState<InquiryDivision>(initialDivision);
   const [message, setMessage] = useState(
-    initialProduct ? `${initialProduct} — ` : ""
+    initialProduct ? `${initialProduct}: ` : ""
   );
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(false);
@@ -89,7 +89,7 @@ export function ContactPageView() {
 
   const mailtoHref = (() => {
     const subject = encodeURIComponent(
-      `[Inquiry ${activeDivisionOption.label}] ${company || t.defaultCompany} — ${name || t.defaultContact}`
+      `[Inquiry ${activeDivisionOption.label}] ${company || t.defaultCompany} - ${name || t.defaultContact}`
     );
     const body = encodeURIComponent(plainSummaryText);
     return `mailto:${data.contact.email}?subject=${subject}&body=${body}`;

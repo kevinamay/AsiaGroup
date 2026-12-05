@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ProductsPageView } from "@/components/site/ProductsPageView";
 
 export const metadata: Metadata = {
-  title: "Galeri Produk — Asia Group",
+  title: "Galeri Produk | Asia Group",
   description:
     "Dokumentasi galeri produk Asia Group: Kemasan Minuman & F&B, Toples & Kemasan Makanan, Industri, Kimia & Logistik, serta Infrastruktur & Keselamatan Jalan.",
 };

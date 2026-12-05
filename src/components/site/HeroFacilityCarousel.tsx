@@ -59,7 +59,7 @@ export function HeroFacilityCarousel() {
           <div key={slide.image} className="w-full h-full shrink-0 relative">
             <img
               src={slide.image}
-              alt={`${slide.title} — ${slide.location}`}
+              alt={`${slide.title}, ${slide.location}`}
               className={`w-full h-full object-cover ${
                 slide.objectPositionClass ?? "object-center"
               }`}

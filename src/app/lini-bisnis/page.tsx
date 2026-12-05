@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { BusinessLinesView } from "@/components/site/BusinessLinesView";
 
 export const metadata: Metadata = {
-  title: "Lini Bisnis — Asia Group",
+  title: "Lini Bisnis | Asia Group",
   description:
     "Tiga pilar bisnis Asia Group: Plastic Manufacture, Recycling (15 Ha), dan Trading Company dengan 7 anak perusahaan aktif.",
 };

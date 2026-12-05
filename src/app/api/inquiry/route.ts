@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     }
 
     const referenceId = `AG-${Date.now().toString(36).toUpperCase()}`;
-    const subject = `[Inquiry ${division}] ${company} — ${name}${
+    const subject = `[Inquiry ${division}] ${company} - ${name}${
       productInterest ? ` (${productInterest})` : ""
     }`;
 

@@ -48,7 +48,7 @@ export function buildGroundedContextSummary(locale: Locale): string {
 
   const plantsText = PLANT_LOCATIONS.map(
     (loc) =>
-      `- ${loc.title[locale]} (${loc.entities}): ${loc.address} — ${loc.focus[locale]}`
+      `- ${loc.title[locale]} (${loc.entities}): ${loc.address} | ${loc.focus[locale]}`
   ).join("\n");
 
   const csrText = data.csrInitiatives
@@ -56,7 +56,7 @@ export function buildGroundedContextSummary(locale: Locale): string {
     .join("\n");
 
   return [
-    `COMPANY: ${data.brand.name} — ${data.brand.tagline}`,
+    `COMPANY: ${data.brand.name}: ${data.brand.tagline}`,
     `ORIGIN & FOUNDER: Founded ${data.brand.foundedYear} in ${data.brand.origin}. Founder: ${data.founder.name} (${data.founder.birth}). Vision: ${data.founder.vision}. Mission: ${data.founder.mission}.`,
     `EXPERIENCE & EXPORT: ${data.brand.experienceLabel}. Markets: ${data.brand.exportMarkets.join(", ")}.`,
     `CONTACT: ${data.contact.address} | Phone: ${data.contact.phone} | Fax: ${data.contact.fax} | Email: ${data.contact.email} | Website: ${data.contact.website}. Commitment: ${data.contact.commitment}`,
@@ -317,7 +317,7 @@ export function generateGroundedFallbackReply(
 
     const listLines = highlighted
       .map(
-        (p) => `• ${p.name} (${p.material} — ${p.entity})`
+        (p) => `• ${p.name} (${p.material}, ${p.entity})`
       )
       .join("\n");
 
@@ -327,7 +327,7 @@ export function generateGroundedFallbackReply(
 
     if (locale === "en") {
       return {
-        reply: `Asia Group offers ${data.galleryProducts.length} documented products across 4 main categories (Beverage & F&B Packaging, Food & Spice Jars, Industrial/Chemical & Logistics, and Road Safety), manufactured in PET, HDPE, PP, and PVC—with both catalog and custom mould options (via PT Asia Pramulia Tbk & PT Bioplast Unggul).\n\nRelevant products:\n${listLines}`,
+        reply: `Asia Group offers ${data.galleryProducts.length} documented products across 4 main categories (Beverage & F&B Packaging, Food & Spice Jars, Industrial/Chemical & Logistics, and Road Safety), manufactured in PET, HDPE, PP, and PVC, with both catalog and custom mould options (via PT Asia Pramulia Tbk & PT Bioplast Unggul).\n\nRelevant products:\n${listLines}`,
         links: [
           {
             label: detectedMaterial
@@ -366,7 +366,7 @@ export function generateGroundedFallbackReply(
       };
     }
     return {
-      reply: `Asia Group memiliki ${data.galleryProducts.length} dokumentasi produk di Galeri Produk dalam 4 kategori utama (Kemasan Minuman & F&B, Toples & Kemasan Makanan, Industri/Kimia & Logistik, serta Keselamatan Jalan) berbahan PET, HDPE, PP, maupun PVC—tersedia versi standar maupun custom mould (melalui PT Asia Pramulia Tbk & PT Bioplast Unggul).\n\nContoh produk relevan:\n${listLines}`,
+      reply: `Asia Group memiliki ${data.galleryProducts.length} dokumentasi produk di Galeri Produk dalam 4 kategori utama (Kemasan Minuman & F&B, Toples & Kemasan Makanan, Industri/Kimia & Logistik, serta Keselamatan Jalan) berbahan PET, HDPE, PP, maupun PVC, dengan opsi standar maupun custom mould (melalui PT Asia Pramulia Tbk & PT Bioplast Unggul).\n\nContoh produk relevan:\n${listLines}`,
       links: [
         {
           label: detectedMaterial
@@ -410,7 +410,7 @@ export function generateGroundedFallbackReply(
     ])
   ) {
     const certsList = data.certifications
-      .map((c) => `• ${c.name} — ${c.holder} (${c.identifier})`)
+      .map((c) => `• ${c.name} (${c.holder}, ${c.identifier})`)
       .join("\n");
 
     if (locale === "en") {
@@ -498,7 +498,7 @@ export function generateGroundedFallbackReply(
     ])
   ) {
     const subsSummary = data.subsidiaries
-      .map((s) => `• ${s.name} (${s.categoryLabel}, ${s.established}) — ${s.tagline}`)
+      .map((s) => `• ${s.name} (${s.categoryLabel}, ${s.established}): ${s.tagline}`)
       .join("\n");
 
     if (locale === "en") {
@@ -576,7 +576,7 @@ export function generateGroundedFallbackReply(
     ])
   ) {
     const locList = PLANT_LOCATIONS.map(
-      (loc) => `• ${loc.title[locale]} — ${loc.address}`
+      (loc) => `• ${loc.title[locale]}: ${loc.address}`
     ).join("\n");
     const exportsList = data.brand.exportMarkets.slice(1).join(", ");
 
@@ -656,7 +656,7 @@ export function generateGroundedFallbackReply(
   ) {
     if (includesAny(q, ["csr", "mangrove", "kenjeran", "wonorejo", "hargo", "sola", "sosial", "公益", "社会责任"])) {
       const csrList = data.csrInitiatives
-        .map((c) => `• ${c.title} (${c.entity}) — ${c.summary}`)
+        .map((c) => `• ${c.title} (${c.entity}): ${c.summary}`)
         .join("\n");
       if (locale === "en") {
         return {
@@ -719,7 +719,7 @@ export function generateGroundedFallbackReply(
   if (locale === "en") {
     return {
       reply:
-        "I can help answer questions specifically about Asia Group—including our plastic packaging products (PET, HDPE, PP), our 7 subsidiaries, ISO/HACCP/Halal/Food Grade/TKDN certifications, 4 Indonesian plants, 7 export markets, CSR initiatives, and how to submit a B2B quote request. What would you like to know?",
+        "I can help answer questions specifically about Asia Group, including our plastic packaging products (PET, HDPE, PP), our 7 subsidiaries, ISO/HACCP/Halal/Food Grade/TKDN certifications, 4 Indonesian plants, 7 export markets, CSR initiatives, and how to submit a B2B quote request. What would you like to know?",
       links: [
         { label: "Product Gallery", href: "/produk" },
         { label: "7 Subsidiaries", href: "/lini-bisnis" },
@@ -744,7 +744,7 @@ export function generateGroundedFallbackReply(
   }
   return {
     reply:
-      "Saya dapat membantu menjawab pertanyaan seputar Asia Group—mulai dari produk kemasan (PET, HDPE, PP), 7 anak perusahaan, sertifikasi resmi (ISO, HACCP, Halal, Food Grade, TKDN), lokasi 4 pabrik & ekspor, program CSR, hingga cara meminta penawaran B2B. Topik apa yang ingin Anda tanyakan?",
+      "Saya dapat membantu menjawab pertanyaan seputar Asia Group, mulai dari produk kemasan (PET, HDPE, PP), 7 anak perusahaan, sertifikasi resmi (ISO, HACCP, Halal, Food Grade, TKDN), lokasi 4 pabrik & ekspor, program CSR, hingga cara meminta penawaran B2B. Topik apa yang ingin Anda tanyakan?",
     links: [
       { label: "Galeri Produk", href: "/produk" },
       { label: "Lini Bisnis (7 Entitas)", href: "/lini-bisnis" },

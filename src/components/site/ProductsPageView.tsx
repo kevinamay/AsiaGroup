@@ -447,7 +447,7 @@ export function ProductsPageView() {
                 </Link>
                 <a
                   href={buildWhatsAppUrl(
-                    `${extra.waPrefillPrefix} ${lightboxItem.name} (${lightboxItem.material} — ${lightboxItem.entity}).`
+                    `${extra.waPrefillPrefix} ${lightboxItem.name} (${lightboxItem.material}, ${lightboxItem.entity}).`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

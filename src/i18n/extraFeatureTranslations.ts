@@ -280,7 +280,7 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
       activeStatus: "Aktif & Terverifikasi",
       renewalStatus: "Terverifikasi · Pembaruan Berkala",
       aspraTag: "Perusahaan Terbuka (Emiten Publik)",
-      aspraHeading: "PT Asia Pramulia Tbk (ASPRA) — Tata Kelola & Ekspansi",
+      aspraHeading: "PT Asia Pramulia Tbk (ASPRA): Tata Kelola & Ekspansi",
       aspraBadge: "Didirikan 1991 · Sidoarjo & Gunung Gangsir",
       aspraSummary:
         "Sebagai entitas terbuka (Tbk) dalam ekosistem Asia Group, PT Asia Pramulia Tbk (ASPRA) menggabungkan standar tata kelola korporat modern, sertifikasi keamanan pangan HACCP, ekspansi pabrik galon PET Gunung Gangsir (2024), serta program keberlanjutan pesisir dan sosial di Jawa Timur.",
@@ -504,7 +504,7 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
       activeStatus: "Active & Verified",
       renewalStatus: "Verified · Periodic Renewal",
       aspraTag: "Publicly Listed Entity",
-      aspraHeading: "PT Asia Pramulia Tbk (ASPRA) — Governance & Growth",
+      aspraHeading: "PT Asia Pramulia Tbk (ASPRA): Governance & Growth",
       aspraBadge: "Founded 1991 · Sidoarjo & Gunung Gangsir",
       aspraSummary:
         "As the publicly listed subsidiary (Tbk) within Asia Group, PT Asia Pramulia Tbk (ASPRA) combines modern corporate governance, HACCP food-safety certification, its 2024 Gunung Gangsir PET water gallon plant expansion, and active environmental/social CSR initiatives across East Java.",
@@ -720,7 +720,7 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
       activeStatus: "有效且已认证",
       renewalStatus: "已认证 · 定期续期更新",
       aspraTag: "印度尼西亚上市企业 (Tbk)",
-      aspraHeading: "PT Asia Pramulia Tbk (ASPRA) — 公司治理与产能扩展",
+      aspraHeading: "PT Asia Pramulia Tbk (ASPRA): 公司治理与产能扩展",
       aspraBadge: "创立于 1991 · 诗都阿佐与 Gunung Gangsir",
       aspraSummary:
         "作为 Asia Group 旗下公众上市成员企业（Tbk），PT Asia Pramulia Tbk (ASPRA) 将现代上市治理标准、HACCP 食品安全认证、2024 年 Gunung Gangsir PET 水桶新厂投产以及东爪哇环保公益 CSR 实践融为一体。",

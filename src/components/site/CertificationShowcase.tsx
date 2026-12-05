@@ -107,7 +107,7 @@ export function CertificationShowcase({
                 </div>
               )}
               <h4 className="font-serif text-xl text-[#0F3460]">
-                {selectedCert.name} — {selectedCert.holder}
+                {selectedCert.name} ({selectedCert.holder})
               </h4>
             </div>
             <div className="flex items-center gap-2">

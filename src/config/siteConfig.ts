@@ -60,9 +60,9 @@ export const PLANT_LOCATIONS: PlantLocationConfig[] = [
     id: "sidoarjo",
     city: "Sidoarjo",
     title: {
-      id: "Fasilitas Sidoarjo — PT Asia Pramulia Tbk (ASPRA)",
-      en: "Sidoarjo Plant — PT Asia Pramulia Tbk (ASPRA)",
-      zh: "诗都阿佐制造基地 — PT Asia Pramulia Tbk (ASPRA)",
+      id: "Fasilitas Sidoarjo · PT Asia Pramulia Tbk (ASPRA)",
+      en: "Sidoarjo Plant · PT Asia Pramulia Tbk (ASPRA)",
+      zh: "诗都阿佐制造基地 · PT Asia Pramulia Tbk (ASPRA)",
     },
     subtitle: {
       id: "Berdiri 1991 · Kemasan Standar & Custom",
@@ -112,9 +112,9 @@ export const PLANT_LOCATIONS: PlantLocationConfig[] = [
     id: "tangerang",
     city: "Tangerang",
     title: {
-      id: "Pabrik Jawa Barat — PT Bioplast Unggul",
-      en: "West Java Hub — PT Bioplast Unggul",
-      zh: "西爪哇唐格朗生产中心 — PT Bioplast Unggul",
+      id: "Pabrik Jawa Barat · PT Bioplast Unggul",
+      en: "West Java Hub · PT Bioplast Unggul",
+      zh: "西爪哇唐格朗生产中心 · PT Bioplast Unggul",
     },
     subtitle: {
       id: "Berdiri 2000 · Pasar Kemis, Tangerang",

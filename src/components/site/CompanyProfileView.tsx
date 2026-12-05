@@ -155,7 +155,7 @@ export function CompanyProfileView() {
               <ul className="space-y-1.5 text-xs">
                 {data.certifications.map((cert) => (
                   <li key={cert.id}>
-                    <strong className="text-[#0F3460]">{cert.name}</strong> —{" "}
+                    <strong className="text-[#0F3460]">{cert.name}</strong> ·{" "}
                     {cert.holder} ({cert.identifier})
                   </li>
                 ))}

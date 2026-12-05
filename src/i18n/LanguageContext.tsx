@@ -39,44 +39,44 @@ export const LOCALE_OPTIONS: {
 
 const ROUTE_TITLES: Record<string, Record<Locale, string>> = {
   "/": {
-    id: "Asia Group — Perusahaan Manufaktur Plastik Terkemuka Bertaraf Global",
-    en: "Asia Group — Leading Global-Standard Plastic Manufacturing Group",
-    zh: "Asia Group — 立足印尼、面向全球的领先塑料制造集团",
+    id: "Asia Group | Perusahaan Manufaktur Plastik Terkemuka Bertaraf Global",
+    en: "Asia Group | Leading Global-Standard Plastic Manufacturing Group",
+    zh: "Asia Group | 立足印尼、面向全球的领先塑料制造集团",
   },
   "/tentang-kami": {
-    id: "Tentang Kami — Asia Group",
-    en: "About Us — Asia Group",
-    zh: "关于我们 — Asia Group",
+    id: "Tentang Kami | Asia Group",
+    en: "About Us | Asia Group",
+    zh: "关于我们 | Asia Group",
   },
   "/lini-bisnis": {
-    id: "Lini Bisnis — Asia Group",
-    en: "Business Lines — Asia Group",
-    zh: "业务板块 — Asia Group",
+    id: "Lini Bisnis | Asia Group",
+    en: "Business Lines | Asia Group",
+    zh: "业务板块 | Asia Group",
   },
   "/produk": {
-    id: "Galeri Produk — Asia Group",
-    en: "Product Gallery — Asia Group",
-    zh: "产品图库 — Asia Group",
+    id: "Galeri Produk | Asia Group",
+    en: "Product Gallery | Asia Group",
+    zh: "产品图库 | Asia Group",
   },
   "/kredibilitas": {
-    id: "Sertifikasi & Pelanggan — Asia Group",
-    en: "Certifications & Customers — Asia Group",
-    zh: "资质认证与客户 — Asia Group",
+    id: "Sertifikasi & Pelanggan | Asia Group",
+    en: "Certifications & Customers | Asia Group",
+    zh: "资质认证与客户 | Asia Group",
   },
   "/csr": {
-    id: "CSR & Keberlanjutan — Asia Group",
-    en: "CSR & Sustainability — Asia Group",
-    zh: "社会责任与可持续发展 — Asia Group",
+    id: "CSR & Keberlanjutan | Asia Group",
+    en: "CSR & Sustainability | Asia Group",
+    zh: "社会责任与可持续发展 | Asia Group",
   },
   "/hubungi-kami": {
-    id: "Hubungi Kami — Asia Group",
-    en: "Contact Us — Asia Group",
-    zh: "联系我们 — Asia Group",
+    id: "Hubungi Kami | Asia Group",
+    en: "Contact Us | Asia Group",
+    zh: "联系我们 | Asia Group",
   },
   "/company-profile": {
-    id: "Company Profile PDF — Asia Group",
-    en: "Company Profile Brochure (PDF) — Asia Group",
-    zh: "集团宣传册 (PDF) — Asia Group",
+    id: "Company Profile PDF | Asia Group",
+    en: "Company Profile Brochure (PDF) | Asia Group",
+    zh: "集团宣传册 (PDF) | Asia Group",
   },
 };
 

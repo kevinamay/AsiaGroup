@@ -343,7 +343,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         },
         {
           image: "/images/foto/gn%20gangsir.jpg",
-          title: "Fasilitas Daur Ulang 15 Ha — PT Asia Plastik",
+          title: "Fasilitas Daur Ulang 15 Ha · PT Asia Plastik",
           location: "Gunung Gangsir, Pasuruan",
           objectPositionClass: "object-center",
         },
@@ -392,7 +392,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         "Dari Usaha Keluarga 1962 Menuju Grup Industri Terintegrasi",
       readAboutLink: "Baca Sejarah & Profil Pendiri",
       summaryBodyBefore:
-        "Asia Group menghadirkan solusi kemasan plastik berkualitas tinggi untuk sektor makanan & minuman, kosmetik, kebutuhan rumah tangga, bahan kimia, hingga logistik dan infrastruktur—dipercaya lebih dari",
+        "Asia Group menghadirkan solusi kemasan plastik berkualitas tinggi untuk sektor makanan & minuman, kosmetik, kebutuhan rumah tangga, bahan kimia, hingga logistik dan infrastruktur, dan telah dipercaya oleh lebih dari",
       summaryBodyStrong: "500+ pelanggan B2B",
       summaryBodyAfter:
         "pada lini resin dan puluhan merek nasional maupun multinasional.",
@@ -465,7 +465,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       badge: "Lini Bisnis · 3 Pilar · 7 Anak Perusahaan",
       h1: "Anak Perusahaan Asia Group",
       subtitle:
-        "Ekosistem terpadu yang mencakup Plastic Manufacture, Recycling, dan Trading Company—beroperasi di Surabaya, Sidoarjo, Pasuruan, dan Tangerang.",
+        "Ekosistem terpadu yang mencakup Plastic Manufacture, Recycling, dan Trading Company yang beroperasi di Surabaya, Sidoarjo, Pasuruan, dan Tangerang.",
       tabs: [
         { key: "Semua", label: "Semua (7)" },
         { key: "Manufaktur Plastik", label: "Plastic Manufacture (3)" },
@@ -726,7 +726,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         },
         {
           image: "/images/foto/gn%20gangsir.jpg",
-          title: "15-Hectare Recycling Center — PT Asia Plastik",
+          title: "15-Hectare Recycling Center · PT Asia Plastik",
           location: "Gunung Gangsir, Pasuruan",
           objectPositionClass: "object-center",
         },
@@ -775,7 +775,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         "From a 1962 Family Venture to an Integrated Industrial Group",
       readAboutLink: "Read Our History & Founder Profile",
       summaryBodyBefore:
-        "Asia Group delivers high-quality plastic packaging solutions for food & beverage, cosmetics, household essentials, chemicals, logistics, and civil infrastructure—trusted by over",
+        "Asia Group delivers high-quality plastic packaging solutions for food & beverage, cosmetics, household essentials, chemicals, logistics, and civil infrastructure, trusted by over",
       summaryBodyStrong: "500+ B2B clients",
       summaryBodyAfter:
         "in resin trading and dozens of leading national and multinational brands.",
@@ -849,7 +849,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       badge: "Business Lines · 3 Pillars · 7 Subsidiaries",
       h1: "Asia Group Subsidiaries",
       subtitle:
-        "An integrated ecosystem encompassing Plastic Manufacture, Recycling, and Trading Company—operating across Surabaya, Sidoarjo, Pasuruan, and Tangerang.",
+        "An integrated ecosystem encompassing Plastic Manufacture, Recycling, and Trading Company, operating across Surabaya, Sidoarjo, Pasuruan, and Tangerang.",
       tabs: [
         { key: "Semua", label: "All (7)" },
         { key: "Manufaktur Plastik", label: "Plastic Manufacture (3)" },
@@ -1117,7 +1117,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         },
         {
           image: "/images/foto/gn%20gangsir.jpg",
-          title: "15公顷循环再生中心 — PT Asia Plastik",
+          title: "15公顷循环再生中心 · PT Asia Plastik",
           location: "东爪哇岩望 Gunung Gangsir 工业区",
           objectPositionClass: "object-center",
         },
@@ -1237,7 +1237,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       badge: "业务板块 · 三大支柱 · 七家成员企业",
       h1: "Asia Group 旗下成员企业",
       subtitle:
-        "构建涵盖塑料制造、循环再生与贸易工程的一体化产业生态——生产与运营基地遍布泗水、诗都阿佐、岩望及唐格朗。",
+        "构建涵盖塑料制造、循环再生与贸易工程的一体化产业生态，生产与运营基地遍布泗水、诗都阿佐、岩望及唐格朗。",
       tabs: [
         { key: "Semua", label: "全部 (7)" },
         { key: "Manufaktur Plastik", label: "塑料制造 (3)" },
