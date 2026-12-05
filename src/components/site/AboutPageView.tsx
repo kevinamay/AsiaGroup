@@ -124,7 +124,7 @@ export function AboutPageView() {
                   <Compass className="h-4 w-4" />
                   {t.visionTitle}
                 </div>
-                <p className="text-sm text-slate-100 mt-2 leading-relaxed">
+                <p className="text-sm text-slate-100 mt-2 leading-relaxed text-justify">
                   &ldquo;{data.founder.vision}&rdquo;
                 </p>
               </div>
@@ -133,7 +133,7 @@ export function AboutPageView() {
                   <HeartHandshake className="h-4 w-4" />
                   {t.missionTitle}
                 </div>
-                <p className="text-sm text-slate-100 mt-2 leading-relaxed">
+                <p className="text-sm text-slate-100 mt-2 leading-relaxed text-justify">
                   &ldquo;{data.founder.mission}&rdquo;
                 </p>
               </div>
