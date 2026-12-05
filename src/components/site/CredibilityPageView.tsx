@@ -46,13 +46,13 @@ export function CredibilityPageView() {
       <div className="bg-gradient-to-b from-[#EFF6FF] via-[#F5F9FF] to-[#FBF9F5]">
         <SiteHeader />
 
-        <section className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 pb-10 text-center space-y-4">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-8 sm:pb-10 text-center space-y-4">
           <span className="inline-flex rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-4 py-1.5 text-xs font-medium shadow-xs">
             {t.badgePrefix} {data.certifications.length} {t.badgeMid}{" "}
             {data.customerLogos.length}
             {t.badgeSuffix}
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#0F3460]">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F3460]">
             {t.h1}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -70,7 +70,7 @@ export function CredibilityPageView() {
         </section>
       </div>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-8 space-y-16">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-12 sm:space-y-16">
         {/* Bagian 1: 5 Sertifikasi Resmi */}
         <section className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -89,7 +89,7 @@ export function CredibilityPageView() {
         </section>
 
         {/* Profil Emiten Publik & Tata Kelola ASPRA Tbk */}
-        <section className="rounded-3xl bg-gradient-to-br from-[#0F3460] to-[#1E4B85] text-white p-7 sm:p-10 shadow-lg space-y-6">
+        <section className="rounded-3xl bg-gradient-to-br from-[#0F3460] to-[#1E4B85] text-white p-6 sm:p-8 lg:p-10 shadow-lg space-y-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#93C5FD]">
@@ -141,7 +141,7 @@ export function CredibilityPageView() {
         {/* Bagian 2: Grid 40 Logo Pelanggan */}
         <section
           id="pelanggan"
-          className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-7 sm:p-10 space-y-6"
+          className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-5 sm:p-8 lg:p-10 space-y-6"
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
@@ -201,7 +201,7 @@ export function CredibilityPageView() {
               {t.emptyPrefix} &ldquo;{customerQuery}&rdquo;.
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-3.5">
               {filteredCustomers.map((brand) => (
                 <div
                   key={brand.name}

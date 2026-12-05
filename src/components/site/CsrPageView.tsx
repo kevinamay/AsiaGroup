@@ -55,11 +55,11 @@ export function CsrPageView() {
       <div className="bg-gradient-to-b from-[#EFF6FF] via-[#F5F9FF] to-[#FBF9F5]">
         <SiteHeader />
 
-        <section className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 pb-10 text-center space-y-5">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-8 sm:pb-10 text-center space-y-5">
           <span className="inline-flex rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-4 py-1.5 text-xs font-medium shadow-xs">
             {t.badge}
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#0F3460]">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F3460]">
             {t.h1}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -96,7 +96,7 @@ export function CsrPageView() {
         </section>
       </div>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-8 space-y-10">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 sm:space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredPrograms.map((csr) => (
             <article
@@ -180,7 +180,7 @@ export function CsrPageView() {
           aria-modal="true"
           aria-label={lightboxItem.title}
           onClick={() => setLightboxItemId(null)}
-          className="fixed inset-0 z-50 bg-[#0F3460]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#0F3460]/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}

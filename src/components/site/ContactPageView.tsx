@@ -160,11 +160,11 @@ export function ContactPageView() {
       <div className="bg-gradient-to-b from-[#EFF6FF] via-[#F5F9FF] to-[#FBF9F5]">
         <SiteHeader />
 
-        <section className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 pb-10 text-center space-y-4">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-8 sm:pb-10 text-center space-y-4">
           <span className="inline-flex rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-4 py-1.5 text-xs font-medium shadow-xs">
             {t.badge}
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#0F3460]">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F3460]">
             {t.h1}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -173,11 +173,11 @@ export function ContactPageView() {
         </section>
       </div>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Informasi Kontak & Peta Multi-Lokasi */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-3xl border border-[#EAE4D7] p-7 shadow-[0_6px_28px_rgba(15,52,96,0.04)] space-y-4 text-sm text-slate-600">
+            <div className="bg-white rounded-3xl border border-[#EAE4D7] p-5 sm:p-7 shadow-[0_6px_28px_rgba(15,52,96,0.04)] space-y-4 text-sm text-slate-600">
               <div>
                 <div className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                   {t.officialTag}
@@ -274,7 +274,7 @@ export function ContactPageView() {
                 key={activeLocation.id}
                 title={activeLocation.title[locale]}
                 src={activeLocation.mapsEmbedUrl}
-                className="w-full h-64 border-0 grayscale group-hover:grayscale-0 transition-all duration-500"
+                className="w-full h-56 sm:h-64 lg:h-72 border-0 grayscale group-hover:grayscale-0 transition-all duration-500"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
@@ -283,7 +283,7 @@ export function ContactPageView() {
           </div>
 
           {/* Formulir Inquiry B2B Dual Channel */}
-          <div className="lg:col-span-7 bg-white rounded-3xl border border-[#EAE4D7] p-7 sm:p-10 shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
+          <div className="lg:col-span-7 bg-white rounded-3xl border border-[#EAE4D7] p-5 sm:p-7 lg:p-10 shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
             <div className="pb-5 border-b border-[#F0EAE0] mb-6">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 {t.formTag}
@@ -526,11 +526,11 @@ export function ContactPageView() {
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] text-white px-7 py-3 text-sm font-medium hover:bg-[#2563EB] disabled:opacity-60 transition cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F3460] text-white px-7 py-3 text-sm font-medium hover:bg-[#2563EB] disabled:opacity-60 transition cursor-pointer"
                   >
                     <Send className="h-4 w-4" />
                     {submitting ? extra.submittingBtn : t.submitBtn}
@@ -540,7 +540,7 @@ export function ContactPageView() {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#128C7E] hover:bg-[#0F766E] text-white px-5 py-3 text-xs font-semibold transition"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#128C7E] hover:bg-[#0F766E] text-white px-5 py-3 text-xs font-semibold transition"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>{extra.whatsappSendBtn}</span>

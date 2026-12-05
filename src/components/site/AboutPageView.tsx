@@ -34,11 +34,11 @@ export function AboutPageView() {
       <div className="bg-gradient-to-b from-[#EFF6FF] via-[#F5F9FF] to-[#FBF9F5]">
         <SiteHeader />
 
-        <section className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 pb-10 text-center space-y-4">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-8 sm:pb-10 text-center space-y-4">
           <span className="inline-flex rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-4 py-1.5 text-xs font-medium shadow-xs">
             {t.badge}
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#0F3460] leading-tight">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F3460] leading-tight">
             {t.h1}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -47,9 +47,9 @@ export function AboutPageView() {
         </section>
       </div>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-10 space-y-16">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12 sm:space-y-16">
         {/* Sejarah + Foto Sidodadi 1962 */}
-        <section className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <section className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           <div className="lg:col-span-5 space-y-5">
             <div className="rounded-2xl overflow-hidden bg-[#EFF6FF] border border-[#EAE4D7]">
               <img
@@ -100,7 +100,7 @@ export function AboutPageView() {
         </section>
 
         {/* Profil Pendiri, Visi & Misi */}
-        <section className="rounded-3xl bg-gradient-to-br from-[#0F3460] to-[#1E4B85] text-white p-8 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-lg">
+        <section className="rounded-3xl bg-gradient-to-br from-[#0F3460] to-[#1E4B85] text-white p-6 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center shadow-lg">
           <div className="md:col-span-4">
             <img
               src={data.founder.photo}
@@ -190,20 +190,20 @@ export function AboutPageView() {
           </div>
 
           {/* Vertical Connected Point-by-Point Timeline */}
-          <div className="relative pl-10 sm:pl-14">
+          <div className="relative pl-9 sm:pl-14">
             <div
               aria-hidden="true"
-              className="absolute left-[14.5px] sm:left-[18.5px] top-8 bottom-8 w-[3px] rounded-full bg-gradient-to-b from-[#2563EB] via-[#60A5FA] to-[#BFDBFE]"
+              className="absolute left-[13.5px] sm:left-[18.5px] top-8 bottom-8 w-[3px] rounded-full bg-gradient-to-b from-[#2563EB] via-[#60A5FA] to-[#BFDBFE]"
             />
 
-            <div className="space-y-6">
+            <div className="space-y-5 sm:space-y-6">
               {visibleMilestones.map((m, idx) => {
                 const isSelected = activeYear === m.year;
                 return (
                   <article
                     key={`${m.year}-${m.entity}`}
                     id={`milestone-${m.year}`}
-                    className={`relative bg-white rounded-3xl border p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center scroll-mt-24 transition shadow-[0_6px_28px_rgba(15,52,96,0.03)] ${
+                    className={`relative bg-white rounded-3xl border p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center scroll-mt-24 transition shadow-[0_6px_28px_rgba(15,52,96,0.03)] ${
                       isSelected
                         ? "border-[#2563EB] ring-2 ring-[#2563EB]/15"
                         : "border-[#EAE4D7] hover:border-[#93C5FD]"
@@ -211,7 +211,7 @@ export function AboutPageView() {
                   >
                     <span
                       aria-hidden="true"
-                      className={`absolute -left-10 sm:-left-14 top-8 h-8 w-8 sm:h-10 sm:w-10 rounded-full flex items-center justify-center font-mono text-[11px] font-bold transition ring-4 ring-[#FBF9F5] ${
+                      className={`absolute -left-9 sm:-left-14 top-7 sm:top-8 h-7 w-7 sm:h-10 sm:w-10 rounded-full flex items-center justify-center font-mono text-[10px] sm:text-[11px] font-bold transition ring-4 ring-[#FBF9F5] ${
                         isSelected
                           ? "bg-[#0F3460] text-white scale-105"
                           : "bg-[#2563EB] text-white"
@@ -245,7 +245,7 @@ export function AboutPageView() {
                       <h3 className="font-serif text-xl sm:text-2xl text-[#0F3460]">
                         {m.entity}
                         {m.subtitle && (
-                          <span className="font-sans text-xs sm:text-sm font-normal text-slate-500 ml-2">
+                          <span className="block sm:inline font-sans text-xs sm:text-sm font-normal text-slate-500 sm:ml-2 mt-0.5 sm:mt-0">
                             ({m.subtitle})
                           </span>
                         )}

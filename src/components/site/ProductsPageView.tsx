@@ -154,11 +154,11 @@ export function ProductsPageView() {
       <div className="bg-gradient-to-b from-[#EFF6FF] via-[#F5F9FF] to-[#FBF9F5]">
         <SiteHeader />
 
-        <section className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 pb-10 text-center space-y-5">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-8 sm:pb-10 text-center space-y-5">
           <span className="inline-flex rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-4 py-1.5 text-xs font-medium shadow-xs">
             {t.badgePrefix} {data.galleryProducts.length} {t.badgeSuffix}
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#0F3460]">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F3460]">
             {t.h1}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -249,7 +249,7 @@ export function ProductsPageView() {
         </section>
       </div>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-8 space-y-6">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         {activeCategoryMeta && (
           <div className="rounded-2xl bg-white border border-[#EAE4D7] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-slate-600">
@@ -293,7 +293,7 @@ export function ProductsPageView() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
             {filteredProducts.map((prod) => (
               <figure
                 key={prod.id}
@@ -356,7 +356,7 @@ export function ProductsPageView() {
           aria-modal="true"
           aria-label={lightboxItem.name}
           onClick={() => setLightboxItemId(null)}
-          className="fixed inset-0 z-50 bg-[#0F3460]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#0F3460]/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}

@@ -154,7 +154,7 @@ export function CertificationShowcase({
                 </span>
               </button>
 
-              <div className="lg:col-span-9 p-6 sm:p-8 flex flex-col justify-between gap-4">
+              <div className="lg:col-span-9 p-5 sm:p-8 flex flex-col justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#2563EB]">
@@ -261,7 +261,7 @@ export function CertificationShowcase({
           aria-modal="true"
           aria-label={lightboxCert.name}
           onClick={() => setLightboxCertId(null)}
-          className="fixed inset-0 z-50 bg-[#0F3460]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#0F3460]/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -294,8 +294,8 @@ export function CertificationShowcase({
               />
             </div>
 
-            <div className="flex items-center justify-between gap-4 px-6 py-3.5 border-t border-[#EAE4D7] bg-white text-xs text-slate-600">
-              <span className="truncate">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 px-4 sm:px-6 py-3.5 border-t border-[#EAE4D7] bg-white text-xs text-slate-600">
+              <span className="truncate max-w-full">
                 {t.issuedBy} <strong>{lightboxCert.issuer}</strong>
               </span>
               <div className="flex items-center gap-2 shrink-0">

@@ -61,9 +61,9 @@ export function SiteHeader() {
     LOCALE_OPTIONS.find((opt) => opt.code === locale) ?? LOCALE_OPTIONS[0];
 
   return (
-    <header className="sticky top-0 z-30 w-full px-4 sm:px-6 pt-4 pointer-events-none print:hidden">
+    <header className="sticky top-0 z-30 w-full px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none print:hidden">
       <div className="max-w-6xl mx-auto pointer-events-auto">
-        <div className="rounded-full bg-white/90 backdrop-blur-md border border-[#DCE6F2] shadow-[0_8px_32px_rgba(15,52,96,0.08)] px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div className="rounded-full bg-white/90 backdrop-blur-md border border-[#DCE6F2] shadow-[0_8px_32px_rgba(15,52,96,0.08)] px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
           {/* Left Brand Logo */}
           <Link
             href="/"
@@ -72,7 +72,7 @@ export function SiteHeader() {
             <img
               src={ASIA_GROUP_DATA.brand.logo}
               alt={t.logoAlt}
-              className="h-9 sm:h-10 w-auto object-contain"
+              className="h-8 sm:h-10 w-auto object-contain"
             />
           </Link>
 
@@ -88,7 +88,7 @@ export function SiteHeader() {
                   <div key={item.href} className="relative group py-2">
                     <Link
                       href={item.href}
-                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
+                      className={`inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11px] xl:text-xs font-medium whitespace-nowrap transition ${
                         active
                           ? "bg-[#2563EB] text-white shadow-xs"
                           : "text-slate-600 hover:bg-[#EFF6FF] hover:text-[#0F3460]"
@@ -124,7 +124,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
+                  className={`px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11px] xl:text-xs font-medium whitespace-nowrap transition ${
                     active
                       ? "bg-[#2563EB] text-white shadow-xs"
                       : "text-slate-600 hover:bg-[#EFF6FF] hover:text-[#0F3460]"
@@ -137,7 +137,7 @@ export function SiteHeader() {
           </nav>
 
           {/* Right Language Dropdown, CTA & Mobile Trigger */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div ref={langMenuRef} className="relative">
               <button
                 type="button"
@@ -226,7 +226,7 @@ export function SiteHeader() {
         {mobileMenuOpen && (
           <nav
             aria-label={t.mobileNavAria}
-            className="lg:hidden mt-2 rounded-2xl bg-white border border-[#DCE6F2] shadow-xl p-3 space-y-1"
+            className="lg:hidden mt-2 rounded-2xl bg-white border border-[#DCE6F2] shadow-xl p-3 space-y-1 max-h-[calc(100vh-5.5rem)] overflow-y-auto"
           >
             {navItems.map((item) => {
               const active = pathname === item.href;
@@ -243,6 +243,20 @@ export function SiteHeader() {
                   >
                     {item.label}
                   </Link>
+                  {item.children && (
+                    <div className="pl-4 mt-0.5 space-y-0.5 border-l-2 border-[#EFF6FF] ml-4">
+                      {item.children.map((sub) => (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="block px-3 py-1.5 rounded-lg text-[11px] text-slate-500 hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+                        >
+                          {sub.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
               );
             })}

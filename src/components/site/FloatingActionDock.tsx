@@ -13,7 +13,7 @@ export function FloatingActionDock() {
   const [activePanel, setActivePanel] = useState<ActivePanel>(null);
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5 print:hidden">
+    <div className="fixed bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5 max-w-[calc(100vw-1.75rem)] print:hidden">
       {/* Dialog Slot (renders cleanly above both stacked orbs) */}
       <AiAssistantPanel
         isOpen={activePanel === "ai"}

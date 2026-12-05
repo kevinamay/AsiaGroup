@@ -26,7 +26,7 @@ export function FootprintMapSection() {
     t.exportMarkets[0];
 
   return (
-    <section className="rounded-3xl bg-white border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-7 sm:p-10 space-y-8">
+    <section className="rounded-3xl bg-white border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-5 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#F0EAE0]">
         <div className="max-w-2xl">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
@@ -40,7 +40,7 @@ export function FootprintMapSection() {
           </p>
         </div>
 
-        <div className="inline-flex rounded-full bg-[#EFF6FF] p-1 border border-[#DCE6F2] shrink-0 self-start">
+        <div className="inline-flex flex-wrap rounded-2xl sm:rounded-full bg-[#EFF6FF] p-1 border border-[#DCE6F2] shrink-0 self-start">
           <button
             type="button"
             onClick={() => setMode("plants")}

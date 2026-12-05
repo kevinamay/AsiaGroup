@@ -43,7 +43,7 @@ export function CompanyProfileView() {
       {/* Printable A4 Brochure Sheet */}
       <article className="max-w-4xl mx-auto bg-white rounded-3xl border border-[#DCE6F2] shadow-lg overflow-hidden print:border-0 print:rounded-none print:shadow-none">
         {/* Brochure Cover Header */}
-        <header className="bg-[#0F3460] text-white px-8 py-9 sm:px-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <header className="bg-[#0F3460] text-white px-5 py-7 sm:px-10 sm:py-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2.5">
             <div className="inline-flex items-center rounded-full bg-white px-4 py-1.5">
               <img
@@ -75,7 +75,7 @@ export function CompanyProfileView() {
           </div>
         </header>
 
-        <div className="p-8 sm:p-10 space-y-8 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <div className="p-5 sm:p-10 space-y-8 text-xs sm:text-sm text-slate-600 leading-relaxed">
           {/* Group Overview */}
           <section className="space-y-3">
             <h2 className="font-serif text-xl text-[#0F3460] pb-2 border-b border-[#EAE4D7]">

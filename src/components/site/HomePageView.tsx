@@ -26,19 +26,19 @@ export function HomePageView() {
       <div className="bg-gradient-to-b from-[#EFF6FF] via-[#F5F9FF] to-[#FBF9F5]">
         <SiteHeader />
 
-        <section className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 pb-12 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-4 py-1.5 text-xs font-medium shadow-xs">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-10 sm:pb-12 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium shadow-xs">
             {t.heroBadge}
           </span>
 
-          <h1 className="font-serif text-4xl sm:text-6xl text-[#0F3460] mt-6 leading-[1.08] max-w-4xl mx-auto">
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#0F3460] mt-5 sm:mt-6 leading-[1.1] max-w-4xl mx-auto">
             {data.brand.name}
-            <span className="block font-sans font-light text-slate-600 text-2xl sm:text-3xl mt-3">
+            <span className="block font-sans font-light text-slate-600 text-lg sm:text-2xl lg:text-3xl mt-2.5 sm:mt-3">
               {data.brand.tagline}
             </span>
           </h1>
 
-          <p className="mt-5 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
             {t.heroDescPrefix} {data.brand.foundedYear}
             {t.heroDescMid1}{" "}
             <strong className="text-[#0F3460]">{t.heroDescTech1}</strong>{" "}
@@ -47,32 +47,32 @@ export function HomePageView() {
             {t.heroDescSuffix}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <Link
               href="/lini-bisnis"
-              className="rounded-full bg-[#0F3460] text-white px-7 py-3 text-sm font-medium hover:bg-[#2563EB] transition shadow-sm"
+              className="w-full sm:w-auto rounded-full bg-[#0F3460] text-white px-6 sm:px-7 py-3 text-xs sm:text-sm font-medium hover:bg-[#2563EB] transition shadow-sm"
             >
               {t.explorePillarsBtn}
             </Link>
             <Link
               href="/produk"
-              className="rounded-full bg-white border border-[#DCE6F2] text-[#0F3460] px-7 py-3 text-sm font-medium hover:bg-[#EFF6FF] transition"
+              className="rounded-full bg-white border border-[#DCE6F2] text-[#0F3460] px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-medium hover:bg-[#EFF6FF] transition"
             >
               {t.productGalleryBtn}
             </Link>
             <Link
               href="/company-profile"
-              className="rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] px-6 py-3 text-sm font-medium hover:bg-[#DBEAFE]/70 transition"
+              className="rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-medium hover:bg-[#DBEAFE]/70 transition"
             >
               {locale === "zh" ? "企业宣传册 (PDF)" : "Company Profile PDF"}
             </Link>
           </div>
 
           {/* Wide Rounded Showcase + Floating Frosted Stats Card */}
-          <div className="mt-12 relative sm:pb-12">
+          <div className="mt-9 sm:mt-12 relative md:pb-12">
             <HeroFacilityCarousel />
 
-            <div className="sm:absolute sm:bottom-0 sm:left-1/2 sm:-translate-x-1/2 mt-4 sm:mt-0 w-full sm:w-[92%] max-w-4xl rounded-2xl bg-white/95 backdrop-blur-md border border-[#DCE6F2] shadow-lg p-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2 mt-4 md:mt-0 w-full md:w-[92%] max-w-4xl rounded-2xl bg-white/95 backdrop-blur-md border border-[#DCE6F2] shadow-lg p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
               <div className="text-center">
                 <div className="font-serif text-2xl sm:text-3xl text-[#0F3460]">
                   <AnimatedCounter target={data.brand.foundedYear} />
@@ -110,9 +110,9 @@ export function HomePageView() {
         </section>
       </div>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-12 space-y-20">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-20">
         {/* Ringkasan Perusahaan & Jangkauan */}
-        <section className="rounded-3xl bg-white border border-[#EAE4D7] p-8 sm:p-10 shadow-[0_6px_28px_rgba(15,52,96,0.04)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <section className="rounded-3xl bg-white border border-[#EAE4D7] p-6 sm:p-8 lg:p-10 shadow-[0_6px_28px_rgba(15,52,96,0.04)] grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
           <div className="lg:col-span-5 space-y-3">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
               {t.summaryTag}
@@ -211,7 +211,7 @@ export function HomePageView() {
         </section>
 
         {/* Pelanggan & 5 Sertifikasi */}
-        <section className="rounded-3xl bg-white border border-[#EAE4D7] p-8 sm:p-10 space-y-10 shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
+        <section className="rounded-3xl bg-white border border-[#EAE4D7] p-5 sm:p-8 lg:p-10 space-y-8 sm:space-y-10 shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#F0EAE0]">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">

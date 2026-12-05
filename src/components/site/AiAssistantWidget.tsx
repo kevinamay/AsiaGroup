@@ -194,7 +194,7 @@ export function AiAssistantPanel({
       aria-hidden={!isOpen}
       className={`${
         isOpen ? "flex" : "hidden"
-      } w-[calc(100vw-2.5rem)] sm:w-96 rounded-3xl bg-white border border-[#DCE6F2] shadow-2xl overflow-hidden flex-col max-h-[70vh]`}
+      } w-[calc(100vw-1.75rem)] sm:w-96 max-w-md rounded-3xl bg-white border border-[#DCE6F2] shadow-2xl overflow-hidden flex-col max-h-[68vh] sm:max-h-[70vh]`}
     >
       {/* Header */}
       <div className="bg-gradient-to-r from-[#0F3460] via-[#174680] to-[#2563EB] text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">

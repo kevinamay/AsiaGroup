@@ -18,9 +18,9 @@ export function WhatsAppDialogPanel({
     <div
       role="dialog"
       aria-label={t.cardTitle}
-      className="w-80 sm:w-88 rounded-3xl bg-white border border-[#DCE6F2] shadow-2xl overflow-hidden"
+      className="w-[calc(100vw-1.75rem)] sm:w-88 max-w-sm rounded-3xl bg-white border border-[#DCE6F2] shadow-2xl overflow-hidden max-h-[70vh] flex flex-col"
     >
-      <div className="bg-gradient-to-r from-[#0F3460] to-[#1E4B85] text-white px-5 py-4 flex items-start justify-between gap-3">
+      <div className="bg-gradient-to-r from-[#0F3460] to-[#1E4B85] text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">
         <div>
           <div className="font-serif text-base font-medium">{t.cardTitle}</div>
           <p className="text-[11px] text-slate-200 mt-0.5 leading-snug">
@@ -37,7 +37,7 @@ export function WhatsAppDialogPanel({
         </button>
       </div>
 
-      <div className="p-4 space-y-2.5 bg-[#FBF9F5]">
+      <div className="p-4 space-y-2.5 bg-[#FBF9F5] overflow-y-auto">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] px-1">
           {t.selectDivisionPrompt}
         </div>

@@ -7,6 +7,12 @@
   --font-display: var(--font-space), ui-sans-serif, system-ui, sans-serif;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 /* Custom utility for thin industrial scrollbars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
