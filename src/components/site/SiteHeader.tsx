@@ -61,8 +61,9 @@ export function SiteHeader() {
     LOCALE_OPTIONS.find((opt) => opt.code === locale) ?? LOCALE_OPTIONS[0];
 
   return (
-    <header className="sticky top-0 z-30 w-full px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none print:hidden">
-      <div className="max-w-6xl mx-auto pointer-events-auto">
+    <>
+      <header className="fixed top-0 inset-x-0 md:sticky md:top-0 z-30 w-full px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none print:hidden">
+        <div className="max-w-6xl mx-auto pointer-events-auto">
         <div className="rounded-full bg-white/90 backdrop-blur-md border border-[#DCE6F2] shadow-[0_8px_32px_rgba(15,52,96,0.08)] px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
           {/* Left Brand Logo */}
           <Link
@@ -273,7 +274,12 @@ export function SiteHeader() {
             </Link>
           </nav>
         )}
-      </div>
-    </header>
+        </div>
+      </header>
+      <div
+        aria-hidden="true"
+        className="h-[68px] sm:h-[80px] md:hidden print:hidden"
+      />
+    </>
   );
 }
