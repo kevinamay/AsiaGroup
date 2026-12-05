@@ -92,7 +92,7 @@ export function AboutPageView() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+          <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed text-justify">
             {data.brand.aboutParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
