@@ -149,7 +149,7 @@ export function BusinessLinesView() {
                 {sub.name}
               </h2>
 
-              <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
+              <div className="space-y-3 text-sm text-slate-600 leading-relaxed text-justify">
                 {sub.fullParagraphs.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
