@@ -115,7 +115,7 @@ export function AboutPageView() {
             <h2 className="font-serif text-3xl sm:text-4xl">
               {data.founder.name}
             </h2>
-            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed text-justify">
               {data.founder.bio}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
