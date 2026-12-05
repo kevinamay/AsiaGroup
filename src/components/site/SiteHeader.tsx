@@ -61,7 +61,7 @@ export function SiteHeader() {
     LOCALE_OPTIONS.find((opt) => opt.code === locale) ?? LOCALE_OPTIONS[0];
 
   return (
-    <header className="sticky top-0 z-30 w-full px-4 sm:px-6 pt-4 pointer-events-none">
+    <header className="sticky top-0 z-30 w-full px-4 sm:px-6 pt-4 pointer-events-none print:hidden">
       <div className="max-w-6xl mx-auto pointer-events-auto">
         <div className="rounded-full bg-white/90 backdrop-blur-md border border-[#DCE6F2] shadow-[0_8px_32px_rgba(15,52,96,0.08)] px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           {/* Left Brand Logo */}

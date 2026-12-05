@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ProductsPageView } from "@/components/site/ProductsPageView";
 
 export const metadata: Metadata = {
@@ -8,5 +9,15 @@ export const metadata: Metadata = {
 };
 
 export default function ProdukPage() {
-  return <ProductsPageView />;
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-[#FBF9F5] text-slate-500 text-sm">
+          Memuat galeri produk Asia Group...
+        </div>
+      }
+    >
+      <ProductsPageView />
+    </Suspense>
+  );
 }

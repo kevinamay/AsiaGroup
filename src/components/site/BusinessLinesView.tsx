@@ -6,6 +6,7 @@ import { ArrowRight, Calendar, CheckCircle2, MapPin } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
+import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 
@@ -29,6 +30,7 @@ const CATEGORY_TO_SLUG: Record<TabFilter, string> = {
 export function BusinessLinesView() {
   const { locale } = useLanguage();
   const t = UI_TRANSLATIONS[locale].businessLines;
+  const extra = EXTRA_FEATURE_TEXTS[locale].businessExtra;
   const data = getLocalizedAsiaGroupData(locale);
 
   const router = useRouter();
@@ -154,9 +156,20 @@ export function BusinessLinesView() {
               </div>
 
               {sub.productList && sub.productList.length > 0 && (
-                <div className="pt-3 border-t border-[#F0EAE0] space-y-2">
-                  <div className="text-xs font-semibold text-[#0F3460]">
-                    {t.productsTitle} ({sub.productList.length})
+                <div className="pt-3 border-t border-[#F0EAE0] space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="text-xs font-semibold text-[#0F3460]">
+                      {t.productsTitle} ({sub.productList.length})
+                    </div>
+                    {sub.category === "Manufaktur Plastik" && (
+                      <Link
+                        href={`/produk?entitas=${encodeURIComponent(sub.name)}`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#0F3460] transition"
+                      >
+                        <span>{extra.viewEntityProducts}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {sub.productList.map((item) => (

@@ -35,6 +35,10 @@ export function SiteFooter() {
     { href: "/kredibilitas", label: t.navLinks.credibility },
     { href: "/csr", label: t.navLinks.csr },
     { href: "/hubungi-kami", label: t.navLinks.contact },
+    {
+      href: "/company-profile",
+      label: locale === "zh" ? "企业宣传册 (PDF)" : "Company Profile (PDF)",
+    },
   ];
 
   const entityGroups = [
@@ -79,7 +83,7 @@ export function SiteFooter() {
   return (
     <footer
       id="kontak"
-      className="relative bg-[#0F3460] text-white mt-16 overflow-hidden"
+      className="relative bg-[#0F3460] text-white mt-16 overflow-hidden print:hidden"
     >
       <div
         aria-hidden="true"

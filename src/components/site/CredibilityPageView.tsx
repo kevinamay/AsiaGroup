@@ -2,11 +2,12 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Building2, FileText, Search } from "lucide-react";
 import { CustomerLogoSector } from "@/data/asiaGroupData";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
+import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CertificationShowcase } from "./CertificationShowcase";
@@ -16,6 +17,7 @@ type SectorFilter = "Semua" | CustomerLogoSector;
 export function CredibilityPageView() {
   const { locale } = useLanguage();
   const t = UI_TRANSLATIONS[locale].credibility;
+  const extra = EXTRA_FEATURE_TEXTS[locale].credibilityExtra;
   const data = getLocalizedAsiaGroupData(locale);
 
   const [activeSector, setActiveSector] = useState<SectorFilter>("Semua");
@@ -56,6 +58,15 @@ export function CredibilityPageView() {
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
             {t.subtitle}
           </p>
+          <div className="pt-1">
+            <Link
+              href="/company-profile"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-5 py-2.5 text-xs font-semibold shadow-xs transition"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              <span>{extra.downloadProfileBtn}</span>
+            </Link>
+          </div>
         </section>
       </div>
 
@@ -75,6 +86,56 @@ export function CredibilityPageView() {
           </div>
 
           <CertificationShowcase showDetailsBox={false} showDetailedCards />
+        </section>
+
+        {/* Profil Emiten Publik & Tata Kelola ASPRA Tbk */}
+        <section className="rounded-3xl bg-gradient-to-br from-[#0F3460] to-[#1E4B85] text-white p-7 sm:p-10 shadow-lg space-y-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#93C5FD]">
+                <Building2 className="h-4 w-4" />
+                <span>{extra.aspraTag}</span>
+              </div>
+              <h2 className="font-serif text-2xl sm:text-3xl">
+                {extra.aspraHeading}
+              </h2>
+            </div>
+            <span className="rounded-full bg-white/10 border border-white/20 px-3.5 py-1.5 text-xs font-medium text-[#93C5FD]">
+              {extra.aspraBadge}
+            </span>
+          </div>
+
+          <p className="text-sm text-slate-200 leading-relaxed max-w-3xl">
+            {extra.aspraSummary}
+          </p>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {extra.aspraMetrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="rounded-2xl bg-white/10 border border-white/15 p-4"
+              >
+                <div className="text-[11px] text-[#93C5FD]">{metric.label}</div>
+                <div className="text-sm font-semibold mt-1">{metric.value}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Link
+              href="/lini-bisnis#pt-asia-pramulia"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white text-[#0F3460] hover:bg-[#EFF6FF] px-5 py-2.5 text-xs font-semibold transition"
+            >
+              <span>{extra.aspraLinkEntities}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href="/csr"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-2.5 text-xs font-semibold transition"
+            >
+              <span>{extra.aspraLinkCsr}</span>
+            </Link>
+          </div>
         </section>
 
         {/* Bagian 2: Grid 40 Logo Pelanggan */}

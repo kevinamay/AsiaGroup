@@ -16,6 +16,9 @@ import { CertificationItem } from "@/data/asiaGroupData";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
+import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
+
+const RENEWAL_CERT_IDS = new Set(["halal", "haccp", "iso9001"]);
 
 interface CertificationShowcaseProps {
   showDetailsBox?: boolean;
@@ -28,6 +31,7 @@ export function CertificationShowcase({
 }: CertificationShowcaseProps) {
   const { locale } = useLanguage();
   const t = UI_TRANSLATIONS[locale].certShowcase;
+  const credExtra = EXTRA_FEATURE_TEXTS[locale].credibilityExtra;
   const certifications = getLocalizedAsiaGroupData(locale).certifications;
 
   const [selectedCertId, setSelectedCertId] = useState<string | null>(
@@ -223,6 +227,11 @@ export function CertificationShowcase({
                           {t.untilPrefix} {cert.validUntil}
                         </div>
                       )}
+                      <div className="mt-1 inline-flex items-center rounded-full bg-[#EFF6FF] text-[#2563EB] px-2.5 py-0.5 text-[10px] font-semibold">
+                        {RENEWAL_CERT_IDS.has(cert.id)
+                          ? credExtra.renewalStatus
+                          : credExtra.activeStatus}
+                      </div>
                     </div>
                   </div>
 

@@ -1,23 +1,30 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowUpRight,
+  Check,
   CheckCircle2,
+  Copy,
   ExternalLink,
   Factory,
   Globe2,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Printer,
   Recycle,
   Send,
   Truck,
+  X,
 } from "lucide-react";
+import { PLANT_LOCATIONS, buildWhatsAppUrl } from "@/config/siteConfig";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
+import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 
@@ -29,49 +36,122 @@ const DIVISION_ICONS: Record<InquiryDivision, typeof Factory> = {
   Trading: Truck,
 };
 
-const GOOGLE_MAPS_EMBED_URL =
-  "https://maps.google.com/maps?q=Jalan+Rungkut+Industri+III%2F52,+Surabaya,+Jawa+Timur+60293,+Indonesia&t=&z=16&ie=UTF8&iwloc=&output=embed";
-
-const GOOGLE_MAPS_LINK =
-  "https://www.google.com/maps/search/?api=1&query=Jalan+Rungkut+Industri+III%2F52,+Surabaya,+Jawa+Timur+60293,+Indonesia";
+function parseInitialDivision(raw: string | null): InquiryDivision {
+  if (raw === "Recycling" || raw === "Trading") return raw;
+  return "Plastic Manufacture";
+}
 
 export function ContactPageView() {
   const { locale } = useLanguage();
   const t = UI_TRANSLATIONS[locale].contact;
+  const extra = EXTRA_FEATURE_TEXTS[locale].contactExtra;
   const data = getLocalizedAsiaGroupData(locale);
 
+  const searchParams = useSearchParams();
+  const initialProduct = searchParams.get("produk") ?? "";
+  const initialDivision = parseInitialDivision(searchParams.get("divisi"));
+  const initialLocationParam = searchParams.get("lokasi");
+
+  const [selectedLocationId, setSelectedLocationId] = useState<string>(
+    PLANT_LOCATIONS.some((p) => p.id === initialLocationParam)
+      ? (initialLocationParam as string)
+      : PLANT_LOCATIONS[0].id
+  );
+  const [productInterest, setProductInterest] = useState(initialProduct);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [contactInfo, setContactInfo] = useState("");
-  const [division, setDivision] =
-    useState<InquiryDivision>("Plastic Manufacture");
-  const [message, setMessage] = useState("");
+  const [division, setDivision] = useState<InquiryDivision>(initialDivision);
+  const [message, setMessage] = useState(
+    initialProduct ? `${initialProduct} — ` : ""
+  );
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+  const [referenceId, setReferenceId] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const activeLocation =
+    PLANT_LOCATIONS.find((loc) => loc.id === selectedLocationId) ??
+    PLANT_LOCATIONS[0];
 
   const activeDivisionOption =
     t.divisions.find((d) => d.value === division) ?? t.divisions[0];
+
+  const plainSummaryText =
+    `${t.emailGreetingPrefix} (${activeDivisionOption.label}),\n\n` +
+    `${t.emailFields.name}: ${name}\n` +
+    `${t.emailFields.company}: ${company}\n` +
+    `${t.emailFields.contact}: ${contactInfo}\n` +
+    `${t.emailFields.division}: ${activeDivisionOption.label}\n` +
+    (productInterest ? `Produk: ${productInterest}\n` : "") +
+    `\n${t.emailFields.message}:\n${message}\n`;
 
   const mailtoHref = (() => {
     const subject = encodeURIComponent(
       `[Inquiry ${activeDivisionOption.label}] ${company || t.defaultCompany} — ${name || t.defaultContact}`
     );
-    const body = encodeURIComponent(
-      `${t.emailGreetingPrefix} (${activeDivisionOption.label}),\n\n` +
-        `${t.emailFields.name}: ${name}\n` +
-        `${t.emailFields.company}: ${company}\n` +
-        `${t.emailFields.contact}: ${contactInfo}\n` +
-        `${t.emailFields.division}: ${activeDivisionOption.label}\n\n` +
-        `${t.emailFields.message}:\n${message}\n`
-    );
+    const body = encodeURIComponent(plainSummaryText);
     return `mailto:${data.contact.email}?subject=${subject}&body=${body}`;
   })();
 
+  const whatsappHref = buildWhatsAppUrl(plainSummaryText);
+
+  const handleCopySummary = async () => {
+    try {
+      await navigator.clipboard.writeText(plainSummaryText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setSubmitError(false);
+
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          company,
+          contactInfo,
+          division,
+          productInterest,
+          message,
+          locale,
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        referenceId?: string;
+      };
+      if (!res.ok || !json.ok) {
+        setSubmitError(true);
+        return;
+      }
+      setReferenceId(json.referenceId ?? null);
+      setSubmitted(true);
+    } catch {
+      setSubmitError(true);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleReset = () => {
+    setProductInterest("");
     setName("");
     setCompany("");
     setContactInfo("");
     setDivision("Plastic Manufacture");
     setMessage("");
+    setReferenceId(null);
+    setSubmitError(false);
     setSubmitted(false);
   };
 
@@ -95,7 +175,7 @@ export function ContactPageView() {
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Informasi Kontak & Peta Google Maps */}
+          {/* Informasi Kontak & Peta Multi-Lokasi */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white rounded-3xl border border-[#EAE4D7] p-7 shadow-[0_6px_28px_rgba(15,52,96,0.04)] space-y-4 text-sm text-slate-600">
               <div>
@@ -153,23 +233,47 @@ export function ContactPageView() {
               </div>
             </div>
 
+            {/* 4-Location Interactive Google Maps Switcher */}
             <div className="group bg-white rounded-3xl border border-[#EAE4D7] overflow-hidden shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
-              <div className="px-6 py-3.5 bg-[#FBF9F5] border-b border-[#EAE4D7] flex items-center justify-between text-xs">
-                <span className="font-semibold text-[#0F3460]">
-                  {t.mapTitle}
-                </span>
-                <a
-                  href={GOOGLE_MAPS_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#2563EB] hover:underline"
-                >
-                  {t.openMaps} <ExternalLink className="h-3 w-3" />
-                </a>
+              <div className="px-5 pt-4 pb-3 bg-[#FBF9F5] border-b border-[#EAE4D7] space-y-2.5">
+                <div className="text-[11px] font-semibold text-[#2563EB]">
+                  {extra.locationsTitle}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {PLANT_LOCATIONS.map((loc) => (
+                    <button
+                      key={loc.id}
+                      type="button"
+                      onClick={() => setSelectedLocationId(loc.id)}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
+                        loc.id === activeLocation.id
+                          ? "bg-[#0F3460] text-white"
+                          : "bg-white border border-[#EAE4D7] text-slate-600 hover:border-[#2563EB]"
+                      }`}
+                    >
+                      {loc.city}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center justify-between gap-2 text-xs pt-1">
+                  <span className="font-semibold text-[#0F3460] truncate">
+                    {activeLocation.title[locale]}
+                  </span>
+                  <a
+                    href={activeLocation.mapsExternalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-[#2563EB] hover:underline shrink-0"
+                  >
+                    {t.openMaps} <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
               </div>
+
               <iframe
-                title={t.mapAria}
-                src={GOOGLE_MAPS_EMBED_URL}
+                key={activeLocation.id}
+                title={activeLocation.title[locale]}
+                src={activeLocation.mapsEmbedUrl}
                 className="w-full h-64 border-0 grayscale group-hover:grayscale-0 transition-all duration-500"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -178,7 +282,7 @@ export function ContactPageView() {
             </div>
           </div>
 
-          {/* Formulir Inquiry */}
+          {/* Formulir Inquiry B2B Dual Channel */}
           <div className="lg:col-span-7 bg-white rounded-3xl border border-[#EAE4D7] p-7 sm:p-10 shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
             <div className="pb-5 border-b border-[#F0EAE0] mb-6">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
@@ -189,6 +293,31 @@ export function ContactPageView() {
               </h2>
             </div>
 
+            {productInterest && !submitted && (
+              <div className="mb-5 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] px-4 py-3 flex items-center justify-between gap-2 text-xs">
+                <div>
+                  <span className="text-slate-600">
+                    {extra.prefillBannerPrefix}{" "}
+                  </span>
+                  <strong className="text-[#0F3460]">{productInterest}</strong>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setProductInterest("")}
+                  aria-label={extra.clearPrefill}
+                  className="p-1 rounded-full hover:bg-white text-slate-500 cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+
+            {submitError && (
+              <div className="mb-5 rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-xs text-red-700">
+                {extra.errorBanner}
+              </div>
+            )}
+
             {submitted ? (
               <div className="rounded-2xl bg-[#EFF6FF]/60 border border-[#DCE6F2] p-6 space-y-5">
                 <div className="flex items-start gap-3">
@@ -197,6 +326,11 @@ export function ContactPageView() {
                     <h3 className="font-serif text-2xl text-[#0F3460]">
                       {t.submittedTitle}
                     </h3>
+                    {referenceId && (
+                      <div className="text-[11px] font-mono text-[#2563EB] mt-1">
+                        {extra.referenceLabel} <strong>{referenceId}</strong>
+                      </div>
+                    )}
                     <p className="text-sm text-slate-600 mt-1">
                       {t.submittedThanksPrefix} <strong>{name}</strong> (
                       {company}){t.submittedThanksMid}{" "}
@@ -211,6 +345,11 @@ export function ContactPageView() {
                     <strong>{t.summaryDivLabel}</strong>{" "}
                     {activeDivisionOption.label}
                   </div>
+                  {productInterest && (
+                    <div>
+                      <strong>Produk:</strong> {productInterest}
+                    </div>
+                  )}
                   <div>
                     <strong>{t.summaryContactLabel}</strong> {contactInfo}
                   </div>
@@ -219,7 +358,16 @@ export function ContactPageView() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-2.5">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#128C7E] hover:bg-[#0F766E] text-white px-5 py-2.5 text-xs font-semibold transition"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    {extra.whatsappSendBtn}
+                  </a>
                   <a
                     href={mailtoHref}
                     className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#0F3460] transition"
@@ -229,21 +377,32 @@ export function ContactPageView() {
                   </a>
                   <button
                     type="button"
+                    onClick={handleCopySummary}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#DCE6F2] px-4 py-2.5 text-xs font-medium text-[#0F3460] hover:border-[#2563EB] cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        <span>{extra.copiedSummaryBtn}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>{extra.copySummaryBtn}</span>
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
                     onClick={handleReset}
-                    className="rounded-full bg-white border border-[#EAE4D7] px-5 py-2.5 text-xs font-medium hover:border-[#93C5FD] cursor-pointer"
+                    className="rounded-full bg-white border border-[#EAE4D7] px-4 py-2.5 text-xs font-medium hover:border-[#93C5FD] cursor-pointer"
                   >
                     {t.newInquiryBtn}
                   </button>
                 </div>
               </div>
             ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
-                }}
-                className="space-y-5"
-              >
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
@@ -367,13 +526,26 @@ export function ContactPageView() {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] text-white px-7 py-3 text-sm font-medium hover:bg-[#2563EB] transition cursor-pointer"
-                >
-                  <Send className="h-4 w-4" />
-                  {t.submitBtn}
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] text-white px-7 py-3 text-sm font-medium hover:bg-[#2563EB] disabled:opacity-60 transition cursor-pointer"
+                  >
+                    <Send className="h-4 w-4" />
+                    {submitting ? extra.submittingBtn : t.submitBtn}
+                  </button>
+
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#128C7E] hover:bg-[#0F766E] text-white px-5 py-3 text-xs font-semibold transition"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>{extra.whatsappSendBtn}</span>
+                  </a>
+                </div>
               </form>
             )}
           </div>

@@ -10,6 +10,9 @@ import { SiteFooter } from "./SiteFooter";
 import { CustomerMarquee } from "./CustomerMarquee";
 import { CertificationShowcase } from "./CertificationShowcase";
 import { HeroFacilityCarousel } from "./HeroFacilityCarousel";
+import { AnimatedCounter } from "./AnimatedCounter";
+import { FootprintMapSection } from "./FootprintMapSection";
+import { MaterialFaqSection } from "./MaterialFaqSection";
 
 export function HomePageView() {
   const { locale } = useLanguage();
@@ -57,6 +60,12 @@ export function HomePageView() {
             >
               {t.productGalleryBtn}
             </Link>
+            <Link
+              href="/company-profile"
+              className="rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] px-6 py-3 text-sm font-medium hover:bg-[#DBEAFE]/70 transition"
+            >
+              {locale === "zh" ? "企业宣传册 (PDF)" : "Company Profile PDF"}
+            </Link>
           </div>
 
           {/* Wide Rounded Showcase + Floating Frosted Stats Card */}
@@ -66,7 +75,7 @@ export function HomePageView() {
             <div className="sm:absolute sm:bottom-0 sm:left-1/2 sm:-translate-x-1/2 mt-4 sm:mt-0 w-full sm:w-[92%] max-w-4xl rounded-2xl bg-white/95 backdrop-blur-md border border-[#DCE6F2] shadow-lg p-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div className="text-center">
                 <div className="font-serif text-2xl sm:text-3xl text-[#0F3460]">
-                  {data.brand.foundedYear}
+                  <AnimatedCounter target={data.brand.foundedYear} />
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">
                   {t.stats.originLabel}
@@ -74,7 +83,7 @@ export function HomePageView() {
               </div>
               <div className="text-center">
                 <div className="font-serif text-2xl sm:text-3xl text-[#0F3460]">
-                  {t.stats.expValue}
+                  <AnimatedCounter target={40} suffix={locale === "zh" ? "+ 年" : locale === "en" ? "+ Yrs" : "+ Thn"} />
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">
                   {t.stats.expLabel}
@@ -82,7 +91,7 @@ export function HomePageView() {
               </div>
               <div className="text-center">
                 <div className="font-serif text-2xl sm:text-3xl text-[#0F3460]">
-                  {data.subsidiaries.length} {t.stats.entitiesSuffix}
+                  <AnimatedCounter target={data.subsidiaries.length} suffix={` ${t.stats.entitiesSuffix}`} />
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">
                   {t.stats.entitiesSub}
@@ -90,7 +99,7 @@ export function HomePageView() {
               </div>
               <div className="text-center">
                 <div className="font-serif text-2xl sm:text-3xl text-[#2563EB]">
-                  {exportCountries.length} {t.stats.countriesSuffix}
+                  <AnimatedCounter target={exportCountries.length} suffix={` ${t.stats.countriesSuffix}`} />
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">
                   {t.stats.countriesSub}
@@ -226,6 +235,12 @@ export function HomePageView() {
             <CertificationShowcase showDetailsBox={false} />
           </div>
         </section>
+
+        {/* Peta Interaktif 4 Pabrik & 7 Negara Ekspor */}
+        <FootprintMapSection />
+
+        {/* Panduan Material & FAQ B2B */}
+        <MaterialFaqSection />
       </main>
 
       <SiteFooter />
