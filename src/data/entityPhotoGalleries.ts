@@ -120,6 +120,16 @@ export const ENTITY_PHOTO_GALLERIES: Record<string, EntityGallerySlide[]> = {
 
   "pt-bioplast-unggul": [
     {
+      src: "/images/web/entities/bioplast-5.webp",
+      caption: {
+        id: "Grand Opening Marketing Office PT Bioplast Unggul",
+        en: "PT Bioplast Unggul Marketing Office Grand Opening",
+        zh: "PT Bioplast Unggul 营销中心盛大开业合影",
+      },
+      fit: "cover",
+      position: "center",
+    },
+    {
       src: "/images/web/entities/bioplast-1.webp",
       caption: {
         id: "Kawasan Gedung Pabrik & Pergudangan Bioplast",
@@ -155,16 +165,6 @@ export const ENTITY_PHOTO_GALLERIES: Record<string, EntityGallerySlide[]> = {
         id: "Tampak Gedung Kantor PT Bioplast Unggul",
         en: "PT Bioplast Unggul Office Building Facade",
         zh: "PT Bioplast Unggul 办公大楼外景",
-      },
-      fit: "cover",
-      position: "center",
-    },
-    {
-      src: "/images/web/entities/bioplast-5.webp",
-      caption: {
-        id: "Grand Opening Marketing Office PT Bioplast Unggul",
-        en: "PT Bioplast Unggul Marketing Office Grand Opening",
-        zh: "PT Bioplast Unggul 营销中心盛大开业合影",
       },
       fit: "cover",
       position: "center",
