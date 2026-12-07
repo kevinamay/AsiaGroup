@@ -33,41 +33,62 @@ function EntityPhotoCarousel({
   badgeText,
   locale,
 }: EntityPhotoCarouselProps) {
-  const [slideState, setSlideState] = useState<{
-    index: number;
-    direction: 1 | -1;
-  }>({ index: 0, direction: 1 });
+  const count = slides.length;
+  const hasLoop = count > 1;
+  // Extended track: [clone of last, ...slides, clone of first] for seamless infinite forward/backward wrap
+  const trackSlides = hasLoop
+    ? [slides[count - 1], ...slides, slides[0]]
+    : slides;
+
+  const [carousel, setCarousel] = useState<{
+    trackIdx: number;
+    animate: boolean;
+  }>({ trackIdx: hasLoop ? 1 : 0, animate: true });
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
-  // Automatic ping-pong horizontal slide (right -> left -> right) every 3.5s
+  // Automatic seamless forward loop (1 -> 2 -> 3 -> 4 -> 5 -> 1...) every 3.5s
   useEffect(() => {
-    if (slides.length <= 1 || isPaused) return;
+    if (!hasLoop || isPaused) return;
     const timer = window.setInterval(() => {
-      setSlideState((prev) => {
-        const last = slides.length - 1;
-        let nextDir = prev.direction;
-        if (prev.index >= last) nextDir = -1;
-        else if (prev.index <= 0) nextDir = 1;
-        const nextIndex = Math.max(0, Math.min(last, prev.index + nextDir));
-        return { index: nextIndex, direction: nextDir };
+      if (document.hidden) return;
+      setCarousel((prev) => {
+        if (prev.trackIdx >= count + 1) {
+          return { trackIdx: 1, animate: false };
+        }
+        return { trackIdx: prev.trackIdx + 1, animate: true };
       });
     }, 3500);
     return () => window.clearInterval(timer);
-  }, [slides.length, isPaused]);
+  }, [count, hasLoop, isPaused]);
 
   const goPrev = () => {
-    setSlideState((prev) => ({
-      index: (prev.index - 1 + slides.length) % slides.length,
-      direction: -1,
-    }));
+    if (!hasLoop) return;
+    setCarousel((prev) => {
+      if (prev.trackIdx <= 0) return prev;
+      return { trackIdx: prev.trackIdx - 1, animate: true };
+    });
   };
 
   const goNext = () => {
-    setSlideState((prev) => ({
-      index: (prev.index + 1) % slides.length,
-      direction: 1,
-    }));
+    if (!hasLoop) return;
+    setCarousel((prev) => {
+      if (prev.trackIdx >= count + 1) return prev;
+      return { trackIdx: prev.trackIdx + 1, animate: true };
+    });
+  };
+
+  const handleTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
+    if (!hasLoop || e.propertyName !== "transform") return;
+    setCarousel((prev) => {
+      if (prev.trackIdx === count + 1) {
+        return { trackIdx: 1, animate: false };
+      }
+      if (prev.trackIdx === 0) {
+        return { trackIdx: count, animate: false };
+      }
+      return prev;
+    });
   };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
@@ -88,7 +109,10 @@ function EntityPhotoCarousel({
     setIsPaused(false);
   };
 
-  const activeSlide = slides[slideState.index] ?? slides[0];
+  const realIndex = hasLoop
+    ? (((carousel.trackIdx - 1) % count) + count) % count
+    : 0;
+  const activeSlide = slides[realIndex] ?? slides[0];
   const prevAria =
     locale === "zh"
       ? "上一张照片"
@@ -111,12 +135,17 @@ function EntityPhotoCarousel({
       onTouchEnd={handleTouchEnd}
     >
       <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#EFF6FF] border border-[#EAE4D7] shadow-xs group select-none">
-        {/* Horizontal Sliding Track */}
+        {/* Seamless Infinite Horizontal Sliding Track */}
         <div
-          className="flex h-full w-full transition-transform duration-700 ease-in-out"
-          style={{ transform: `translateX(-${slideState.index * 100}%)` }}
+          onTransitionEnd={handleTransitionEnd}
+          className={`flex h-full w-full ${
+            carousel.animate
+              ? "transition-transform duration-700 ease-in-out"
+              : "transition-none"
+          }`}
+          style={{ transform: `translateX(-${carousel.trackIdx * 100}%)` }}
         >
-          {slides.map((slide, idx) => (
+          {trackSlides.map((slide, idx) => (
             <div
               key={`${slide.src}-${idx}`}
               className="w-full h-full shrink-0 relative bg-white"
