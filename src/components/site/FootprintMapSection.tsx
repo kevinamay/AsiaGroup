@@ -197,9 +197,9 @@ export function FootprintMapSection() {
   ];
 
   return (
-    <section className="rounded-3xl bg-white border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-5 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
+    <section className="rounded-3xl bg-white border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-5 sm:p-7 lg:p-8 space-y-5 sm:space-y-6">
       {/* Header + Mode Switcher */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#F0EAE0]">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 sm:pb-5 border-b border-[#F0EAE0]">
         <div className="max-w-2xl">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
             {t.tag}
@@ -241,67 +241,67 @@ export function FootprintMapSection() {
       </div>
 
       {/* ========================================================================= */}
-      {/* LOCATION SELECTOR PILLS ABOVE MAP + FULL INTERACTIVE MAP                  */}
+      {/* LOCATION SELECTOR PILLS ABOVE MAP + PROPORTIONAL INTERACTIVE MAP          */}
       {/* ========================================================================= */}
-      <div className="max-w-4xl mx-auto w-full flex flex-col gap-4">
-        <div className="w-full flex flex-col gap-3.5">
-          {mode === "exports" ? (
-            <div className="flex flex-wrap gap-1.5">
+      <div className="w-full flex flex-col items-center gap-4">
+        {mode === "exports" ? (
+          <div className="max-w-3xl w-full flex flex-wrap items-center justify-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSelectedGlobalNodeId("hq")}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer border ${
+                isGlobalHqSelected
+                  ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
+                  : "bg-[#FBF9F5] border-[#EAE4D7] text-[#0F3460] hover:border-[#93C5FD]"
+              }`}
+            >
+              {hqGlobalLabel}
+            </button>
+            {t.exportMarkets.map((market) => (
               <button
+                key={market.id}
                 type="button"
-                onClick={() => setSelectedGlobalNodeId("hq")}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer border ${
-                  isGlobalHqSelected
+                onClick={() => setSelectedGlobalNodeId(market.id)}
+                className={`px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer border ${
+                  market.id === selectedGlobalNodeId
                     ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
                     : "bg-[#FBF9F5] border-[#EAE4D7] text-[#0F3460] hover:border-[#93C5FD]"
                 }`}
               >
-                {hqGlobalLabel}
+                {market.name}
               </button>
-              {t.exportMarkets.map((market) => (
-                <button
-                  key={market.id}
-                  type="button"
-                  onClick={() => setSelectedGlobalNodeId(market.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer border ${
-                    market.id === selectedGlobalNodeId
-                      ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
-                      : "bg-[#FBF9F5] border-[#EAE4D7] text-[#0F3460] hover:border-[#93C5FD]"
-                  }`}
-                >
-                  {market.name}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {PLANT_LOCATIONS.map((plant, idx) => (
-                <button
-                  key={plant.id}
-                  type="button"
-                  onClick={() => setSelectedPlantId(plant.id)}
-                  className={`flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl text-xs font-semibold transition cursor-pointer border ${
+            ))}
+          </div>
+        ) : (
+          <div className="max-w-[600px] w-full grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {PLANT_LOCATIONS.map((plant, idx) => (
+              <button
+                key={plant.id}
+                type="button"
+                onClick={() => setSelectedPlantId(plant.id)}
+                className={`flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl text-xs font-semibold transition cursor-pointer border ${
+                  plant.id === selectedPlant.id
+                    ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
+                    : "bg-[#FBF9F5] border-[#EAE4D7] text-[#0F3460] hover:border-[#93C5FD]"
+                }`}
+              >
+                <span className="truncate">{plant.city}</span>
+                <span
+                  className={`font-mono text-[10px] ${
                     plant.id === selectedPlant.id
-                      ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
-                      : "bg-[#FBF9F5] border-[#EAE4D7] text-[#0F3460] hover:border-[#93C5FD]"
+                      ? "text-white/80"
+                      : "text-slate-400"
                   }`}
                 >
-                  <span className="truncate">{plant.city}</span>
-                  <span
-                    className={`font-mono text-[10px] ${
-                      plant.id === selectedPlant.id
-                        ? "text-white/80"
-                        : "text-slate-400"
-                    }`}
-                  >
-                    0{idx + 1}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
+                  0{idx + 1}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
 
-          <div className="relative w-full aspect-[4/3] bg-slate-50 rounded-[2rem] border border-slate-100 shadow-inner flex items-center justify-center p-6 sm:p-8 overflow-hidden group">
+        <div className="max-w-[600px] w-full">
+          <div className="relative w-full aspect-[4/3] bg-slate-50 rounded-[1.75rem] border border-slate-100 shadow-inner flex items-center justify-center p-4 sm:p-6 overflow-hidden group">
             {/* Subtle Ambient Radial Glow */}
             <div className="absolute inset-0 bg-radial from-blue-500/5 via-transparent to-transparent pointer-events-none" />
 
