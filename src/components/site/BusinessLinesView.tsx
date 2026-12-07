@@ -5,8 +5,10 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Globe,
   MapPin,
 } from "lucide-react";
 import { useLanguage, type Locale } from "@/i18n/LanguageContext";
@@ -225,6 +227,38 @@ const CATEGORY_TO_SLUG: Record<TabFilter, string> = {
   "Perusahaan Dagang": "perusahaan-dagang",
 };
 
+const ENTITY_OFFICIAL_WEBSITES: Record<string, { url: string; label: string }> =
+  {
+    "cv-asia": {
+      url: "https://asiaplastik.com/home",
+      label: "asiaplastik.com",
+    },
+    "pt-asia-plastik": {
+      url: "https://asiaplastik.com/home",
+      label: "asiaplastik.com",
+    },
+    "pt-asia-pramulia": {
+      url: "http://asiapramulia.com/id/",
+      label: "asiapramulia.com",
+    },
+    "pt-bioplast-unggul": {
+      url: "https://bioplast.co.id/",
+      label: "bioplast.co.id",
+    },
+    "pt-yoewono-jaya-mandiri": {
+      url: "https://yjmmachine.com/",
+      label: "yjmmachine.com",
+    },
+    "pt-jaya-inovatif-masindo": {
+      url: "https://www.jayainovatifmasindo.com/",
+      label: "jayainovatifmasindo.com",
+    },
+    "pt-sinergi-abadi-plastik": {
+      url: "https://siaplast.id/",
+      label: "siaplast.id",
+    },
+  };
+
 export function BusinessLinesView() {
   const { locale } = useLanguage();
   const t = UI_TRANSLATIONS[locale].businessLines;
@@ -298,6 +332,18 @@ export function BusinessLinesView() {
       : locale === "en"
       ? "Scroll subsidiaries right"
       : "Geser daftar entitas ke kanan";
+
+  const visitWebsiteLabel =
+    locale === "zh"
+      ? "访问官方网站"
+      : locale === "en"
+      ? "Visit Website"
+      : "Kunjungi Website";
+
+  const officialWebsite = activeSub
+    ? ENTITY_OFFICIAL_WEBSITES[activeSub.id]
+    : undefined;
+  const hasProductsCta = activeSub?.category === "Manufaktur Plastik";
 
   return (
     <div className="min-h-screen bg-[#FBF9F5] text-[#0F3460] flex flex-col">
@@ -428,15 +474,35 @@ export function BusinessLinesView() {
                   </div>
                 </div>
 
-                {activeSub.category === "Manufaktur Plastik" && (
-                  <Link
-                    href={`/produk?entitas=${encodeURIComponent(activeSub.name)}`}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2 text-xs font-semibold transition shrink-0 self-start sm:self-center"
-                  >
-                    <span>{extra.viewEntityProducts}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                )}
+                <div className="flex flex-wrap sm:flex-col items-stretch sm:items-end gap-2 shrink-0 self-start sm:self-center">
+                  {hasProductsCta && (
+                    <Link
+                      href={`/produk?entitas=${encodeURIComponent(activeSub.name)}`}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2 text-xs font-semibold transition sm:min-w-[186px]"
+                    >
+                      <span>{extra.viewEntityProducts}</span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                    </Link>
+                  )}
+
+                  {officialWebsite && (
+                    <a
+                      href={officialWebsite.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={officialWebsite.label}
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition sm:min-w-[186px] ${
+                        hasProductsCta
+                          ? "bg-[#FBF9F5] hover:bg-[#EFF6FF] border border-[#DCE6F2] hover:border-[#2563EB] text-[#0F3460] hover:text-[#2563EB]"
+                          : "bg-[#0F3460] hover:bg-[#2563EB] text-white"
+                      }`}
+                    >
+                      <Globe className="h-3.5 w-3.5 shrink-0" />
+                      <span>{visitWebsiteLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               {/* Auto-Swapping 5-Photo Entity Facility & Team Carousel */}
