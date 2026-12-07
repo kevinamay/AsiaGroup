@@ -247,8 +247,8 @@ export function BusinessLinesView() {
                 )}
               </div>
 
-              {/* Entity Facility Photo Directly Below Header / Product CTA */}
-              <div className="w-full max-w-2xl">
+              {/* Entity Facility Photo Centered Directly Below Header / Product CTA */}
+              <div className="w-full max-w-2xl mx-auto">
                 <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#EFF6FF]">
                   <img
                     src={activeSub.photo}
