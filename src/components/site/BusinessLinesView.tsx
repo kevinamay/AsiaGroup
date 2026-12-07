@@ -247,47 +247,48 @@ export function BusinessLinesView() {
                 )}
               </div>
 
-              {/* Lower Body: Photo Directly Below Header / CTA + Narrative & Products */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-start">
-                <div className="lg:col-span-5 lg:sticky lg:top-24">
-                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#EFF6FF]">
-                    <img
-                      src={activeSub.photo}
-                      alt={activeSub.name}
-                      className="w-full h-full object-cover"
-                    />
-                    <span className="absolute top-3 left-3 rounded-full bg-white/95 text-[#0F3460] px-3 py-1 text-[11px] font-semibold shadow-xs">
-                      {activeSub.categoryLabel} · {t.foundedPrefix}{" "}
-                      {activeSub.established}
-                    </span>
-                  </div>
+              {/* Entity Facility Photo Directly Below Header / Product CTA */}
+              <div className="w-full max-w-2xl">
+                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#EFF6FF]">
+                  <img
+                    src={activeSub.photo}
+                    alt={activeSub.name}
+                    className="w-full h-full object-cover"
+                  />
+                  <span className="absolute top-3 left-3 rounded-full bg-white/95 text-[#0F3460] px-3 py-1 text-[11px] font-semibold shadow-xs">
+                    {activeSub.categoryLabel} · {t.foundedPrefix}{" "}
+                    {activeSub.established}
+                  </span>
+                </div>
+              </div>
+
+              {/* Description & Product List Directly Below Photo */}
+              <div className="space-y-5">
+                <div className="md:columns-2 gap-8 space-y-3 text-sm text-slate-600 leading-relaxed text-justify">
+                  {activeSub.fullParagraphs.map((para) => (
+                    <p key={para} className="break-inside-avoid">
+                      {para}
+                    </p>
+                  ))}
                 </div>
 
-                <div className="lg:col-span-7 space-y-4">
-                  <div className="space-y-3 text-sm text-slate-600 leading-relaxed text-justify">
-                    {activeSub.fullParagraphs.map((para) => (
-                      <p key={para}>{para}</p>
-                    ))}
-                  </div>
-
-                  {activeSub.productList && activeSub.productList.length > 0 && (
-                    <div className="pt-3 border-t border-[#F0EAE0] space-y-2.5">
-                      <div className="text-xs font-semibold text-[#0F3460]">
-                        {t.productsTitle} ({activeSub.productList.length})
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {activeSub.productList.map((item) => (
-                          <span
-                            key={item}
-                            className="rounded-full bg-[#EFF6FF] text-[#0F3460] px-3 py-1 text-xs"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
+                {activeSub.productList && activeSub.productList.length > 0 && (
+                  <div className="pt-4 border-t border-[#F0EAE0] space-y-2.5">
+                    <div className="text-xs font-semibold text-[#0F3460]">
+                      {t.productsTitle} ({activeSub.productList.length})
                     </div>
-                  )}
-                </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeSub.productList.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-full bg-[#EFF6FF] text-[#0F3460] px-3 py-1 text-xs"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </article>
           </div>
