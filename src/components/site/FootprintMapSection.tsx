@@ -246,11 +246,67 @@ export function FootprintMapSection() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-stretch">
         {/* ========================================================================= */}
-        {/* MAP VISUALIZATION (Exact design match from reference GlobalDistribution)  */}
+        {/* LEFT COLUMN: LOCATION SELECTOR PILLS + MAP VISUALIZATION                  */}
         {/* ========================================================================= */}
-        <div className="lg:col-span-7 w-full">
+        <div className="lg:col-span-7 w-full flex flex-col gap-3.5">
+          {mode === "exports" ? (
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSelectedGlobalNodeId("hq")}
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer border ${
+                  isGlobalHqSelected
+                    ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
+                    : "bg-[#FBF9F5] border-[#EAE4D7] text-[#0F3460] hover:border-[#93C5FD]"
+                }`}
+              >
+                {hqGlobalLabel}
+              </button>
+              {t.exportMarkets.map((market) => (
+                <button
+                  key={market.id}
+                  type="button"
+                  onClick={() => setSelectedGlobalNodeId(market.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer border ${
+                    market.id === selectedGlobalNodeId
+                      ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
+                      : "bg-[#FBF9F5] border-[#EAE4D7] text-[#0F3460] hover:border-[#93C5FD]"
+                  }`}
+                >
+                  {market.name}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {PLANT_LOCATIONS.map((plant, idx) => (
+                <button
+                  key={plant.id}
+                  type="button"
+                  onClick={() => setSelectedPlantId(plant.id)}
+                  className={`flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl text-xs font-semibold transition cursor-pointer border ${
+                    plant.id === selectedPlant.id
+                      ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
+                      : "bg-[#FBF9F5] border-[#EAE4D7] text-[#0F3460] hover:border-[#93C5FD]"
+                  }`}
+                >
+                  <span className="truncate">{plant.city}</span>
+                  <span
+                    className={`font-mono text-[10px] ${
+                      plant.id === selectedPlant.id
+                        ? "text-white/80"
+                        : "text-slate-400"
+                    }`}
+                  >
+                    0{idx + 1}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="relative w-full aspect-[4/3] bg-slate-50 rounded-[2rem] border border-slate-100 shadow-inner flex items-center justify-center p-6 sm:p-8 overflow-hidden group">
             {/* Subtle Ambient Radial Glow */}
             <div className="absolute inset-0 bg-radial from-blue-500/5 via-transparent to-transparent pointer-events-none" />
@@ -395,38 +451,9 @@ export function FootprintMapSection() {
         </div>
 
         {/* Interactive Details Panel */}
-        <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-5 flex flex-col">
           {mode === "exports" ? (
-            <>
-              <div className="flex flex-wrap gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setSelectedGlobalNodeId("hq")}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer border ${
-                    isGlobalHqSelected
-                      ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
-                      : "bg-[#FBF9F5] border-[#EAE4D7] text-[#0F3460] hover:border-[#93C5FD]"
-                  }`}
-                >
-                  {hqGlobalLabel}
-                </button>
-                {t.exportMarkets.map((market) => (
-                  <button
-                    key={market.id}
-                    type="button"
-                    onClick={() => setSelectedGlobalNodeId(market.id)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer border ${
-                      market.id === selectedGlobalNodeId
-                        ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
-                        : "bg-[#FBF9F5] border-[#EAE4D7] text-[#0F3460] hover:border-[#93C5FD]"
-                    }`}
-                  >
-                    {market.name}
-                  </button>
-                ))}
-              </div>
-
-              {isGlobalHqSelected ? (
+            isGlobalHqSelected ? (
                 <div className="flex-1 rounded-3xl bg-[#FBF9F5] border border-[#EAE4D7] p-5 sm:p-6 flex flex-col justify-between gap-4">
                   <div className="space-y-3">
                     <div className="inline-flex rounded-full bg-[#EFF6FF] text-[#2563EB] px-3 py-1 text-[11px] font-semibold">
@@ -490,73 +517,44 @@ export function FootprintMapSection() {
                     </Link>
                   </div>
                 </div>
-              )}
-            </>
+              )
           ) : (
-            <>
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2">
-                {PLANT_LOCATIONS.map((plant, idx) => (
-                  <button
-                    key={plant.id}
-                    type="button"
-                    onClick={() => setSelectedPlantId(plant.id)}
-                    className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition cursor-pointer border ${
-                      plant.id === selectedPlant.id
-                        ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
-                        : "bg-[#FBF9F5] border-[#EAE4D7] text-[#0F3460] hover:border-[#93C5FD]"
-                    }`}
-                  >
-                    <span className="truncate">{plant.city}</span>
-                    <span
-                      className={`font-mono text-[10px] ${
-                        plant.id === selectedPlant.id
-                          ? "text-white/80"
-                          : "text-slate-400"
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex-1 rounded-3xl bg-[#FBF9F5] border border-[#EAE4D7] p-5 sm:p-6 flex flex-col justify-between gap-4">
-                <div className="space-y-3">
-                  <div className="inline-flex rounded-full bg-[#EFF6FF] text-[#2563EB] px-3 py-1 text-[11px] font-semibold">
-                    {selectedPlant.subtitle[locale]}
-                  </div>
-                  <h3 className="font-serif text-xl sm:text-2xl text-[#0F3460]">
-                    {selectedPlant.title[locale]}
-                  </h3>
-                  <div className="flex items-start gap-2 text-xs text-slate-500">
-                    <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0 mt-0.5" />
-                    <span>{selectedPlant.address}</span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {selectedPlant.focus[locale]}
-                  </p>
-                  <div className="text-[11px] font-semibold text-[#0F3460] pt-2 border-t border-[#EAE4D7]">
-                    {selectedPlant.entities}
-                  </div>
+            <div className="flex-1 rounded-3xl bg-[#FBF9F5] border border-[#EAE4D7] p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <div className="inline-flex rounded-full bg-[#EFF6FF] text-[#2563EB] px-3 py-1 text-[11px] font-semibold">
+                  {selectedPlant.subtitle[locale]}
                 </div>
-
-                <div className="pt-2 flex flex-wrap gap-2">
-                  <Link
-                    href={`/hubungi-kami?lokasi=${selectedPlant.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2 text-xs font-semibold transition"
-                  >
-                    <span>{t.viewOnMaps}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                  <Link
-                    href="/lini-bisnis"
-                    className="inline-flex items-center gap-1 rounded-full bg-white border border-[#DCE6F2] hover:border-[#2563EB] text-[#0F3460] px-4 py-2 text-xs font-medium transition"
-                  >
-                    {t.viewEntities}
-                  </Link>
+                <h3 className="font-serif text-xl sm:text-2xl text-[#0F3460]">
+                  {selectedPlant.title[locale]}
+                </h3>
+                <div className="flex items-start gap-2 text-xs text-slate-500">
+                  <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0 mt-0.5" />
+                  <span>{selectedPlant.address}</span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {selectedPlant.focus[locale]}
+                </p>
+                <div className="text-[11px] font-semibold text-[#0F3460] pt-2 border-t border-[#EAE4D7]">
+                  {selectedPlant.entities}
                 </div>
               </div>
-            </>
+
+              <div className="pt-2 flex flex-wrap gap-2">
+                <Link
+                  href={`/hubungi-kami?lokasi=${selectedPlant.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2 text-xs font-semibold transition"
+                >
+                  <span>{t.viewOnMaps}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="/lini-bisnis"
+                  className="inline-flex items-center gap-1 rounded-full bg-white border border-[#DCE6F2] hover:border-[#2563EB] text-[#0F3460] px-4 py-2 text-xs font-medium transition"
+                >
+                  {t.viewEntities}
+                </Link>
+              </div>
+            </div>
           )}
         </div>
       </div>
