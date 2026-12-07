@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Factory, Globe2, MapPin, Navigation } from "lucide-react";
 import { PLANT_LOCATIONS } from "@/config/siteConfig";
@@ -9,93 +10,53 @@ import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
 
 type LonLat = [number, number];
 
-const WORLD_POLYGONS: LonLat[][] = [
-  // North & Central America
-  [
-    [-168, 65], [-162, 71], [-135, 70], [-125, 71], [-95, 74], [-78, 72],
-    [-62, 66], [-55, 52], [-66, 44], [-75, 35], [-81, 25], [-83, 30],
-    [-90, 29], [-97, 26], [-96, 19], [-88, 21], [-84, 11], [-78, 8],
-    [-84, 9], [-92, 15], [-105, 20], [-112, 28], [-117, 32], [-124, 42],
-    [-125, 49], [-138, 58], [-152, 60], [-166, 55],
-  ],
-  // Greenland
-  [[-54, 60], [-42, 60], [-20, 70], [-18, 81], [-48, 83], [-68, 77], [-54, 68]],
-  // South America
-  [
-    [-78, 10], [-72, 12], [-62, 10], [-50, 1], [-35, -6], [-38, -14],
-    [-41, -22], [-52, -33], [-62, -40], [-67, -54], [-73, -53], [-75, -42],
-    [-71, -30], [-70, -18], [-81, -5], [-79, 4],
-  ],
-  // Europe & Scandinavia
-  [
-    [-10, 36], [-9, 43], [-2, 44], [-5, 48], [2, 51], [8, 54], [6, 58],
-    [5, 62], [18, 70], [28, 71], [32, 68], [24, 60], [20, 55], [14, 54],
-    [24, 48], [29, 46], [28, 41], [22, 38], [16, 38], [12, 44], [6, 43],
-    [0, 39], [-5, 36],
-  ],
-  // UK & Ireland
-  [[-9, 51], [-6, 58], [1.5, 53], [-2, 50]],
-  // Africa
-  [
-    [-17, 15], [-13, 28], [-6, 36], [10, 37], [12, 33], [32, 31], [34, 27],
-    [43, 12], [51, 12], [48, 4], [40, -6], [40, -18], [34, -26], [28, -33],
-    [18, -35], [14, -22], [12, -12], [9, 4], [3, 6], [-8, 4], [-15, 11],
-  ],
-  // Madagascar
-  [[44, -25], [47, -25], [50, -14], [47, -13]],
-  // Asia Mainland
-  [
-    [28, 41], [36, 36], [35, 30], [43, 13], [58, 22], [52, 25], [56, 27],
-    [62, 25], [68, 24], [73, 18], [77, 8], [82, 16], [88, 22], [92, 20],
-    [98, 14], [100, 8], [103, 1.5], [104.5, 3], [103, 10], [109, 13],
-    [108, 21], [115, 22], [121, 25], [122, 31], [120, 38], [126, 35],
-    [129, 37], [132, 43], [141, 53], [142, 60], [162, 60], [178, 66],
-    [160, 71], [128, 73], [102, 77], [72, 73], [60, 70], [56, 56], [46, 45],
-    [38, 44],
-  ],
-  // Japan
-  [[130, 32], [135, 34], [141, 38], [145, 44], [140, 42], [136, 37]],
-  // Philippines
-  [[120, 18], [123, 18], [126, 7], [122, 7], [120, 13]],
-  // Sumatra
-  [[95, 5.5], [99, 3], [104, -2], [106, -6], [104, -5], [98, 0]],
-  // Java
-  [[105.5, -6], [114.5, -7.5], [114.3, -8.6], [105.8, -7.2]],
-  // Kalimantan
-  [[109, 1], [117, 6], [118, 1], [116, -3.5], [111, -3]],
-  // Sulawesi
-  [[119, 1.5], [125, 1.5], [123, -4.5], [119, -5.5]],
-  // Papua
-  [[131, -1], [141, -2.5], [150, -10], [142, -9], [136, -5], [132, -3.5]],
-  // Australia
-  [
-    [114, -22], [122, -17], [131, -12], [136, -12], [142, -11], [149, -20],
-    [153, -28], [150, -37], [141, -38], [132, -32], [122, -34], [115, -34],
-    [113, -26],
-  ],
-  // New Zealand
-  [[167, -46], [172, -43], [178, -37], [174, -36], [166, -45]],
-  // Antarctica Ribbon
-  [
-    [-165, -69], [-115, -72], [-65, -65], [-45, -72], [10, -70], [68, -68],
-    [135, -67], [172, -72], [175, -76], [-170, -76],
-  ],
-];
-
+// Minimal halftone dot polygons for the Java & Bali industrial corridor (Plants tab),
+// rendered in the exact same slate tone (#435669, opacity-80) as /images/assets/world-map.webp
 const JAVA_CORRIDOR_POLYGONS: LonLat[][] = [
   // Southern Sumatra Tip
-  [[104.2, -4.5], [105.9, -5.8], [105.6, -6.0], [104.5, -5.8], [104.2, -5.3]],
+  [
+    [104.2, -4.4],
+    [105.95, -5.85],
+    [105.55, -6.05],
+    [104.5, -5.85],
+    [104.2, -5.2],
+  ],
   // Java Island
   [
-    [105.3, -6.4], [106.1, -6.0], [107.0, -6.0], [108.4, -6.4], [109.2, -6.8],
-    [110.4, -6.9], [111.0, -6.4], [112.4, -6.9], [113.0, -7.3], [113.7, -7.7],
-    [114.4, -7.8], [114.6, -8.6], [113.6, -8.5], [112.2, -8.3], [110.7, -8.2],
-    [109.1, -7.8], [107.4, -7.5], [106.2, -7.1], [105.4, -6.8],
+    [105.3, -6.35],
+    [106.15, -5.95],
+    [107.1, -5.95],
+    [108.5, -6.4],
+    [109.3, -6.8],
+    [110.5, -6.9],
+    [111.1, -6.4],
+    [112.5, -6.9],
+    [113.1, -7.25],
+    [113.8, -7.7],
+    [114.45, -7.8],
+    [114.6, -8.6],
+    [113.6, -8.55],
+    [112.2, -8.35],
+    [110.7, -8.25],
+    [109.1, -7.85],
+    [107.4, -7.55],
+    [106.2, -7.15],
+    [105.4, -6.8],
   ],
-  // Madura
-  [[112.7, -7.05], [114.0, -6.95], [114.1, -7.22], [112.75, -7.2]],
-  // Bali
-  [[114.45, -8.1], [115.6, -8.35], [115.4, -8.8], [114.5, -8.4]],
+  // Madura Island
+  [
+    [112.75, -7.02],
+    [114.05, -6.92],
+    [114.12, -7.22],
+    [112.78, -7.2],
+  ],
+  // Bali Island
+  [
+    [114.5, -8.1],
+    [115.65, -8.35],
+    [115.42, -8.82],
+    [114.55, -8.42],
+  ],
 ];
 
 function pointInPolygon(lon: number, lat: number, poly: LonLat[]): boolean {
@@ -111,73 +72,58 @@ function pointInPolygon(lon: number, lat: number, poly: LonLat[]): boolean {
   return inside;
 }
 
-interface Bounds {
-  minLon: number;
-  maxLon: number;
-  minLat: number;
-  maxLat: number;
-}
-
-const WORLD_BOUNDS: Bounds = {
-  minLon: -170,
-  maxLon: 180,
-  minLat: -78,
-  maxLat: 82,
-};
-
-const JAVA_BOUNDS: Bounds = {
-  minLon: 104.5,
+const JAVA_BOUNDS = {
+  minLon: 104.3,
   maxLon: 115.8,
-  minLat: -9.5,
-  maxLat: -5.2,
+  minLat: -10.5,
+  maxLat: -3.5,
 };
 
-function projectToSvg(lon: number, lat: number, b: Bounds): [number, number] {
-  const x = ((lon - b.minLon) / (b.maxLon - b.minLon)) * 800;
-  const y = ((b.maxLat - lat) / (b.maxLat - b.minLat)) * 400;
-  return [Number(x.toFixed(1)), Number(y.toFixed(1))];
-}
-
-function buildDotMatrix(
-  polygons: LonLat[][],
-  b: Bounds,
-  cols: number,
-  rows: number
-): [number, number][] {
+function buildJavaDots(): [number, number][] {
+  const cols = 64;
+  const rows = 44;
   const dots: [number, number][] = [];
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      const lon = b.minLon + ((c + 0.5) / cols) * (b.maxLon - b.minLon);
-      const lat = b.maxLat - ((r + 0.5) / rows) * (b.maxLat - b.minLat);
-      if (polygons.some((poly) => pointInPolygon(lon, lat, poly))) {
-        dots.push(projectToSvg(lon, lat, b));
+      const lon =
+        JAVA_BOUNDS.minLon +
+        ((c + 0.5) / cols) * (JAVA_BOUNDS.maxLon - JAVA_BOUNDS.minLon);
+      const lat =
+        JAVA_BOUNDS.maxLat -
+        ((r + 0.5) / rows) * (JAVA_BOUNDS.maxLat - JAVA_BOUNDS.minLat);
+      if (JAVA_CORRIDOR_POLYGONS.some((poly) => pointInPolygon(lon, lat, poly))) {
+        const x = Number(
+          (((lon - JAVA_BOUNDS.minLon) / (JAVA_BOUNDS.maxLon - JAVA_BOUNDS.minLon)) * 800).toFixed(1)
+        );
+        const y = Number(
+          (((JAVA_BOUNDS.maxLat - lat) / (JAVA_BOUNDS.maxLat - JAVA_BOUNDS.minLat)) * 600).toFixed(1)
+        );
+        dots.push([x, y]);
       }
     }
   }
   return dots;
 }
 
-const WORLD_DOTS = buildDotMatrix(WORLD_POLYGONS, WORLD_BOUNDS, 94, 48);
-const JAVA_DOTS = buildDotMatrix(JAVA_CORRIDOR_POLYGONS, JAVA_BOUNDS, 78, 38);
+const JAVA_DOTS = buildJavaDots();
 
-const EXPORT_NODE_GEO: Record<string, LonLat> = {
-  "afrika-selatan": [24.0, -29.0],
-  india: [79.0, 21.0],
-  vietnam: [108.0, 14.5],
-  malaysia: [102.0, 4.2],
-  singapura: [103.85, 1.3],
-  filipina: [122.0, 12.8],
-  australia: [134.0, -25.5],
+// Percentage positions aligned directly to public/images/assets/world-map.webp (1200x896, 4:3)
+const WORLD_EXPORT_COORDS: Record<string, { top: string; left: string }> = {
+  "afrika-selatan": { top: "68%", left: "54%" },
+  india: { top: "49%", left: "68%" },
+  vietnam: { top: "51%", left: "76%" },
+  malaysia: { top: "55%", left: "74%" },
+  singapura: { top: "58%", left: "75.2%" },
+  filipina: { top: "52%", left: "81%" },
+  australia: { top: "68%", left: "84%" },
 };
 
-const PLANT_NODE_GEO: Record<string, LonLat> = {
-  tangerang: [106.56, -6.2],
-  surabaya: [112.75, -7.25],
-  sidoarjo: [112.55, -7.56],
-  pasuruan: [113.05, -7.68],
+const PLANT_PIN_COORDS: Record<string, { top: string; left: string }> = {
+  tangerang: { top: "42%", left: "19.5%" },
+  surabaya: { top: "51%", left: "72%" },
+  sidoarjo: { top: "60%", left: "68.5%" },
+  pasuruan: { top: "62%", left: "77.5%" },
 };
-
-const SURABAYA_WORLD_POS = projectToSvg(112.75, -7.25, WORLD_BOUNDS);
 
 export function FootprintMapSection() {
   const { locale } = useLanguage();
@@ -187,7 +133,6 @@ export function FootprintMapSection() {
   const [selectedPlantId, setSelectedPlantId] = useState<string>(
     PLANT_LOCATIONS[0].id
   );
-  // "hq" represents Surabaya (HQ & Pabrik) on the Global map, matching user reference
   const [selectedGlobalNodeId, setSelectedGlobalNodeId] =
     useState<string>("hq");
 
@@ -209,7 +154,7 @@ export function FootprintMapSection() {
   const footerLeftLabel =
     mode === "exports"
       ? locale === "zh"
-        ? "活跃国际出口物流网络"
+        ? "国际出口物流网络运行中"
         : locale === "en"
         ? "Active Export Logistics Network"
         : "Jaringan Logistik Ekspor Aktif"
@@ -233,6 +178,29 @@ export function FootprintMapSection() {
       : "Koridor Jawa Timur & Jawa Barat";
 
   const surabayaPlant = PLANT_LOCATIONS[0];
+
+  const globalPins = [
+    {
+      id: "hq",
+      name: hqGlobalLabel,
+      top: "61.2%",
+      left: "77.6%",
+      isActive: isGlobalHqSelected,
+    },
+    ...t.exportMarkets.map((market) => {
+      const coords = WORLD_EXPORT_COORDS[market.id] ?? {
+        top: "55%",
+        left: "75%",
+      };
+      return {
+        id: market.id,
+        name: market.name,
+        top: coords.top,
+        left: coords.left,
+        isActive: selectedGlobalNodeId === market.id,
+      };
+    }),
+  ];
 
   return (
     <section className="rounded-3xl bg-white border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-5 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
@@ -278,248 +246,151 @@ export function FootprintMapSection() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-stretch">
-        {/* Clean White Minimalist Dotted-Matrix Map Card */}
-        <div className="lg:col-span-7 rounded-3xl bg-[#FCFDFE] border border-[#E5ECF6] shadow-[0_10px_34px_rgba(15,52,96,0.05)] p-4 sm:p-6 flex flex-col justify-between gap-3">
-          {mode === "exports" ? (
-            <div className="relative w-full aspect-[2/1]">
-              <svg
-                viewBox="0 0 800 400"
-                className="w-full h-full select-none"
-                role="img"
-                aria-label={t.exportHubLabel}
-              >
-                {/* Crisp Dotted World Map */}
-                {WORLD_DOTS.map(([cx, cy], idx) => (
-                  <circle
-                    key={`wd-${idx}`}
-                    cx={cx}
-                    cy={cy}
-                    r="2.05"
-                    fill="#8E9FB4"
-                    fillOpacity="0.85"
-                  />
-                ))}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-center">
+        {/* ========================================================================= */}
+        {/* MAP VISUALIZATION (Exact design match from reference GlobalDistribution)  */}
+        {/* ========================================================================= */}
+        <div className="lg:col-span-7 w-full">
+          <div className="relative w-full aspect-[4/3] bg-slate-50 rounded-[2rem] border border-slate-100 shadow-inner flex items-center justify-center p-6 sm:p-8 overflow-hidden group">
+            {/* Subtle Ambient Radial Glow */}
+            <div className="absolute inset-0 bg-radial from-blue-500/5 via-transparent to-transparent pointer-events-none" />
 
-                {/* Subtle Arc to Active Export Destination */}
-                {!isGlobalHqSelected &&
-                  EXPORT_NODE_GEO[selectedExport.id] &&
-                  (() => {
-                    const [tx, ty] = projectToSvg(
-                      EXPORT_NODE_GEO[selectedExport.id][0],
-                      EXPORT_NODE_GEO[selectedExport.id][1],
-                      WORLD_BOUNDS
-                    );
-                    const [ox, oy] = SURABAYA_WORLD_POS;
-                    const midX = (ox + tx) / 2;
-                    const midY = Math.min(oy, ty) - 42;
-                    return (
-                      <path
-                        d={`M ${ox} ${oy} Q ${midX} ${midY} ${tx} ${ty}`}
-                        fill="none"
-                        stroke="#2563EB"
-                        strokeOpacity="0.45"
-                        strokeWidth="1.75"
-                        strokeDasharray="4 4"
+            {mode === "exports" ? (
+              <div className="relative w-full h-full">
+                <Image
+                  src="/images/assets/world-map.webp"
+                  alt={t.exportHubLabel}
+                  fill
+                  className="object-contain opacity-80 transition-opacity duration-500"
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  priority
+                />
+
+                {/* Pulsating Location Pins */}
+                {globalPins.map((loc) => (
+                  <button
+                    key={loc.id}
+                    type="button"
+                    onClick={() => setSelectedGlobalNodeId(loc.id)}
+                    aria-label={loc.name}
+                    style={{ top: loc.top, left: loc.left }}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 group/pin cursor-pointer ${
+                      loc.isActive ? "z-30" : "z-20"
+                    }`}
+                  >
+                    {/* Ping Waves */}
+                    <div className="relative flex items-center justify-center">
+                      <span
+                        className={`absolute inline-flex rounded-full opacity-75 animate-ping ${
+                          loc.isActive
+                            ? "h-7 w-7 bg-blue-500"
+                            : "h-5 w-5 bg-indigo-400"
+                        }`}
                       />
-                    );
-                  })()}
-              </svg>
+                      {/* Solid Center Dot */}
+                      <span
+                        className={`relative inline-flex rounded-full border-2 border-white shadow-md ${
+                          loc.isActive
+                            ? "h-4 w-4 bg-blue-600"
+                            : "h-3 w-3 bg-indigo-500"
+                        }`}
+                      />
+                    </div>
 
-              {/* HQ Node: Surabaya (HQ & Pabrik) */}
-              {(() => {
-                const [x, y] = SURABAYA_WORLD_POS;
-                const leftPct = (x / 800) * 100;
-                const topPct = (y / 400) * 100;
-                return (
-                  <div
-                    style={{ left: `${leftPct}%`, top: `${topPct}%` }}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 z-20"
-                  >
-                    {isGlobalHqSelected && (
-                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 whitespace-nowrap rounded-full bg-[#2563EB] text-white px-3.5 py-1 text-[11px] font-semibold shadow-[0_8px_20px_rgba(37,99,235,0.35)] flex items-center gap-1.5 pointer-events-none">
-                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                        <span>{hqGlobalLabel}</span>
+                    {/* Active Tooltip / HQ Label */}
+                    {loc.isActive ? (
+                      <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-[68%] sm:-translate-x-1/2 whitespace-nowrap bg-blue-600 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1.5 border border-white/20 z-30 pointer-events-none">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                        <span>{loc.name}</span>
+                        <div className="absolute top-full left-[68%] sm:left-1/2 -translate-x-1/2 -mt-0.5 border-4 border-transparent border-t-blue-600" />
+                      </div>
+                    ) : (
+                      <div className="opacity-0 group-hover/pin:opacity-100 transition-opacity duration-200 pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-slate-900/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md shadow-md">
+                        {loc.name}
                       </div>
                     )}
-                    <button
-                      type="button"
-                      onClick={() => setSelectedGlobalNodeId("hq")}
-                      aria-label={hqGlobalLabel}
-                      className="relative flex items-center justify-center cursor-pointer group"
-                    >
-                      <span
-                        className={`rounded-full transition-all flex items-center justify-center ${
-                          isGlobalHqSelected
-                            ? "h-8 w-8 bg-[#60A5FA]/35"
-                            : "h-6 w-6 bg-[#6366F1]/25 group-hover:bg-[#60A5FA]/40"
-                        }`}
-                      >
-                        <span
-                          className={`rounded-full border-2 border-white shadow-sm ${
-                            isGlobalHqSelected
-                              ? "h-4 w-4 bg-[#2563EB]"
-                              : "h-3 w-3 bg-[#6366F1]"
-                          }`}
-                        />
-                      </span>
-                    </button>
-                  </div>
-                );
-              })()}
-
-              {/* 7 Export Destination Nodes */}
-              {t.exportMarkets.map((market) => {
-                const lonLat = EXPORT_NODE_GEO[market.id] ?? [105, 0];
-                const [x, y] = projectToSvg(lonLat[0], lonLat[1], WORLD_BOUNDS);
-                const leftPct = (x / 800) * 100;
-                const topPct = (y / 400) * 100;
-                const active = selectedGlobalNodeId === market.id;
-
-                return (
-                  <div
-                    key={market.id}
-                    style={{ left: `${leftPct}%`, top: `${topPct}%` }}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 ${
-                      active ? "z-20" : "z-10"
-                    }`}
-                  >
-                    {active && (
-                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 whitespace-nowrap rounded-full bg-[#2563EB] text-white px-3.5 py-1 text-[11px] font-semibold shadow-[0_8px_20px_rgba(37,99,235,0.35)] flex items-center gap-1.5 pointer-events-none">
-                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                        <span>{market.name}</span>
-                      </div>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setSelectedGlobalNodeId(market.id)}
-                      aria-label={market.name}
-                      className="relative flex items-center justify-center cursor-pointer group"
-                    >
-                      <span
-                        className={`rounded-full transition-all flex items-center justify-center ${
-                          active
-                            ? "h-8 w-8 bg-[#60A5FA]/35"
-                            : "h-6 w-6 bg-[#6366F1]/25 group-hover:bg-[#60A5FA]/40"
-                        }`}
-                      >
-                        <span
-                          className={`rounded-full border-2 border-white shadow-sm ${
-                            active
-                              ? "h-4 w-4 bg-[#2563EB]"
-                              : "h-3 w-3 bg-[#6366F1]"
-                          }`}
-                        />
-                      </span>
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="relative w-full aspect-[2/1]">
-              <svg
-                viewBox="0 0 800 400"
-                className="w-full h-full select-none"
-                role="img"
-                aria-label={t.indonesiaHubLabel}
-              >
-                {/* Crisp Dotted Java & Bali Industrial Corridor */}
-                {JAVA_DOTS.map(([cx, cy], idx) => (
-                  <circle
-                    key={`jd-${idx}`}
-                    cx={cx}
-                    cy={cy}
-                    r="2.4"
-                    fill="#8E9FB4"
-                    fillOpacity="0.85"
-                  />
+                  </button>
                 ))}
-
-                {/* Subtle Corridor Route Arc Tangerang <-> Surabaya */}
-                {(() => {
-                  const [x1, y1] = projectToSvg(
-                    PLANT_NODE_GEO.tangerang[0],
-                    PLANT_NODE_GEO.tangerang[1],
-                    JAVA_BOUNDS
-                  );
-                  const [x2, y2] = projectToSvg(
-                    PLANT_NODE_GEO.surabaya[0],
-                    PLANT_NODE_GEO.surabaya[1],
-                    JAVA_BOUNDS
-                  );
-                  return (
-                    <path
-                      d={`M ${x1} ${y1} Q ${(x1 + x2) / 2} ${
-                        Math.min(y1, y2) - 56
-                      } ${x2} ${y2}`}
-                      fill="none"
-                      stroke="#2563EB"
-                      strokeOpacity="0.35"
-                      strokeWidth="1.75"
-                      strokeDasharray="4 4"
+              </div>
+            ) : (
+              <div className="relative w-full h-full">
+                <svg
+                  viewBox="0 0 800 600"
+                  className="w-full h-full opacity-80 select-none"
+                  role="img"
+                  aria-label={t.indonesiaHubLabel}
+                >
+                  {JAVA_DOTS.map(([cx, cy], idx) => (
+                    <circle
+                      key={`jd-${idx}`}
+                      cx={cx}
+                      cy={cy}
+                      r="3.2"
+                      fill="#435669"
                     />
-                  );
-                })()}
-              </svg>
+                  ))}
+                </svg>
 
-              {/* 4 Indonesian Plant Nodes (Java Corridor) */}
-              {PLANT_LOCATIONS.map((plant) => {
-                const lonLat = PLANT_NODE_GEO[plant.id] ?? [112.75, -7.25];
-                const [x, y] = projectToSvg(lonLat[0], lonLat[1], JAVA_BOUNDS);
-                const leftPct = (x / 800) * 100;
-                const topPct = (y / 400) * 100;
-                const active = selectedPlant.id === plant.id;
+                {PLANT_LOCATIONS.map((plant) => {
+                  const coords = PLANT_PIN_COORDS[plant.id] ?? {
+                    top: "52%",
+                    left: "72%",
+                  };
+                  const active = selectedPlant.id === plant.id;
 
-                return (
-                  <div
-                    key={plant.id}
-                    style={{ left: `${leftPct}%`, top: `${topPct}%` }}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 ${
-                      active ? "z-20" : "z-10"
-                    }`}
-                  >
-                    {active && (
-                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 whitespace-nowrap rounded-full bg-[#2563EB] text-white px-3.5 py-1 text-[11px] font-semibold shadow-[0_8px_20px_rgba(37,99,235,0.35)] flex items-center gap-1.5 pointer-events-none">
-                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                        <span>{plant.city}</span>
-                      </div>
-                    )}
+                  return (
                     <button
+                      key={plant.id}
                       type="button"
                       onClick={() => setSelectedPlantId(plant.id)}
                       aria-label={plant.city}
-                      className="relative flex items-center justify-center cursor-pointer group"
+                      style={{ top: coords.top, left: coords.left }}
+                      className={`absolute -translate-x-1/2 -translate-y-1/2 group/pin cursor-pointer ${
+                        active ? "z-30" : "z-20"
+                      }`}
                     >
-                      <span
-                        className={`rounded-full transition-all flex items-center justify-center ${
-                          active
-                            ? "h-8 w-8 bg-[#60A5FA]/35"
-                            : "h-6 w-6 bg-[#6366F1]/25 group-hover:bg-[#60A5FA]/40"
-                        }`}
-                      >
+                      <div className="relative flex items-center justify-center">
                         <span
-                          className={`rounded-full border-2 border-white shadow-sm ${
+                          className={`absolute inline-flex rounded-full opacity-75 animate-ping ${
                             active
-                              ? "h-4 w-4 bg-[#2563EB]"
-                              : "h-3 w-3 bg-[#6366F1]"
+                              ? "h-7 w-7 bg-blue-500"
+                              : "h-5 w-5 bg-indigo-400"
                           }`}
                         />
-                      </span>
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+                        <span
+                          className={`relative inline-flex rounded-full border-2 border-white shadow-md ${
+                            active
+                              ? "h-4 w-4 bg-blue-600"
+                              : "h-3 w-3 bg-indigo-500"
+                          }`}
+                        />
+                      </div>
 
-          {/* Minimalist Map Card Footer Strip (mirrors reference) */}
-          <div className="pt-2 border-t border-[#EFF4FA] flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-            <span className="inline-flex items-center gap-1.5 text-slate-500 font-medium">
-              <Navigation className="h-3.5 w-3.5 text-[#2563EB]" />
-              <span>{footerLeftLabel}</span>
-            </span>
-            <span>{footerRightLabel}</span>
+                      {active ? (
+                        <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-blue-600 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1.5 border border-white/20 z-30 pointer-events-none">
+                          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                          <span>{plant.city}</span>
+                          <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-0.5 border-4 border-transparent border-t-blue-600" />
+                        </div>
+                      ) : (
+                        <div className="opacity-0 group-hover/pin:opacity-100 transition-opacity duration-200 pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-slate-900/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md shadow-md">
+                          {plant.city}
+                        </div>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Bottom Subtle Corner Badge (Exact match to reference) */}
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] text-slate-400 select-none pointer-events-none">
+              <span className="flex items-center gap-1.5">
+                <Navigation className="w-3 h-3 text-blue-500" />
+                <span>{footerLeftLabel}</span>
+              </span>
+              <span className="hidden sm:inline-block">{footerRightLabel}</span>
+            </div>
           </div>
         </div>
 
