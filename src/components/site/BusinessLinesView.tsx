@@ -239,14 +239,7 @@ export function BusinessLinesView() {
 
                 <div className="rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] p-4 space-y-2.5">
                   <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#0F3460]">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <img
-                        src={activeSub.logo}
-                        alt={`Logo ${activeSub.shortName}`}
-                        className="h-8 w-10 object-contain bg-white rounded-lg p-0.5 border border-[#EAE4D7] shrink-0"
-                      />
-                      <span className="truncate">{achievementsHeading}</span>
-                    </div>
+                    <span className="truncate">{achievementsHeading}</span>
                     <span className="text-[#2563EB] shrink-0">
                       {estPrefix} {activeSub.established}
                     </span>
@@ -267,16 +260,23 @@ export function BusinessLinesView() {
 
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-semibold text-[#2563EB]">
-                      {activeSub.tagline}
-                    </p>
-                    <h2 className="font-serif text-2xl sm:text-3xl text-[#0F3460] mt-0.5">
-                      {activeSub.name}
-                    </h2>
-                    <div className="flex items-start gap-1.5 text-xs text-slate-500 mt-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0 mt-0.5" />
-                      <span>{activeSub.location}</span>
+                  <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                    <img
+                      src={activeSub.logo}
+                      alt={`Logo ${activeSub.shortName}`}
+                      className="h-12 w-16 sm:h-14 sm:w-[72px] object-contain bg-[#FBF9F5] rounded-2xl p-1.5 border border-[#EAE4D7] shadow-xs shrink-0 mt-0.5"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-[#2563EB]">
+                        {activeSub.tagline}
+                      </p>
+                      <h2 className="font-serif text-2xl sm:text-3xl text-[#0F3460] mt-0.5">
+                        {activeSub.name}
+                      </h2>
+                      <div className="flex items-start gap-1.5 text-xs text-slate-500 mt-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0 mt-0.5" />
+                        <span>{activeSub.location}</span>
+                      </div>
                     </div>
                   </div>
 
