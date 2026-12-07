@@ -67,6 +67,36 @@ export const ENTITY_PHOTO_GALLERIES: Record<string, EntityGallerySlide[]> = {
 
   "pt-asia-pramulia": [
     {
+      src: "/images/web/entities/aspra-4.webp",
+      caption: {
+        id: "Manajemen PT Asia Pramulia Tbk pada Associate Gathering 2025",
+        en: "PT Asia Pramulia Tbk Leadership at Associate Gathering 2025",
+        zh: "PT Asia Pramulia Tbk 管理团队出席 2025 合作伙伴峰会",
+      },
+      fit: "cover",
+      position: "center",
+    },
+    {
+      src: "/images/web/entities/aspra-5.webp",
+      caption: {
+        id: "Eksekutif ASPRA Meninjau Lini Kemasan PET Showroom",
+        en: "ASPRA Executives Reviewing PET Packaging Showroom Line",
+        zh: "ASPRA 管理层检视展厅 PET 包装系列产品",
+      },
+      fit: "cover",
+      position: "top",
+    },
+    {
+      src: "/images/web/entities/aspra-2.webp",
+      caption: {
+        id: "Penghargaan K3 Perkantoran Terbaik Kota Surabaya",
+        en: "Best Office OHS (K3) Award of Surabaya City",
+        zh: "荣获泗水市最佳办公职业健康安全 (K3) 奖",
+      },
+      fit: "contain",
+      position: "center",
+    },
+    {
       src: "/images/web/entities/aspra-1.webp",
       caption: {
         id: "Tim PT Asia Pramulia Tbk dalam Aksi Lingkungan",
@@ -77,16 +107,6 @@ export const ENTITY_PHOTO_GALLERIES: Record<string, EntityGallerySlide[]> = {
       position: "top",
     },
     {
-      src: "/images/web/entities/aspra-2.webp",
-      caption: {
-        id: "Suasana Lantai Mesin Produksi Kemasan ASPRA",
-        en: "ASPRA Rigid Packaging Production Machinery Floor",
-        zh: "ASPRA 包装生产机械车间现场",
-      },
-      fit: "cover",
-      position: "center",
-    },
-    {
       src: "/images/web/entities/aspra-3.webp",
       caption: {
         id: "Tim ASPRA Peduli dalam Program Sosial",
@@ -95,26 +115,6 @@ export const ENTITY_PHOTO_GALLERIES: Record<string, EntityGallerySlide[]> = {
       },
       fit: "cover",
       position: "top",
-    },
-    {
-      src: "/images/web/entities/aspra-4.webp",
-      caption: {
-        id: "Foto Bersama Tim & Pengembangan SDM ASPRA",
-        en: "ASPRA Team & Human Capital Development",
-        zh: "ASPRA 员工团队与人才培养合影",
-      },
-      fit: "cover",
-      position: "top",
-    },
-    {
-      src: "/images/web/entities/aspra-5.webp",
-      caption: {
-        id: "Tim & Booth Pameran Kemasan Industri ASPRA",
-        en: "ASPRA Industrial Packaging Exhibition Booth & Team",
-        zh: "ASPRA 工业包装展会展台与团队",
-      },
-      fit: "cover",
-      position: "center",
     },
   ],
 
