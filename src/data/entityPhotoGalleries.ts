@@ -162,12 +162,12 @@ export const ENTITY_PHOTO_GALLERIES: Record<string, EntityGallerySlide[]> = {
     {
       src: "/images/web/entities/bioplast-5.webp",
       caption: {
-        id: "Kebersamaan Tim Karyawan PT Bioplast Unggul",
-        en: "PT Bioplast Unggul Employees & Team Milestone",
-        zh: "PT Bioplast Unggul 员工团队合影",
+        id: "Grand Opening Marketing Office PT Bioplast Unggul",
+        en: "PT Bioplast Unggul Marketing Office Grand Opening",
+        zh: "PT Bioplast Unggul 营销中心盛大开业合影",
       },
       fit: "cover",
-      position: "top",
+      position: "center",
     },
   ],
 
