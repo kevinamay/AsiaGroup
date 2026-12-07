@@ -197,17 +197,17 @@ export function FootprintMapSection() {
   ];
 
   return (
-    <section className="rounded-3xl bg-white border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-5 sm:p-7 lg:p-8 space-y-5 sm:space-y-6">
+    <section className="rounded-3xl bg-white border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-4 sm:p-6 lg:p-7 space-y-4 sm:space-y-5">
       {/* Header + Mode Switcher */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 sm:pb-5 border-b border-[#F0EAE0]">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-4 border-b border-[#F0EAE0]">
         <div className="max-w-2xl">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
             {t.tag}
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl text-[#0F3460] mt-1">
+          <h2 className="font-serif text-xl sm:text-2xl text-[#0F3460] mt-0.5">
             {t.heading}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
             {t.subtitle}
           </p>
         </div>
@@ -273,13 +273,13 @@ export function FootprintMapSection() {
             ))}
           </div>
         ) : (
-          <div className="max-w-[600px] w-full grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="max-w-3xl w-full grid grid-cols-2 sm:grid-cols-4 gap-2">
             {PLANT_LOCATIONS.map((plant, idx) => (
               <button
                 key={plant.id}
                 type="button"
                 onClick={() => setSelectedPlantId(plant.id)}
-                className={`flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl text-xs font-semibold transition cursor-pointer border ${
+                className={`flex items-center justify-between gap-2 px-3.5 py-1.5 rounded-2xl text-xs font-semibold transition cursor-pointer border ${
                   plant.id === selectedPlant.id
                     ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
                     : "bg-[#FBF9F5] border-[#EAE4D7] text-[#0F3460] hover:border-[#93C5FD]"
@@ -300,13 +300,13 @@ export function FootprintMapSection() {
           </div>
         )}
 
-        <div className="max-w-[600px] w-full">
-          <div className="relative w-full aspect-[4/3] bg-slate-50 rounded-[1.75rem] border border-slate-100 shadow-inner flex items-center justify-center p-4 sm:p-6 overflow-hidden group">
+        <div className="max-w-3xl w-full">
+          <div className="relative w-full bg-slate-50 rounded-[1.75rem] border border-slate-100 shadow-inner flex items-center justify-center px-4 pt-1 pb-8 sm:px-6 sm:pt-1 sm:pb-8 overflow-hidden group">
             {/* Subtle Ambient Radial Glow */}
             <div className="absolute inset-0 bg-radial from-blue-500/5 via-transparent to-transparent pointer-events-none" />
 
             {mode === "exports" ? (
-              <div className="relative w-full h-full">
+              <div className="relative w-full max-w-[430px] sm:max-w-[450px] aspect-[4/3]">
                 <Image
                   src="/images/assets/world-map.webp"
                   alt={t.exportHubLabel}
@@ -363,7 +363,7 @@ export function FootprintMapSection() {
                 ))}
               </div>
             ) : (
-              <div className="relative w-full h-full">
+              <div className="relative w-full max-w-[430px] sm:max-w-[450px] aspect-[4/3]">
                 <svg
                   viewBox="0 0 800 600"
                   className="w-full h-full opacity-80 select-none"
@@ -434,7 +434,7 @@ export function FootprintMapSection() {
             )}
 
             {/* Bottom Subtle Corner Badge (Exact match to reference) */}
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] text-slate-400 select-none pointer-events-none">
+            <div className="absolute bottom-2.5 left-4 right-4 sm:left-5 sm:right-5 flex items-center justify-between text-[11px] text-slate-400 select-none pointer-events-none">
               <span className="flex items-center gap-1.5">
                 <Navigation className="w-3 h-3 text-blue-500" />
                 <span>{footerLeftLabel}</span>
