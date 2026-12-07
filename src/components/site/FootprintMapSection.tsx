@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Factory, Globe2, MapPin, Navigation } from "lucide-react";
+import { Factory, Globe2, Navigation } from "lucide-react";
 import { PLANT_LOCATIONS } from "@/config/siteConfig";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
@@ -140,9 +139,6 @@ export function FootprintMapSection() {
     PLANT_LOCATIONS.find((p) => p.id === selectedPlantId) ?? PLANT_LOCATIONS[0];
 
   const isGlobalHqSelected = selectedGlobalNodeId === "hq";
-  const selectedExport =
-    t.exportMarkets.find((e) => e.id === selectedGlobalNodeId) ??
-    t.exportMarkets[0];
 
   const hqGlobalLabel =
     locale === "zh"
@@ -176,8 +172,6 @@ export function FootprintMapSection() {
       : locale === "en"
       ? "East & West Java Corridor"
       : "Koridor Jawa Timur & Jawa Barat";
-
-  const surabayaPlant = PLANT_LOCATIONS[0];
 
   const globalPins = [
     {
@@ -246,11 +240,11 @@ export function FootprintMapSection() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-stretch">
-        {/* ========================================================================= */}
-        {/* LEFT COLUMN: LOCATION SELECTOR PILLS + MAP VISUALIZATION                  */}
-        {/* ========================================================================= */}
-        <div className="lg:col-span-7 w-full flex flex-col gap-3.5">
+      {/* ========================================================================= */}
+      {/* LOCATION SELECTOR PILLS ABOVE MAP + FULL INTERACTIVE MAP                  */}
+      {/* ========================================================================= */}
+      <div className="max-w-4xl mx-auto w-full flex flex-col gap-4">
+        <div className="w-full flex flex-col gap-3.5">
           {mode === "exports" ? (
             <div className="flex flex-wrap gap-1.5">
               <button
@@ -448,114 +442,6 @@ export function FootprintMapSection() {
               <span className="hidden sm:inline-block">{footerRightLabel}</span>
             </div>
           </div>
-        </div>
-
-        {/* Interactive Details Panel */}
-        <div className="lg:col-span-5 flex flex-col">
-          {mode === "exports" ? (
-            isGlobalHqSelected ? (
-                <div className="flex-1 rounded-3xl bg-[#FBF9F5] border border-[#EAE4D7] p-5 sm:p-6 flex flex-col justify-between gap-4">
-                  <div className="space-y-3">
-                    <div className="inline-flex rounded-full bg-[#EFF6FF] text-[#2563EB] px-3 py-1 text-[11px] font-semibold">
-                      {surabayaPlant.subtitle[locale]}
-                    </div>
-                    <h3 className="font-serif text-xl sm:text-2xl text-[#0F3460]">
-                      {surabayaPlant.title[locale]}
-                    </h3>
-                    <div className="flex items-start gap-2 text-xs text-slate-500">
-                      <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0 mt-0.5" />
-                      <span>{surabayaPlant.address}</span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {surabayaPlant.focus[locale]}
-                    </p>
-                    <div className="text-[11px] font-semibold text-[#0F3460] pt-2 border-t border-[#EAE4D7]">
-                      {surabayaPlant.entities}
-                    </div>
-                  </div>
-
-                  <div className="pt-2 flex flex-wrap gap-2">
-                    <Link
-                      href="/hubungi-kami?lokasi=surabaya"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2 text-xs font-semibold transition"
-                    >
-                      <span>{t.viewOnMaps}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => setMode("plants")}
-                      className="inline-flex items-center gap-1 rounded-full bg-white border border-[#DCE6F2] hover:border-[#2563EB] text-[#0F3460] px-4 py-2 text-xs font-medium transition cursor-pointer"
-                    >
-                      {t.modePlants}
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="flex-1 rounded-3xl bg-[#FBF9F5] border border-[#EAE4D7] p-5 sm:p-6 flex flex-col justify-between gap-4">
-                  <div className="space-y-3">
-                    <div className="inline-flex rounded-full bg-[#EFF6FF] text-[#2563EB] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider">
-                      {selectedExport.region}
-                    </div>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-[#0F3460]">
-                      {selectedExport.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {selectedExport.focus}
-                    </p>
-                  </div>
-
-                  <div className="pt-2">
-                    <Link
-                      href={`/hubungi-kami?produk=${encodeURIComponent(
-                        `Export Inquiry (${selectedExport.name})`
-                      )}`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2 text-xs font-semibold transition"
-                    >
-                      <span>{t.requestExportQuote}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              )
-          ) : (
-            <div className="flex-1 rounded-3xl bg-[#FBF9F5] border border-[#EAE4D7] p-5 sm:p-6 flex flex-col justify-between gap-4">
-              <div className="space-y-3">
-                <div className="inline-flex rounded-full bg-[#EFF6FF] text-[#2563EB] px-3 py-1 text-[11px] font-semibold">
-                  {selectedPlant.subtitle[locale]}
-                </div>
-                <h3 className="font-serif text-xl sm:text-2xl text-[#0F3460]">
-                  {selectedPlant.title[locale]}
-                </h3>
-                <div className="flex items-start gap-2 text-xs text-slate-500">
-                  <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0 mt-0.5" />
-                  <span>{selectedPlant.address}</span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {selectedPlant.focus[locale]}
-                </p>
-                <div className="text-[11px] font-semibold text-[#0F3460] pt-2 border-t border-[#EAE4D7]">
-                  {selectedPlant.entities}
-                </div>
-              </div>
-
-              <div className="pt-2 flex flex-wrap gap-2">
-                <Link
-                  href={`/hubungi-kami?lokasi=${selectedPlant.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2 text-xs font-semibold transition"
-                >
-                  <span>{t.viewOnMaps}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                  href="/lini-bisnis"
-                  className="inline-flex items-center gap-1 rounded-full bg-white border border-[#DCE6F2] hover:border-[#2563EB] text-[#0F3460] px-4 py-2 text-xs font-medium transition"
-                >
-                  {t.viewEntities}
-                </Link>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </section>
