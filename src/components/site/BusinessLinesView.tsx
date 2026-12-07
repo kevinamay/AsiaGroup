@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   MapPin,
@@ -93,16 +92,6 @@ export function BusinessLinesView() {
     const offset = direction === "left" ? -260 : 260;
     deckRef.current.scrollBy({ left: offset, behavior: "smooth" });
   };
-
-  const achievementsHeading =
-    locale === "zh"
-      ? "核心成就与里程碑"
-      : locale === "en"
-      ? "Key Achievements"
-      : "Pencapaian Utama";
-
-  const estPrefix =
-    locale === "zh" ? "创立" : locale === "en" ? "Est." : "Est.";
 
   const deckAriaPrev =
     locale === "zh"
@@ -223,97 +212,82 @@ export function BusinessLinesView() {
             {/* Unified Proportional Spotlight Stage */}
             <article
               id={activeSub.id}
-              className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_8px_32px_rgba(15,52,96,0.05)] p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-start scroll-mt-24"
+              className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_8px_32px_rgba(15,52,96,0.05)] p-5 sm:p-8 space-y-6 scroll-mt-24"
             >
-              <div className="lg:col-span-5 space-y-4">
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#EFF6FF]">
+              {/* Top Company Identity Header + View Entity Products CTA */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#F0EAE0]">
+                <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
                   <img
-                    src={activeSub.photo}
-                    alt={activeSub.name}
-                    className="w-full h-full object-cover"
+                    src={activeSub.logo}
+                    alt={`Logo ${activeSub.shortName}`}
+                    className="h-12 w-16 sm:h-14 sm:w-[72px] object-contain bg-[#FBF9F5] rounded-2xl p-1.5 border border-[#EAE4D7] shadow-xs shrink-0 mt-0.5"
                   />
-                  <span className="absolute top-3 left-3 rounded-full bg-white/95 text-[#0F3460] px-3 py-1 text-[11px] font-semibold shadow-xs">
-                    {activeSub.categoryLabel}
-                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-[#2563EB]">
+                      {activeSub.tagline}
+                    </p>
+                    <h2 className="font-serif text-2xl sm:text-3xl text-[#0F3460] mt-0.5">
+                      {activeSub.name}
+                    </h2>
+                    <div className="flex items-start gap-1.5 text-xs text-slate-500 mt-1.5">
+                      <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0 mt-0.5" />
+                      <span>{activeSub.location}</span>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] p-4 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#0F3460]">
-                    <span className="truncate">{achievementsHeading}</span>
-                    <span className="text-[#2563EB] shrink-0">
-                      {estPrefix} {activeSub.established}
-                    </span>
-                  </div>
-                  <ul className="space-y-2 pt-1">
-                    {activeSub.highlights.map((h) => (
-                      <li
-                        key={h}
-                        className="flex items-start gap-2 text-xs text-slate-600"
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#2563EB] shrink-0 mt-0.5" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {activeSub.category === "Manufaktur Plastik" && (
+                  <Link
+                    href={`/produk?entitas=${encodeURIComponent(activeSub.name)}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2 text-xs font-semibold transition shrink-0 self-start sm:self-center"
+                  >
+                    <span>{extra.viewEntityProducts}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
               </div>
 
-              <div className="lg:col-span-7 space-y-4">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+              {/* Lower Body: Photo Directly Below Header / CTA + Narrative & Products */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-start">
+                <div className="lg:col-span-5 lg:sticky lg:top-24">
+                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#EFF6FF]">
                     <img
-                      src={activeSub.logo}
-                      alt={`Logo ${activeSub.shortName}`}
-                      className="h-12 w-16 sm:h-14 sm:w-[72px] object-contain bg-[#FBF9F5] rounded-2xl p-1.5 border border-[#EAE4D7] shadow-xs shrink-0 mt-0.5"
+                      src={activeSub.photo}
+                      alt={activeSub.name}
+                      className="w-full h-full object-cover"
                     />
-                    <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#2563EB]">
-                        {activeSub.tagline}
-                      </p>
-                      <h2 className="font-serif text-2xl sm:text-3xl text-[#0F3460] mt-0.5">
-                        {activeSub.name}
-                      </h2>
-                      <div className="flex items-start gap-1.5 text-xs text-slate-500 mt-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0 mt-0.5" />
-                        <span>{activeSub.location}</span>
+                    <span className="absolute top-3 left-3 rounded-full bg-white/95 text-[#0F3460] px-3 py-1 text-[11px] font-semibold shadow-xs">
+                      {activeSub.categoryLabel} · {t.foundedPrefix}{" "}
+                      {activeSub.established}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 space-y-4">
+                  <div className="space-y-3 text-sm text-slate-600 leading-relaxed text-justify">
+                    {activeSub.fullParagraphs.map((para) => (
+                      <p key={para}>{para}</p>
+                    ))}
+                  </div>
+
+                  {activeSub.productList && activeSub.productList.length > 0 && (
+                    <div className="pt-3 border-t border-[#F0EAE0] space-y-2.5">
+                      <div className="text-xs font-semibold text-[#0F3460]">
+                        {t.productsTitle} ({activeSub.productList.length})
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeSub.productList.map((item) => (
+                          <span
+                            key={item}
+                            className="rounded-full bg-[#EFF6FF] text-[#0F3460] px-3 py-1 text-xs"
+                          >
+                            {item}
+                          </span>
+                        ))}
                       </div>
                     </div>
-                  </div>
-
-                  {activeSub.category === "Manufaktur Plastik" && (
-                    <Link
-                      href={`/produk?entitas=${encodeURIComponent(activeSub.name)}`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2 text-xs font-semibold transition shrink-0"
-                    >
-                      <span>{extra.viewEntityProducts}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
                   )}
                 </div>
-
-                <div className="space-y-3 text-sm text-slate-600 leading-relaxed text-justify pt-3 border-t border-[#F0EAE0]">
-                  {activeSub.fullParagraphs.map((para) => (
-                    <p key={para}>{para}</p>
-                  ))}
-                </div>
-
-                {activeSub.productList && activeSub.productList.length > 0 && (
-                  <div className="pt-3 border-t border-[#F0EAE0] space-y-2.5">
-                    <div className="text-xs font-semibold text-[#0F3460]">
-                      {t.productsTitle} ({activeSub.productList.length})
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {activeSub.productList.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full bg-[#EFF6FF] text-[#0F3460] px-3 py-1 text-xs"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </div>
             </article>
           </div>
