@@ -70,13 +70,6 @@ function EntityPhotoCarousel({
     }));
   };
 
-  const goToIndex = (targetIdx: number) => {
-    setSlideState((prev) => ({
-      index: targetIdx,
-      direction: targetIdx >= prev.index ? 1 : -1,
-    }));
-  };
-
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
     setIsPaused(true);
@@ -151,13 +144,6 @@ function EntityPhotoCarousel({
           {badgeText}
         </span>
 
-        {/* Top Right Counter Pill */}
-        {slides.length > 1 && (
-          <span className="absolute top-3 right-3 z-10 rounded-full bg-[#0F3460]/80 backdrop-blur-xs text-white px-2.5 py-1 text-[11px] font-semibold tabular-nums shadow-xs">
-            {slideState.index + 1} / {slides.length}
-          </span>
-        )}
-
         {/* Left & Right Manual Controls */}
         {slides.length > 1 && (
           <>
@@ -180,31 +166,14 @@ function EntityPhotoCarousel({
           </>
         )}
 
-        {/* Bottom Caption & 5 Progress Pill Indicators */}
-        <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#0B1D36]/85 via-[#0B1D36]/45 to-transparent px-3.5 sm:px-4 pt-8 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          {activeSlide && (
+        {/* Bottom Caption */}
+        {activeSlide && (
+          <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#0B1D36]/85 via-[#0B1D36]/45 to-transparent px-3.5 sm:px-4 pt-8 pb-3">
             <p className="text-[11px] sm:text-xs font-medium text-white/95 line-clamp-1 drop-shadow-xs">
               {activeSlide.caption[locale]}
             </p>
-          )}
-          {slides.length > 1 && (
-            <div className="flex items-center gap-1.5 shrink-0">
-              {slides.map((slide, idx) => (
-                <button
-                  key={`dot-${slide.src}-${idx}`}
-                  type="button"
-                  onClick={() => goToIndex(idx)}
-                  aria-label={`${entityName} ${idx + 1}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === slideState.index
-                      ? "w-6 bg-white shadow-xs"
-                      : "w-2 bg-white/50 hover:bg-white/85"
-                  }`}
-                />
-              ))}
-            </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );
