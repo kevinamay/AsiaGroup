@@ -9,12 +9,206 @@ import {
   ChevronRight,
   MapPin,
 } from "lucide-react";
-import { useLanguage } from "@/i18n/LanguageContext";
+import { useLanguage, type Locale } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
 import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
+import {
+  ENTITY_PHOTO_GALLERIES,
+  type EntityGallerySlide,
+} from "@/data/entityPhotoGalleries";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
+
+interface EntityPhotoCarouselProps {
+  slides: EntityGallerySlide[];
+  entityName: string;
+  badgeText: string;
+  locale: Locale;
+}
+
+function EntityPhotoCarousel({
+  slides,
+  entityName,
+  badgeText,
+  locale,
+}: EntityPhotoCarouselProps) {
+  const [slideState, setSlideState] = useState<{
+    index: number;
+    direction: 1 | -1;
+  }>({ index: 0, direction: 1 });
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  // Automatic ping-pong horizontal slide (right -> left -> right) every 3.5s
+  useEffect(() => {
+    if (slides.length <= 1 || isPaused) return;
+    const timer = window.setInterval(() => {
+      setSlideState((prev) => {
+        const last = slides.length - 1;
+        let nextDir = prev.direction;
+        if (prev.index >= last) nextDir = -1;
+        else if (prev.index <= 0) nextDir = 1;
+        const nextIndex = Math.max(0, Math.min(last, prev.index + nextDir));
+        return { index: nextIndex, direction: nextDir };
+      });
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [slides.length, isPaused]);
+
+  const goPrev = () => {
+    setSlideState((prev) => ({
+      index: (prev.index - 1 + slides.length) % slides.length,
+      direction: -1,
+    }));
+  };
+
+  const goNext = () => {
+    setSlideState((prev) => ({
+      index: (prev.index + 1) % slides.length,
+      direction: 1,
+    }));
+  };
+
+  const goToIndex = (targetIdx: number) => {
+    setSlideState((prev) => ({
+      index: targetIdx,
+      direction: targetIdx >= prev.index ? 1 : -1,
+    }));
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+    setIsPaused(true);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current !== null) {
+      const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+      const delta = endX - touchStartX.current;
+      if (Math.abs(delta) >= 40) {
+        if (delta < 0) goNext();
+        else goPrev();
+      }
+      touchStartX.current = null;
+    }
+    setIsPaused(false);
+  };
+
+  const activeSlide = slides[slideState.index] ?? slides[0];
+  const prevAria =
+    locale === "zh"
+      ? "上一张照片"
+      : locale === "en"
+      ? "Previous photo"
+      : "Foto sebelumnya";
+  const nextAria =
+    locale === "zh"
+      ? "下一张照片"
+      : locale === "en"
+      ? "Next photo"
+      : "Foto berikutnya";
+
+  return (
+    <div
+      className="w-full max-w-2xl mx-auto"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#EFF6FF] border border-[#EAE4D7] shadow-xs group select-none">
+        {/* Horizontal Sliding Track */}
+        <div
+          className="flex h-full w-full transition-transform duration-700 ease-in-out"
+          style={{ transform: `translateX(-${slideState.index * 100}%)` }}
+        >
+          {slides.map((slide, idx) => (
+            <div
+              key={`${slide.src}-${idx}`}
+              className="w-full h-full shrink-0 relative bg-white"
+            >
+              <img
+                src={slide.src}
+                alt={`${entityName} - ${slide.caption[locale]}`}
+                draggable={false}
+                className={
+                  slide.fit === "contain"
+                    ? "w-full h-full object-contain bg-white p-3 sm:p-5"
+                    : `w-full h-full object-cover ${
+                        slide.position === "top"
+                          ? "object-top"
+                          : "object-center"
+                      }`
+                }
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Top Left Category & Founded Badge */}
+        <span className="absolute top-3 left-3 z-10 rounded-full bg-white/95 backdrop-blur-xs text-[#0F3460] px-3 py-1 text-[11px] font-semibold shadow-xs border border-white/60">
+          {badgeText}
+        </span>
+
+        {/* Top Right Counter Pill */}
+        {slides.length > 1 && (
+          <span className="absolute top-3 right-3 z-10 rounded-full bg-[#0F3460]/80 backdrop-blur-xs text-white px-2.5 py-1 text-[11px] font-semibold tabular-nums shadow-xs">
+            {slideState.index + 1} / {slides.length}
+          </span>
+        )}
+
+        {/* Left & Right Manual Controls */}
+        {slides.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label={prevAria}
+              className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 z-10 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-white/90 hover:bg-white text-[#0F3460] shadow-md flex items-center justify-center transition opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 cursor-pointer"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label={nextAria}
+              className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 z-10 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-white/90 hover:bg-white text-[#0F3460] shadow-md flex items-center justify-center transition opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 cursor-pointer"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </>
+        )}
+
+        {/* Bottom Caption & 5 Progress Pill Indicators */}
+        <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#0B1D36]/85 via-[#0B1D36]/45 to-transparent px-3.5 sm:px-4 pt-8 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          {activeSlide && (
+            <p className="text-[11px] sm:text-xs font-medium text-white/95 line-clamp-1 drop-shadow-xs">
+              {activeSlide.caption[locale]}
+            </p>
+          )}
+          {slides.length > 1 && (
+            <div className="flex items-center gap-1.5 shrink-0">
+              {slides.map((slide, idx) => (
+                <button
+                  key={`dot-${slide.src}-${idx}`}
+                  type="button"
+                  onClick={() => goToIndex(idx)}
+                  aria-label={`${entityName} ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === slideState.index
+                      ? "w-6 bg-white shadow-xs"
+                      : "w-2 bg-white/50 hover:bg-white/85"
+                  }`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 type CategoryName = "Manufaktur Plastik" | "Daur Ulang" | "Perusahaan Dagang";
 type TabFilter = "Semua" | CategoryName;
@@ -247,20 +441,27 @@ export function BusinessLinesView() {
                 )}
               </div>
 
-              {/* Entity Facility Photo Centered Directly Below Header / Product CTA */}
-              <div className="w-full max-w-2xl mx-auto">
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#EFF6FF]">
-                  <img
-                    src={activeSub.photo}
-                    alt={activeSub.name}
-                    className="w-full h-full object-cover"
-                  />
-                  <span className="absolute top-3 left-3 rounded-full bg-white/95 text-[#0F3460] px-3 py-1 text-[11px] font-semibold shadow-xs">
-                    {activeSub.categoryLabel} · {t.foundedPrefix}{" "}
-                    {activeSub.established}
-                  </span>
-                </div>
-              </div>
+              {/* Auto-Swapping 5-Photo Entity Facility & Team Carousel */}
+              <EntityPhotoCarousel
+                key={activeSub.id}
+                slides={
+                  ENTITY_PHOTO_GALLERIES[activeSub.id] ?? [
+                    {
+                      src: activeSub.photo,
+                      caption: {
+                        id: activeSub.name,
+                        en: activeSub.name,
+                        zh: activeSub.name,
+                      },
+                      fit: "cover",
+                      position: "center",
+                    },
+                  ]
+                }
+                entityName={activeSub.name}
+                badgeText={`${activeSub.categoryLabel} · ${t.foundedPrefix} ${activeSub.established}`}
+                locale={locale}
+              />
 
               {/* Description & Product List Directly Below Photo */}
               <div className="space-y-5">
