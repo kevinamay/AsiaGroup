@@ -10,6 +10,7 @@ import {
 } from "@/data/asiaGroupData";
 import { Locale } from "./LanguageContext";
 import { ASIA_PLASTIK_PRODUCT_TRANSLATIONS } from "@/data/asiaPlastikProducts";
+import { ASPRA_PRODUCT_TRANSLATIONS } from "@/data/aspraProducts";
 
 type TimelineCategory = TimelineMilestone["category"];
 type SubsidiaryCategory = Subsidiary["category"];
@@ -541,65 +542,11 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
     },
     galleryProducts: {
       ...ASIA_PLASTIK_PRODUCT_TRANSLATIONS.en,
-      "gal-pet-can-peach": {
-        name: "PET Juice & Fresh Beverage Can 350 ml",
-        description:
-          "Transparent 350 ml PET can packaging for fresh fruit beverages with seam-top closure.",
-      },
-      "gal-pet-can-americano": {
-        name: "PET Coffee Can (Americano, Hazelnut, Mocha)",
-        description:
-          "Ready-to-drink transparent PET cans popular for specialty Americano, Hazelnut, and Mocha coffee.",
-      },
-      "gal-pet-can-latte": {
-        name: "PET Matcha Latte & Cafe Cups",
-        description:
-          "Modern PET cans and beverage cups tailored for coffee shops, matcha bars, and contemporary beverage chains.",
-      },
-      "gal-pet-coffee-syrup": {
-        name: "Specialty Coffee & Syrup Bottles",
-        description:
-          "Assorted PET silhouettes including 250 ml flat pocket flasks and palm-sugar coffee bottles.",
-      },
-      "gal-es-doger": {
-        name: "Es Doger & Dessert Drink Bottles",
-        description:
-          "Wide-mouth PET bottles with tamper-evident caps for traditional dessert drinks, boba, and fruit beverages.",
-      },
-      "gal-botol-jus": {
-        name: "Herbal, Juice & Jelly Drink Bottles",
-        description:
-          "Compact PET bottles (150–350 ml) for herbal tonics, fresh juices, and jelly beverages.",
-      },
+      ...ASPRA_PRODUCT_TRANSLATIONS.en,
       "gal-soymilk": {
         name: "Square Soymilk & Dairy Bottles",
         description:
           "Ergonomic square-profile bottles ideal for fresh soymilk, dairy drinks, and health beverages.",
-      },
-      "gal-cooking-oil-bottle": {
-        name: "Premium PET Cooking Oil Bottles",
-        description:
-          "Ribbed high-clarity PET bottles engineered for retail cooking oil and kitchen staples.",
-      },
-      "gal-bumbu-dapur": {
-        name: "Kitchen Spice Shaker Jars",
-        description:
-          "Practical seasoning jars with flip-top shaker lids for salt, coriander, mushroom bouillon, and pepper.",
-      },
-      "gal-toples-rempah": {
-        name: "Whole Spice Jars (Cardamom, Black Pepper, Chili)",
-        description:
-          "Wide-mouth transparent PET jars preserving aroma for cardamom, peppercorns, star anise, and chili flakes.",
-      },
-      "gal-toples-bawang": {
-        name: "175 ml Ground Garlic & Seasoning Jar",
-        description:
-          "Airtight red-cap 175 ml cylindrical jar keeping garlic powder and ground spices crisp and dry.",
-      },
-      "gal-toples-cookies": {
-        name: "Cookie & Pastry Clear PET Jars",
-        description:
-          "Glass-clear wide-lid PET jars showcasing gourmet cookies, seasonal pastries, and confectionery.",
       },
       "gal-toples-pasta": {
         name: "Tall Pasta, Nut & Biscuit Jars",
@@ -616,16 +563,6 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         description:
           "Large-capacity transparent tub with built-in carry handle for popcorn and family snacks.",
       },
-      "gal-jerigen-kimia": {
-        name: "Industrial Chemical Jerrycans (Anti Foam)",
-        description:
-          "Heavy-duty blue HDPE jerrycans built for chemical resistance and stable stacking with Anti Foam and agrochemicals.",
-      },
-      "gal-jerigen-minyak": {
-        name: "18-Liter Cooking Oil Jerrycan",
-        description:
-          "Food-grade 18L HDPE jerrycan engineered for bulk cooking oil distribution and commercial kitchens.",
-      },
       "gal-jerigen-seri": {
         name: "Multi-Size HDPE Jerrycan Series",
         description:
@@ -636,25 +573,10 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         description:
           "White HDPE bottles with red security seals for agrochemicals, liquid fertilizers, pharma, and industrial liquids.",
       },
-      "gal-ember-cat-25kg": {
-        name: "25 kg Wall Paint Pail",
-        description:
-          "Tight-seal heavy-duty bucket with reinforced handle for architectural paints and industrial coatings.",
-      },
-      "gal-ember-cat-seri": {
-        name: "Wall Paint Pails (1 kg & 4 kg Series)",
-        description:
-          "Multi-capacity paint pails supporting IML labeling and stable retail shelf stacking.",
-      },
       "gal-ember-biru": {
         name: "Heavy-Duty Blue Industrial Pail",
         description:
           "Impact-resistant navy pails for chemicals, lubricants, inks, and bulk food ingredients.",
-      },
-      "gal-palet-plastik": {
-        name: "Heavy-Duty Plastic Pallets",
-        description:
-          "Forklift-ready injection-moulded plastic pallets built for warehousing, manufacturing, and export logistics.",
       },
       "gal-keranjang-industri": {
         name: "Industrial & Fishery Crates",
@@ -665,16 +587,6 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         name: "Amber Cosmetic & Lotion Pump Bottles",
         description:
           "Sleek amber PET pump bottles for skincare serums, liquid soaps, shampoos, and hospitality amenities.",
-      },
-      "gal-road-barrier": {
-        name: "Interlocking Road Barrier (Traffic Block)",
-        description:
-          "High-visibility blow-moulded interlocking barriers for highway traffic management and civil projects.",
-      },
-      "gal-traffic-cone": {
-        name: "Reflective Traffic Cones",
-        description:
-          "Weighted-base orange safety cones with high-visibility reflective collars for roads and work zones.",
       },
     },
   },
@@ -1116,65 +1028,11 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
     },
     galleryProducts: {
       ...ASIA_PLASTIK_PRODUCT_TRANSLATIONS.zh,
-      "gal-pet-can-peach": {
-        name: "350ml 透明 PET 果汁易拉罐",
-        description:
-          "配备金属卷封盖的 350 ml 高透明 PET 易拉罐，专为鲜榨果汁与冷饮打造。",
-      },
-      "gal-pet-can-americano": {
-        name: "咖啡饮品 PET 易拉罐（美式/榛果/摩卡）",
-        description:
-          "即饮型透明 PET 易拉罐，广受咖啡馆及冷萃咖啡品牌欢迎。",
-      },
-      "gal-pet-can-latte": {
-        name: "抹茶拿铁与潮饮 PET 易拉罐及饮品杯",
-        description:
-          "专为精品咖啡店、茶饮门店与现制饮品设计的现代透明 PET 罐与杯装方案。",
-      },
-      "gal-pet-coffee-syrup": {
-        name: "精品咖啡瓶与风味糖浆瓶",
-        description:
-          "包含 250 ml 扁平随身瓶及焦糖/椰糖拿铁专用瓶在内的多样 PET 瓶型选择。",
-      },
-      "gal-es-doger": {
-        name: "甜品饮品宽口 PET 瓶",
-        description:
-          "配有防盗防篡改瓶盖的宽口 PET 瓶，适用于甜品饮品、波霸奶茶与果汁。",
-      },
-      "gal-botol-jus": {
-        name: "草本茶饮、果汁与果冻饮品瓶",
-        description:
-          "150–350 ml 多容量紧凑型 PET 瓶，适配养生饮品、鲜榨果汁与吸吸果冻饮。",
-      },
+      ...ASPRA_PRODUCT_TRANSLATIONS.zh,
       "gal-soymilk": {
         name: "方形鲜豆奶与乳品瓶",
         description:
           "符合人体工程学的方形瓶身，专为鲜磨豆奶、乳饮料及健康饮品打造。",
-      },
-      "gal-cooking-oil-bottle": {
-        name: "高端家用 PET 食用油瓶",
-        description:
-          "带有加强筋结构的高透明度 PET 食用油瓶，适合商超零售及家庭厨房。",
-      },
-      "gal-bumbu-dapur": {
-        name: "厨房撒粉调味罐（盐/芫荽/蘑菇精/胡椒）",
-        description:
-          "搭配翻盖双孔撒粉盖的实用食品级调味罐，防潮且便于厨房取用。",
-      },
-      "gal-toples-rempah": {
-        name: "广口香料罐（豆蔻/黑胡椒/辣椒/八角）",
-        description:
-          "高透光广口 PET 香料罐，牢牢锁住整粒及研磨香料的浓郁风味。",
-      },
-      "gal-toples-bawang": {
-        name: "175ml 蒜粉与研磨香料密封罐",
-        description:
-          "配红色密封旋盖的 175 ml 圆柱调味罐，确保持久干燥不结块。",
-      },
-      "gal-toples-cookies": {
-        name: "曲奇饼干透明 PET 礼品罐",
-        description:
-          "媲美玻璃般通透质感的大口径 PET 罐，凸显曲奇、糕点与糖果色泽。",
       },
       "gal-toples-pasta": {
         name: "意面、坚果与饼干高身储存罐",
@@ -1191,16 +1049,6 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         description:
           "大容量高透明塑料罐并带一体式提手，专为爆米花与家庭装零食设计。",
       },
-      "gal-jerigen-kimia": {
-        name: "工业化工塑料桶（Anti Foam 专用）",
-        description:
-          "高耐腐蚀蓝色重型 HDPE 堆码桶，专为消泡剂及农化工业液体设计。",
-      },
-      "gal-jerigen-minyak": {
-        name: "18升食品级散装食用油桶",
-        description:
-          "专为商用餐饮厨房及大宗食用油配送打造的 18 升重型 HDPE 容器。",
-      },
       "gal-jerigen-seri": {
         name: "多规格标准 HDPE 塑料桶",
         description:
@@ -1211,25 +1059,10 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         description:
           "带红色防盗封口的白色高密度 HDPE 瓶，广泛用于农药化肥、医药与化工液体。",
       },
-      "gal-ember-cat-25kg": {
-        name: "25kg 重型内墙漆塑料桶",
-        description:
-          "密封卡扣盖搭配加固提梁的重型塑料桶，专为建筑乳胶漆与工业涂料设计。",
-      },
-      "gal-ember-cat-seri": {
-        name: "1kg & 4kg 涂料乳胶漆桶系列",
-        description:
-          "支持模内贴标（IML）且便于商超货架稳固堆码的多容量涂料桶。",
-      },
       "gal-ember-biru": {
         name: "深蓝色重型工业圆桶",
         description:
           "耐冲击抗跌落的深蓝塑料桶，适用于化工试剂、润滑油、油墨及大宗食品配料。",
-      },
-      "gal-palet-plastik": {
-        name: "重型注塑塑料托盘（卡板）",
-        description:
-          "兼容叉车四向进叉的重型注塑塑料托盘，大幅提升仓储周转与出口集装箱效率。",
       },
       "gal-keranjang-industri": {
         name: "工业与水产冷链透气周转筐",
@@ -1240,16 +1073,6 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         name: "琥珀色美妆洗护按压泵瓶",
         description:
           "质感优雅的琥珀色 PET 按压泵瓶，适用于护肤品、洗手液、洗发露与星级酒店洗护备品。",
-      },
-      "gal-road-barrier": {
-        name: "互锁式吹塑水马道路隔离墩",
-        description:
-          "醒目高可见度的吹塑互锁水马隔离墩，广泛用于公路交通疏导与市政施工隔离。",
-      },
-      "gal-traffic-cone": {
-        name: "带加重底座反光交通锥",
-        description:
-          "配高反光环带及防倾倒加重底座的橙色交通路锥，保障道路与作业区安全。",
       },
     },
   },

@@ -1,4 +1,5 @@
 import { ASIA_PLASTIK_PRODUCTS } from "./asiaPlastikProducts";
+import { ASPRA_PRODUCTS } from "./aspraProducts";
 import {
   SCRAPED_ENTITY_PRODUCTS,
   type ProductCompanyKey,
@@ -103,6 +104,7 @@ export interface GalleryProductItem {
   name: string;
   category: GalleryProductCategory;
   subCategoryId?: string;
+  subCategoryIds?: string[];
   subCategoryLabel?: string;
   material: string;
   entity: string;
@@ -1364,79 +1366,10 @@ export const ASIA_GROUP_DATA = {
     // 0. CV Asia & PT Asia Plastik — 81 Produk Lengkap dari 15 Kategori Resmi
     ...ASIA_PLASTIK_PRODUCTS,
 
-    // 1. Kemasan Minuman & F&B (PT Asia Pramulia Tbk & PT Bioplast Unggul)
-    {
-      id: "gal-pet-can-peach",
-      name: "Kaleng PET Jus & Minuman Segar 350 ml",
-      category: "Kemasan Minuman & F&B",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      companyKey: "PT Asia Pramulia Tbk",
-      description:
-        "Kemasan PET can transparan 350 ml untuk minuman buah segar (Fresh Peach, Pineapple) dengan tutup seam-top.",
-      image: "/images/produk%20galery/foto%20aspra/foto%20produk/100824_Feed_PET%20Can%20Hut%20350ml%20copy.jpg",
-      sourceUrl: "https://asiapramulia.com/id/product-category/petcan/",
-    },
-    {
-      id: "gal-pet-can-americano",
-      name: "Kaleng PET Kopi (Americano, Hazelnut, Mocha)",
-      category: "Kemasan Minuman & F&B",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      companyKey: "PT Asia Pramulia Tbk",
-      description:
-        "Kaleng PET bening berkapasitas siap minum yang populer untuk kopi Americano, Hazelnut, dan Mocha.",
-      image: "/images/produk%20galery/foto%20aspra/foto%20produk/060324_story_PET%20Can%20juice%20copy.jpg",
-      sourceUrl: "https://asiapramulia.com/id/product-category/petcan/",
-    },
-    {
-      id: "gal-pet-can-latte",
-      name: "Kaleng PET Matcha Latte & Kopi Kafe",
-      category: "Kemasan Minuman & F&B",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      companyKey: "PT Asia Pramulia Tbk",
-      description:
-        "Varian kaleng PET dan gelas minuman modern untuk gerai kopi, teh matcha, dan minuman kekinian.",
-      image: "/images/produk%20galery/foto%20aspra/foto%20produk/101124_cover%20reels_%20PET%20Can%20Hut%2C%20gelas22.jpg",
-      sourceUrl: "https://asiapramulia.com/id/product-category/botol-horeka/",
-    },
-    {
-      id: "gal-pet-coffee-syrup",
-      name: "Botol Kopi Spesialti & Sirup Karamel",
-      category: "Kemasan Minuman & F&B",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      companyKey: "PT Asia Pramulia Tbk",
-      description:
-        "Botol PET beragam siluet termasuk botol pipih 250 ml dan botol kopi susu gula aren.",
-      image: "/images/produk%20galery/foto%20aspra/foto%20produk/231224_Feed%20botol%20cu%2C%20pet%20can%20hut%20copy.jpg",
-      sourceUrl: "https://asiapramulia.com/id/product-category/botol-horeka/",
-    },
-    {
-      id: "gal-es-doger",
-      name: "Botol Minuman Es Doger & Dessert",
-      category: "Kemasan Minuman & F&B",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      companyKey: "PT Asia Pramulia Tbk",
-      description:
-        "Botol PET bermulut lebar dengan tutup segel aman untuk minuman es doger, boba, dan minuman buah.",
-      image: "/images/produk%20galery/foto%20aspra/foto%20produk/240325_cover%20reels_Agnggun%20%26%20kopi%20copy.jpg",
-      sourceUrl: "https://asiapramulia.com/id/product-category/botol-horeka/",
-    },
-    {
-      id: "gal-botol-jus",
-      name: "Botol Minuman Herbal, Jus & Jelly",
-      category: "Kemasan Minuman & F&B",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      companyKey: "PT Asia Pramulia Tbk",
-      description:
-        "Botol PET ringkas beragam ukuran (150–350 ml) untuk minuman kunyit asam, jus segar, dan minuman jelly.",
-      image: "/images/produk%20galery/foto%20aspra/foto%20produk/100625_feed_Botol%20Jelly%20copy.jpg",
-      sourceUrl: "https://asiapramulia.com/id/product-category/botol-horeka/",
-    },
+    // 1. PT Asia Pramulia Tbk (ASPRA) — 180 Produk Lengkap dari 10 Sub-Kategori Resmi
+    ...ASPRA_PRODUCTS,
+
+    // 2. PT Bioplast Unggul — Galeri Kemasan Minuman, Toples, Jerigen, Pail & Krat
     {
       id: "gal-soymilk",
       name: "Botol Minuman Susu Kedelai (Soymilk)",
@@ -1448,44 +1381,6 @@ export const ASIA_GROUP_DATA = {
         "Botol persegi ergonomis yang ideal untuk susu kedelai segar, produk susu, dan minuman kesehatan.",
       image: "/images/crops/prod-soymilk-bottle.jpg",
       sourceUrl: "https://bioplast.co.id/product-category/kemasan-pet/botol/",
-    },
-
-    // 2. Toples & Kemasan Makanan
-    {
-      id: "gal-toples-rempah",
-      name: "Toples Rempah (Kapulaga, Lada Hitam, Cabai, Star Anise)",
-      category: "Toples & Kemasan Makanan",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      companyKey: "PT Asia Pramulia Tbk",
-      description:
-        "Toples PET jernih bermulut lebar untuk menyimpan rempah utuh dan bubuk seperti kapulaga, lada hitam, dan cabai.",
-      image: "/images/produk%20galery/foto%20aspra/foto%20produk/181224_Feed%20_toples%20jinten%20copy.jpg",
-      sourceUrl: "https://asiapramulia.com/id/product-category/toples/",
-    },
-    {
-      id: "gal-toples-bawang",
-      name: "Toples Bumbu Bawang Putih Bubuk 175 ml",
-      category: "Toples & Kemasan Makanan",
-      material: "PET / PP",
-      entity: "PT Asia Pramulia Tbk",
-      companyKey: "PT Asia Pramulia Tbk",
-      description:
-        "Toples silinder 175 ml bertutup merah kedap udara untuk menjaga kesegaran bawang putih bubuk dan rempah giling.",
-      image: "/images/produk%20galery/foto%20aspra/foto%20produk/090525_feed_toples%20tumbar%20175ml%20copy%202.jpg",
-      sourceUrl: "https://asiapramulia.com/id/product-category/toples/",
-    },
-    {
-      id: "gal-toples-cookies",
-      name: "Toples Kue Kering (Deep Choco Cookies)",
-      category: "Toples & Kemasan Makanan",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      companyKey: "PT Asia Pramulia Tbk",
-      description:
-        "Toples PET sejernih kaca dengan tutup lebar untuk kemasan cookies, kue kering musiman, dan pastry.",
-      image: "/images/produk%20galery/foto%20aspra/foto%20produk/111224_cover%20reels_%20pet%20can%20gelas%20350%20copy.jpg",
-      sourceUrl: "https://asiapramulia.com/id/product-category/toples/",
     },
     {
       id: "gal-toples-pasta",
@@ -1523,8 +1418,6 @@ export const ASIA_GROUP_DATA = {
       image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.13.jpeg",
       sourceUrl: "https://bioplast.co.id/product-category/kemasan-pet/toples/",
     },
-
-    // 3. Industri, Kimia & Logistik
     {
       id: "gal-jerigen-seri",
       name: "Seri Jerigen HDPE Multi-Ukuran",
@@ -1548,18 +1441,6 @@ export const ASIA_GROUP_DATA = {
         "Botol plastik HDPE putih dengan tutup segel merah untuk produk agrokimia, pupuk cair, farmasi, dan industri.",
       image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.13(1).jpeg",
       sourceUrl: "https://bioplast.co.id/product-category/kemasan-hdpe/",
-    },
-    {
-      id: "gal-ember-cat-seri",
-      name: "Seri Ember Cat (Wall Paint Pails 1 kg & 4 kg)",
-      category: "Industri, Kimia & Logistik",
-      material: "PP",
-      entity: "PT Asia Pramulia Tbk",
-      companyKey: "PT Asia Pramulia Tbk",
-      description:
-        "Ember cat multi-kapasitas yang mendukung pencetakan label IML dan penumpukan aman di rak ritel.",
-      image: "/images/produk%20galery/foto%20aspra/foto%20produk/200524_feed_Feed%20Galon%20Eco%204L%20copy.jpg",
-      sourceUrl: "https://asiapramulia.com/id/product-category/pail/",
     },
     {
       id: "gal-ember-biru",

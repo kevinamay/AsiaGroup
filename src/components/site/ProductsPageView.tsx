@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   Building2,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
@@ -33,6 +34,10 @@ import {
   type AsiaPlastikCategoryId,
 } from "@/data/asiaPlastikProducts";
 import {
+  ASPRA_CATEGORIES,
+  type AspraCategoryId,
+} from "@/data/aspraProducts";
+import {
   PRODUCT_COMPANY_GROUPS,
   type ProductCompanyKey,
   resolveProductCompanyKey,
@@ -47,6 +52,7 @@ import { SiteFooter } from "./SiteFooter";
 type CategoryFilter = "Semua" | GalleryProductCategory;
 type CompanyFilter = "Semua" | ProductCompanyKey;
 type ApCategoryFilter = "Semua" | AsiaPlastikCategoryId;
+type AspraCategoryFilter = "Semua" | AspraCategoryId;
 
 const MATERIAL_FILTERS = [
   "Semua",
@@ -56,8 +62,16 @@ const MATERIAL_FILTERS = [
   "LDPE",
   "LLDPE",
   "PVC",
+  "Aluminium",
   "Mesin",
 ] as const;
+
+interface SubCategoryOption {
+  id: string;
+  count: number;
+  name: Record<Locale, string>;
+  subtitle: Record<Locale, string>;
+}
 
 interface StudioLocaleCopy {
   eyebrowLeft: string;
@@ -69,6 +83,8 @@ interface StudioLocaleCopy {
   allCompanies: string;
   apCategoryHeading: string;
   allApCategories: string;
+  aspraCategoryHeading: string;
+  allAspraCategories: string;
   categoryHeading: string;
   materialHeading: string;
   machineLabel: string;
@@ -125,8 +141,10 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     statCategories: "Kategori",
     companyHeading: "Sub-Kategori Perusahaan",
     allCompanies: "Semua Perusahaan",
-    apCategoryHeading: "Kategori Produk · Asia Plastik",
+    apCategoryHeading: "Kategori · Asia Plastik (15)",
     allApCategories: "Semua (81)",
+    aspraCategoryHeading: "Kategori · Asia Pramulia (10)",
+    allAspraCategories: "Semua (180)",
     categoryHeading: "Kategori Produk",
     materialHeading: "Material / Tipe",
     machineLabel: "Mesin",
@@ -205,8 +223,10 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     statCategories: "Categories",
     companyHeading: "Company Sub-Categories",
     allCompanies: "All Companies",
-    apCategoryHeading: "Asia Plastik Categories",
+    apCategoryHeading: "Asia Plastik Categories (15)",
     allApCategories: "All (81)",
+    aspraCategoryHeading: "Asia Pramulia Categories (10)",
+    allAspraCategories: "All (180)",
     categoryHeading: "Product Categories",
     materialHeading: "Material / Type",
     machineLabel: "Machinery",
@@ -287,6 +307,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allCompanies: "全部企业",
     apCategoryHeading: "Asia Plastik 产品分类 (15)",
     allApCategories: "全部 (81)",
+    aspraCategoryHeading: "Asia Pramulia 产品分类 (10)",
+    allAspraCategories: "全部 (180)",
     categoryHeading: "产品分类",
     materialHeading: "材质 / 类型",
     machineLabel: "机械设备",
@@ -346,6 +368,9 @@ function getMaterialBadgeStyle(material: string): string {
   const m = material.toUpperCase();
   if (m.includes("MESIN")) {
     return "bg-slate-800 text-white border-slate-700";
+  }
+  if (m.includes("ALUMINIUM")) {
+    return "bg-zinc-100 text-zinc-800 border-zinc-300";
   }
   if (m.includes("LLDPE")) {
     return "bg-violet-50 text-violet-800 border-violet-200";
@@ -436,6 +461,12 @@ function getProductMeta(
     item.category === "Kemasan Minuman & F&B" ||
     item.category === "Toples & Kemasan Makanan" ||
     item.subCategoryId === "botol-minyak-goreng" ||
+    item.subCategoryId === "botol-minyak" ||
+    item.subCategoryId === "botol-horeka" ||
+    item.subCategoryId === "galon-air" ||
+    item.subCategoryId === "petcan" ||
+    item.subCategoryId === "toples" ||
+    item.subCategoryId === "cap" ||
     item.id === "ap-56-jerigen-lipat-5-liter" ||
     item.id === "ap-28-galon-pet-19-liter" ||
     item.id === "ap-29-galon-pet-15-liter-with-handle" ||
@@ -445,21 +476,26 @@ function getProductMeta(
     item.id === "ap-34-toples-pet-bumbu-200-ml-dengan-flip-top-shaker";
 
   const matUpper = item.material.toUpperCase();
-  const processLabel =
-    item.subCategoryId === "pallet-industri" ||
-    item.subCategoryId === "keranjang-industri" ||
-    item.subCategoryId === "box-lipat" ||
-    item.subCategoryId === "kaleng-pail-plastik" ||
-    item.id === "ap-79-container-soft-shelled-crab" ||
-    item.id === "ap-80-clam-basket-type-01" ||
-    item.id === "ap-81-clam-basket-type-02" ||
-    item.id === "gal-keranjang-industri" ||
-    item.id === "bio-keranjang-ayam-pp" ||
-    item.id === "bio-wadah-makanan-3cpt" ||
-    item.id === "aspra-egg-tray-thinwall" ||
-    item.id === "aspra-tutup-fliptop" ||
-    item.id.includes("ember") ||
-    item.id.includes("pail")
+  const processLabel = matUpper.includes("ALUMINIUM")
+    ? "Metal Stamping & Pressing"
+    : item.subCategoryId === "pallet-industri" ||
+        item.subCategoryId === "keranjang-industri" ||
+        item.subCategoryId === "box-lipat" ||
+        item.subCategoryId === "kaleng-pail-plastik" ||
+        item.subCategoryId === "pail" ||
+        item.subCategoryId === "cap" ||
+        item.id === "aspra-070-pot-lulur" ||
+        item.id === "aspra-086-thinwall-750ml" ||
+        item.id === "aspra-097-egg-tray-kecil" ||
+        item.id === "aspra-118-egg-tray" ||
+        item.id === "ap-79-container-soft-shelled-crab" ||
+        item.id === "ap-80-clam-basket-type-01" ||
+        item.id === "ap-81-clam-basket-type-02" ||
+        item.id === "gal-keranjang-industri" ||
+        item.id === "bio-keranjang-ayam-pp" ||
+        item.id === "bio-wadah-makanan-3cpt" ||
+        item.id.includes("ember") ||
+        item.id.includes("pail")
       ? "Injection Molding"
       : matUpper.includes("PET")
         ? "Injection Stretch Blow Molding"
@@ -502,21 +538,32 @@ export function ProductsPageView() {
   const initialMaterial = searchParams.get("material");
   const initialEntity = searchParams.get("entitas");
   const initialApCat = searchParams.get("apCat");
+  const initialAspraCat = searchParams.get("aspraCat");
   const resolvedInitialCompany = resolveProductCompanyKey(initialEntity);
   const validInitialApCat =
     initialApCat &&
     ASIA_PLASTIK_CATEGORIES.some((c) => c.id === initialApCat)
       ? (initialApCat as AsiaPlastikCategoryId)
       : null;
+  const validInitialAspraCat =
+    initialAspraCat && ASPRA_CATEGORIES.some((c) => c.id === initialAspraCat)
+      ? (initialAspraCat as AspraCategoryId)
+      : null;
 
   const [activeCompany, setActiveCompany] = useState<CompanyFilter>(
     validInitialApCat
       ? "CV Asia & PT Asia Plastik"
-      : (resolvedInitialCompany ?? "Semua")
+      : validInitialAspraCat
+        ? "PT Asia Pramulia Tbk"
+        : (resolvedInitialCompany ?? "Semua")
   );
   const [activeApCategory, setActiveApCategory] = useState<ApCategoryFilter>(
     validInitialApCat ?? "Semua"
   );
+  const [activeAspraCategory, setActiveAspraCategory] =
+    useState<AspraCategoryFilter>(validInitialAspraCat ?? "Semua");
+  const [apMenuOpen, setApMenuOpen] = useState<boolean>(true);
+  const [aspraMenuOpen, setAspraMenuOpen] = useState<boolean>(true);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("Semua");
   const [activeMaterial, setActiveMaterial] = useState<string>(
     initialMaterial &&
@@ -534,7 +581,8 @@ export function ProductsPageView() {
   const syncUrlParams = (
     nextMaterial: string,
     nextCompany: CompanyFilter,
-    nextApCat: ApCategoryFilter = activeApCategory
+    nextApCat: ApCategoryFilter = activeApCategory,
+    nextAspraCat: AspraCategoryFilter = activeAspraCategory
   ) => {
     const params = new URLSearchParams(searchParams.toString());
     if (nextMaterial === "Semua") params.delete("material");
@@ -546,37 +594,64 @@ export function ProductsPageView() {
     if (nextApCat === "Semua") params.delete("apCat");
     else params.set("apCat", nextApCat);
 
+    if (nextAspraCat === "Semua") params.delete("aspraCat");
+    else params.set("aspraCat", nextAspraCat);
+
     const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
 
   const handleMaterialChange = (material: string) => {
     setActiveMaterial(material);
-    syncUrlParams(material, activeCompany, activeApCategory);
+    syncUrlParams(material, activeCompany, activeApCategory, activeAspraCategory);
   };
 
   const handleCompanyChange = (company: CompanyFilter) => {
     const nextAp =
       company === "CV Asia & PT Asia Plastik" ? activeApCategory : "Semua";
+    const nextAspra =
+      company === "PT Asia Pramulia Tbk" ? activeAspraCategory : "Semua";
     setActiveCompany(company);
     setActiveApCategory(nextAp);
-    syncUrlParams(activeMaterial, company, nextAp);
+    setActiveAspraCategory(nextAspra);
+    if (company === "CV Asia & PT Asia Plastik") setApMenuOpen(true);
+    if (company === "PT Asia Pramulia Tbk") setAspraMenuOpen(true);
+    syncUrlParams(activeMaterial, company, nextAp, nextAspra);
   };
 
   const handleApCategoryChange = (apCat: ApCategoryFilter) => {
     const nextCompany: CompanyFilter =
-      apCat === "Semua" ? activeCompany : "CV Asia & PT Asia Plastik";
+      apCat === "Semua" && activeCompany === "Semua"
+        ? "CV Asia & PT Asia Plastik"
+        : apCat === "Semua"
+          ? "CV Asia & PT Asia Plastik"
+          : "CV Asia & PT Asia Plastik";
     setActiveApCategory(apCat);
+    setActiveAspraCategory("Semua");
     setActiveCompany(nextCompany);
+    setApMenuOpen(true);
     if (apCat !== "Semua") {
       setActiveCategory("Semua");
     }
-    syncUrlParams(activeMaterial, nextCompany, apCat);
+    syncUrlParams(activeMaterial, nextCompany, apCat, "Semua");
+  };
+
+  const handleAspraCategoryChange = (aspraCat: AspraCategoryFilter) => {
+    const nextCompany: CompanyFilter = "PT Asia Pramulia Tbk";
+    setActiveAspraCategory(aspraCat);
+    setActiveApCategory("Semua");
+    setActiveCompany(nextCompany);
+    setAspraMenuOpen(true);
+    if (aspraCat !== "Semua") {
+      setActiveCategory("Semua");
+    }
+    syncUrlParams(activeMaterial, nextCompany, "Semua", aspraCat);
   };
 
   const handleResetFilters = () => {
     setActiveCompany("Semua");
     setActiveApCategory("Semua");
+    setActiveAspraCategory("Semua");
     setActiveCategory("Semua");
     setActiveMaterial("Semua");
     setQuery("");
@@ -621,6 +696,14 @@ export function ProductsPageView() {
           return false;
         }
       }
+      if (activeAspraCategory !== "Semua") {
+        const matchesAspra =
+          p.subCategoryIds?.includes(activeAspraCategory) ||
+          p.subCategoryId === activeAspraCategory;
+        if (ck !== "PT Asia Pramulia Tbk" || !matchesAspra) {
+          return false;
+        }
+      }
       if (activeCategory !== "Semua" && p.category !== activeCategory) {
         return false;
       }
@@ -653,36 +736,58 @@ export function ProductsPageView() {
     data.galleryProducts,
     activeCompany,
     activeApCategory,
+    activeAspraCategory,
     activeCategory,
     activeMaterial,
     query,
   ]);
 
-  // Group filtered products into ordered Company Sub-Category Sections (and ordered 15 categories for Asia Plastik)
+  // Group filtered products into ordered Company Sub-Category Sections + per-company structured sub-categories
   const companySections = useMemo(() => {
     return PRODUCT_COMPANY_GROUPS.map((group) => {
       const items = filteredProducts.filter(
         (p) => getProductCompanyKey(p) === group.key
       );
+
       if (group.key === "CV Asia & PT Asia Plastik") {
         const subGroups = ASIA_PLASTIK_CATEGORIES.map((cat) => ({
-          cat,
+          cat: cat as SubCategoryOption,
           items: items.filter((p) => p.subCategoryId === cat.id),
         })).filter((sg) => sg.items.length > 0);
-        const orderedItems = subGroups.flatMap((sg) => sg.items);
         return {
           group,
-          items: orderedItems,
+          items: subGroups.flatMap((sg) => sg.items),
+          subType: "ap" as const,
           subGroups,
         };
       }
+
+      if (group.key === "PT Asia Pramulia Tbk") {
+        const subGroups = ASPRA_CATEGORIES.map((cat) => ({
+          cat: cat as SubCategoryOption,
+          items:
+            activeAspraCategory === cat.id
+              ? items
+              : activeAspraCategory === "Semua"
+                ? items.filter((p) => p.subCategoryId === cat.id)
+                : [],
+        })).filter((sg) => sg.items.length > 0);
+        return {
+          group,
+          items: subGroups.flatMap((sg) => sg.items),
+          subType: "aspra" as const,
+          subGroups,
+        };
+      }
+
       return {
         group,
         items,
+        subType: null,
         subGroups: null,
       };
     }).filter((sec) => sec.items.length > 0);
-  }, [filteredProducts]);
+  }, [filteredProducts, activeAspraCategory]);
 
   // Flatten ordered display list for smooth Prev/Next navigation inside drawer
   const orderedVisibleProducts = useMemo(
@@ -694,6 +799,14 @@ export function ProductsPageView() {
     () =>
       data.galleryProducts.filter(
         (p) => getProductCompanyKey(p) === "CV Asia & PT Asia Plastik"
+      ).length,
+    [data.galleryProducts]
+  );
+
+  const aspraBaseCount = useMemo(
+    () =>
+      data.galleryProducts.filter(
+        (p) => getProductCompanyKey(p) === "PT Asia Pramulia Tbk"
       ).length,
     [data.galleryProducts]
   );
@@ -743,6 +856,7 @@ export function ProductsPageView() {
   const hasActiveFilters =
     activeCompany !== "Semua" ||
     activeApCategory !== "Semua" ||
+    activeAspraCategory !== "Semua" ||
     activeCategory !== "Semua" ||
     activeMaterial !== "Semua" ||
     query.trim().length > 0;
@@ -751,6 +865,10 @@ export function ProductsPageView() {
   const activeApCategoryMeta =
     activeApCategory !== "Semua"
       ? ASIA_PLASTIK_CATEGORIES.find((c) => c.id === activeApCategory)
+      : null;
+  const activeAspraCategoryMeta =
+    activeAspraCategory !== "Semua"
+      ? ASPRA_CATEGORIES.find((c) => c.id === activeAspraCategory)
       : null;
 
   const selectedRfqProducts = data.galleryProducts.filter((p) =>
@@ -826,63 +944,152 @@ export function ProductsPageView() {
 
       <div className="h-px bg-[#EAE4D7]" />
 
-      {/* 2. Specific Categories of CV Asia & PT Asia Plastik (15 Official Categories) */}
+      {/* 2A. Specific Categories of CV Asia & PT Asia Plastik (15 Official Categories) */}
       <div>
-        <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5 flex items-center gap-1.5">
-          <Layers className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
-          <span className="truncate">{copy.apCategoryHeading}</span>
-        </div>
-        <div className="space-y-1">
-          <button
-            type="button"
-            onClick={() => handleApCategoryChange("Semua")}
-            className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
-              activeCompany === "CV Asia & PT Asia Plastik" &&
-              activeApCategory === "Semua"
-                ? "bg-[#2563EB] text-white font-semibold shadow-sm"
-                : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+        <button
+          type="button"
+          onClick={() => setApMenuOpen((v) => !v)}
+          className="w-full flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-slate-500 hover:text-[#0F3460] mb-2 cursor-pointer"
+        >
+          <span className="flex items-center gap-1.5 min-w-0">
+            <Layers className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+            <span className="truncate">{copy.apCategoryHeading}</span>
+          </span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 shrink-0 transition-transform ${
+              apMenuOpen ? "rotate-180" : ""
             }`}
-          >
-            <span className="truncate">{copy.allApCategories}</span>
-            <span
-              className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+          />
+        </button>
+
+        {apMenuOpen && (
+          <div className="space-y-1">
+            <button
+              type="button"
+              onClick={() => handleApCategoryChange("Semua")}
+              className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
                 activeCompany === "CV Asia & PT Asia Plastik" &&
                 activeApCategory === "Semua"
-                  ? "bg-white/20 text-white"
-                  : "bg-[#F4F0E8] text-slate-500"
+                  ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                  : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
               }`}
             >
-              {asiaPlastikBaseCount}
-            </span>
-          </button>
-
-          {ASIA_PLASTIK_CATEGORIES.map((cat) => {
-            const active = activeApCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => handleApCategoryChange(cat.id)}
-                className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
-                  active
-                    ? "bg-[#2563EB] text-white font-semibold shadow-sm"
-                    : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+              <span className="truncate">{copy.allApCategories}</span>
+              <span
+                className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                  activeCompany === "CV Asia & PT Asia Plastik" &&
+                  activeApCategory === "Semua"
+                    ? "bg-white/20 text-white"
+                    : "bg-[#F4F0E8] text-slate-500"
                 }`}
               >
-                <span className="line-clamp-1">{cat.name[locale]}</span>
-                <span
-                  className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                {asiaPlastikBaseCount}
+              </span>
+            </button>
+
+            {ASIA_PLASTIK_CATEGORIES.map((cat) => {
+              const active = activeApCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => handleApCategoryChange(cat.id)}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
                     active
-                      ? "bg-white/20 text-white"
-                      : "bg-[#F4F0E8] text-slate-500"
+                      ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                      : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
                   }`}
                 >
-                  {cat.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                  <span className="line-clamp-1">{cat.name[locale]}</span>
+                  <span
+                    className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : "bg-[#F4F0E8] text-slate-500"
+                    }`}
+                  >
+                    {cat.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      <div className="h-px bg-[#EAE4D7]" />
+
+      {/* 2B. Specific Sub-Categories of PT Asia Pramulia Tbk (10 Official Sub-Categories) */}
+      <div>
+        <button
+          type="button"
+          onClick={() => setAspraMenuOpen((v) => !v)}
+          className="w-full flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-slate-500 hover:text-[#0F3460] mb-2 cursor-pointer"
+        >
+          <span className="flex items-center gap-1.5 min-w-0">
+            <Layers className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+            <span className="truncate">{copy.aspraCategoryHeading}</span>
+          </span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 shrink-0 transition-transform ${
+              aspraMenuOpen ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+
+        {aspraMenuOpen && (
+          <div className="space-y-1">
+            <button
+              type="button"
+              onClick={() => handleAspraCategoryChange("Semua")}
+              className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
+                activeCompany === "PT Asia Pramulia Tbk" &&
+                activeAspraCategory === "Semua"
+                  ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                  : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+              }`}
+            >
+              <span className="truncate">{copy.allAspraCategories}</span>
+              <span
+                className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                  activeCompany === "PT Asia Pramulia Tbk" &&
+                  activeAspraCategory === "Semua"
+                    ? "bg-white/20 text-white"
+                    : "bg-[#F4F0E8] text-slate-500"
+                }`}
+              >
+                {aspraBaseCount}
+              </span>
+            </button>
+
+            {ASPRA_CATEGORIES.map((cat) => {
+              const active = activeAspraCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => handleAspraCategoryChange(cat.id)}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
+                    active
+                      ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                      : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+                  }`}
+                >
+                  <span className="line-clamp-1">{cat.name[locale]}</span>
+                  <span
+                    className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : "bg-[#F4F0E8] text-slate-500"
+                    }`}
+                  >
+                    {cat.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <div className="h-px bg-[#EAE4D7]" />
@@ -1247,6 +1454,11 @@ export function ProductsPageView() {
                   {activeApCategoryMeta.name[locale]}
                 </span>
               )}
+              {activeAspraCategory !== "Semua" && activeAspraCategoryMeta && (
+                <span className="px-2 py-0.5 rounded-md bg-[#2563EB] text-white font-medium">
+                  {activeAspraCategoryMeta.name[locale]}
+                </span>
+              )}
               {activeCategory !== "Semua" && activeCategoryMeta && (
                 <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB] font-medium">
                   {activeCategoryMeta.label}
@@ -1305,129 +1517,151 @@ export function ProductsPageView() {
             </div>
           ) : (
             <div className="space-y-10">
-              {companySections.map(({ group, items, subGroups }) => (
-                <section key={group.key} className="space-y-4">
-                  {/* Architectural Company Sub-Category Section Header */}
-                  <div className="rounded-2xl bg-white border border-[#EAE4D7] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-[0_2px_12px_rgba(15,52,96,0.03)]">
-                    <div className="space-y-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="font-serif text-xl sm:text-2xl text-[#0F3460] leading-tight">
-                          {group.key}
-                        </h2>
-                        <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB]">
-                          {items.length} {copy.productsUnit}
-                        </span>
+              {companySections.map(({ group, items, subType, subGroups }) => {
+                const subCategoriesList: SubCategoryOption[] | null =
+                  subType === "ap"
+                    ? (ASIA_PLASTIK_CATEGORIES as SubCategoryOption[])
+                    : subType === "aspra"
+                      ? (ASPRA_CATEGORIES as SubCategoryOption[])
+                      : null;
+                const activeSubId =
+                  subType === "ap" ? activeApCategory : activeAspraCategory;
+                const allSubLabel =
+                  subType === "ap"
+                    ? copy.allApCategories
+                    : copy.allAspraCategories;
+                const onSelectSub = (id: string) => {
+                  if (subType === "ap") {
+                    handleApCategoryChange(id as ApCategoryFilter);
+                  } else {
+                    handleAspraCategoryChange(id as AspraCategoryFilter);
+                  }
+                };
+
+                return (
+                  <section key={group.key} className="space-y-4">
+                    {/* Architectural Company Sub-Category Section Header */}
+                    <div className="rounded-2xl bg-white border border-[#EAE4D7] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-[0_2px_12px_rgba(15,52,96,0.03)]">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h2 className="font-serif text-xl sm:text-2xl text-[#0F3460] leading-tight">
+                            {group.key}
+                          </h2>
+                          <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB]">
+                            {items.length} {copy.productsUnit}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed">
+                          {group.tagline[locale]}
+                        </p>
+                        <div className="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+                          <MapPin className="h-3 w-3 shrink-0" />
+                          <span>{group.location}</span>
+                        </div>
                       </div>
-                      <p className="text-xs text-slate-600 leading-relaxed">
-                        {group.tagline[locale]}
-                      </p>
-                      <div className="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
-                        <MapPin className="h-3 w-3 shrink-0" />
-                        <span>{group.location}</span>
+
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <a
+                          href={group.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE6F2] bg-[#FBF9F5] hover:bg-[#EFF6FF] hover:border-[#93C5FD] text-[#0F3460] px-3 py-1.5 text-[11px] font-semibold transition"
+                        >
+                          <Globe className="h-3.5 w-3.5 text-[#2563EB]" />
+                          <span>{group.websiteLabel}</span>
+                          <ExternalLink className="h-3 w-3 text-slate-400" />
+                        </a>
+
+                        {activeCompany === "Semua" ? (
+                          <button
+                            type="button"
+                            onClick={() => handleCompanyChange(group.key)}
+                            className="inline-flex items-center gap-1 rounded-xl bg-[#0F3460] hover:bg-[#2563EB] text-white px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer"
+                          >
+                            <span>{copy.focusCompanyBtn}</span>
+                            <ArrowRight className="h-3 w-3" />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleCompanyChange("Semua")}
+                            className="inline-flex items-center gap-1 rounded-xl border border-[#EAE4D7] bg-white hover:bg-[#FBF9F5] text-slate-600 px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer"
+                          >
+                            <span>{copy.showAllCompaniesBtn}</span>
+                          </button>
+                        )}
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      <a
-                        href={group.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE6F2] bg-[#FBF9F5] hover:bg-[#EFF6FF] hover:border-[#93C5FD] text-[#0F3460] px-3 py-1.5 text-[11px] font-semibold transition"
-                      >
-                        <Globe className="h-3.5 w-3.5 text-[#2563EB]" />
-                        <span>{group.websiteLabel}</span>
-                        <ExternalLink className="h-3 w-3 text-slate-400" />
-                      </a>
+                    {/* For CV Asia & PT Asia Plastik (15) and PT Asia Pramulia Tbk (10): Quick Sub-Category Strip + Grouped Sections */}
+                    {subGroups && subCategoriesList ? (
+                      <div className="space-y-7">
+                        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                          <button
+                            type="button"
+                            onClick={() => onSelectSub("Semua")}
+                            className={`px-3 py-1.5 rounded-lg text-[11px] whitespace-nowrap border transition cursor-pointer ${
+                              activeSubId === "Semua"
+                                ? "bg-[#0F3460] text-white border-[#0F3460] font-semibold"
+                                : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
+                            }`}
+                          >
+                            {allSubLabel}
+                          </button>
+                          {subCategoriesList.map((cat) => {
+                            const active = activeSubId === cat.id;
+                            return (
+                              <button
+                                key={cat.id}
+                                type="button"
+                                onClick={() => onSelectSub(cat.id)}
+                                className={`px-3 py-1.5 rounded-lg text-[11px] whitespace-nowrap border transition cursor-pointer ${
+                                  active
+                                    ? "bg-[#2563EB] text-white border-[#2563EB] font-semibold shadow-xs"
+                                    : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
+                                }`}
+                              >
+                                {cat.name[locale]} ({cat.count})
+                              </button>
+                            );
+                          })}
+                        </div>
 
-                      {activeCompany === "Semua" ? (
-                        <button
-                          type="button"
-                          onClick={() => handleCompanyChange(group.key)}
-                          className="inline-flex items-center gap-1 rounded-xl bg-[#0F3460] hover:bg-[#2563EB] text-white px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer"
-                        >
-                          <span>{copy.focusCompanyBtn}</span>
-                          <ArrowRight className="h-3 w-3" />
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => handleCompanyChange("Semua")}
-                          className="inline-flex items-center gap-1 rounded-xl border border-[#EAE4D7] bg-white hover:bg-[#FBF9F5] text-slate-600 px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer"
-                        >
-                          <span>{copy.showAllCompaniesBtn}</span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* For CV Asia & PT Asia Plastik: Quick 15-Category Filter Strip + Categorized Sub-Sections */}
-                  {subGroups ? (
-                    <div className="space-y-7">
-                      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                        <button
-                          type="button"
-                          onClick={() => handleApCategoryChange("Semua")}
-                          className={`px-3 py-1.5 rounded-lg text-[11px] whitespace-nowrap border transition cursor-pointer ${
-                            activeApCategory === "Semua"
-                              ? "bg-[#0F3460] text-white border-[#0F3460] font-semibold"
-                              : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
-                          }`}
-                        >
-                          {copy.allApCategories}
-                        </button>
-                        {ASIA_PLASTIK_CATEGORIES.map((cat) => {
-                          const active = activeApCategory === cat.id;
-                          return (
-                            <button
-                              key={cat.id}
-                              type="button"
-                              onClick={() => handleApCategoryChange(cat.id)}
-                              className={`px-3 py-1.5 rounded-lg text-[11px] whitespace-nowrap border transition cursor-pointer ${
-                                active
-                                  ? "bg-[#2563EB] text-white border-[#2563EB] font-semibold shadow-xs"
-                                  : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
-                              }`}
-                            >
-                              {cat.name[locale]} ({cat.count})
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {subGroups.map(({ cat, items: catItems }) => (
-                        <div key={cat.id} className="space-y-3.5">
-                          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-[#EAE4D7]">
-                            <div className="space-y-0.5">
-                              <div className="flex items-center gap-2">
-                                <h3 className="font-serif text-lg sm:text-xl text-[#0F3460]">
-                                  {cat.name[locale]}
-                                </h3>
-                                <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB]">
-                                  {catItems.length} {copy.productsUnit}
-                                </span>
+                        {subGroups.map(({ cat, items: catItems }) => (
+                          <div key={cat.id} className="space-y-3.5">
+                            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-[#EAE4D7]">
+                              <div className="space-y-0.5">
+                                <div className="flex items-center gap-2">
+                                  <h3 className="font-serif text-lg sm:text-xl text-[#0F3460]">
+                                    {cat.name[locale]}
+                                  </h3>
+                                  <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB]">
+                                    {catItems.length} {copy.productsUnit}
+                                  </span>
+                                </div>
+                                {cat.subtitle[locale] && (
+                                  <p className="text-xs text-slate-500">
+                                    {cat.subtitle[locale]}
+                                  </p>
+                                )}
                               </div>
-                              {cat.subtitle[locale] && (
-                                <p className="text-xs text-slate-500">
-                                  {cat.subtitle[locale]}
-                                </p>
-                              )}
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                              {catItems.map((prod) => renderProductCard(prod))}
                             </div>
                           </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-                            {catItems.map((prod) => renderProductCard(prod))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    /* 3-Column Variant A Studio Cards */
-                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-                      {items.map((prod) => renderProductCard(prod))}
-                    </div>
-                  )}
-                </section>
-              ))}
+                        ))}
+                      </div>
+                    ) : (
+                      /* 3-Column Variant A Studio Cards */
+                      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                        {items.map((prod) => renderProductCard(prod))}
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
             </div>
           )}
         </div>

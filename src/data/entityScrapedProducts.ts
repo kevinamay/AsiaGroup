@@ -50,9 +50,9 @@ export const PRODUCT_COMPANY_GROUPS: ProductCompanyGroupMeta[] = [
     rfqDivision: "Plastic Manufacture",
     aliases: ["PT Asia Pramulia Tbk", "ASPRA", "Asia Pramulia"],
     tagline: {
-      id: "Produsen kemasan plastik Tbk (Stretch Blow & Injection) — Horeka, kaleng PET, toples bumbu, minyak, kosmetik, cat & tutup.",
-      en: "Publicly listed packaging manufacturer — Horeca bottles, PET cans, spice jars, oil & cosmetic bottles, paint pails & closures.",
-      zh: "上市塑料包装制造企业——餐饮饮料瓶、PET 易拉罐、调味罐、食用油与美妆瓶、涂料桶及瓶盖。",
+      id: "10 sub-kategori lengkap (180 SKU) — Kemasan Horeka, Minyak, Perawatan Pribadi, Kimia & Pelumas, Kaleng PET, Makanan/Biskuit, Galon AMDK, Cat, Tutup & Lainnya.",
+      en: "Complete 10 sub-categories (180 SKUs) — Horeca, Cooking Oil, Personal Care, Chemical/Lubricants, PET Cans, Food/Biscuit Jars, AMDK Gallons, Paint Pails, Closures & More.",
+      zh: "完整的 10 大产品子类（180 款 SKU）——餐饮包装、食用油瓶、个护医药、化工润滑油、PET 易拉罐、食品饼干罐、AMDK 饮用水桶、涂料桶及瓶盖配件。",
     },
   },
   {
@@ -137,90 +137,6 @@ export const SCRAPED_ENTITY_PRODUCTS: (GalleryProductItem & {
   category: GalleryProductCategory;
   companyKey: ProductCompanyKey;
 })[] = [
-  // =========================================================================
-  // 2. PT ASIA PRAMULIA TBK (asiapramulia.com) — 6 tambahan kategori resmi
-  // =========================================================================
-  {
-    id: "aspra-botol-minyak-abadi",
-    name: "Botol Minyak Goreng PET (Abadi 1L & Ceria 2L)",
-    category: "Kemasan Minuman & F&B",
-    material: "PET",
-    entity: "PT Asia Pramulia Tbk",
-    companyKey: "PT Asia Pramulia Tbk",
-    description:
-      "Seri botol minyak goreng PET food-contact (250 ml hingga 5 L: Abadi, Aloha, Bintang, Ceria) yang dipercaya merek minyak nasional.",
-    image: "/images/produk-entitas/asiapramulia/botol-minyak-abadi-1l.webp",
-    imageFit: "contain",
-    sourceUrl: "https://asiapramulia.com/id/product-category/botol-minyak/",
-  },
-  {
-    id: "aspra-body-lotion-farmasi",
-    name: "Botol Body Lotion, Spray & Kapsul Farmasi",
-    category: "Industri, Kimia & Logistik",
-    material: "PET",
-    entity: "PT Asia Pramulia Tbk",
-    companyKey: "PT Asia Pramulia Tbk",
-    description:
-      "Kemasan perawatan pribadi dan farmasi (body lotion 250 ml, spray 250 ml, botol kapsul & vitamin 140–280 ml) berbahan PET jernih & amber.",
-    image: "/images/produk-entitas/asiapramulia/botol-body-lotion-250ml.webp",
-    imageFit: "contain",
-    sourceUrl:
-      "https://asiapramulia.com/id/product-category/cosmetic-and-pharmacy-packaging/",
-  },
-  {
-    id: "aspra-deterjen-kimia",
-    name: "Botol Deterjen, Cairan Kimia & Pelumas 1L–5L",
-    category: "Industri, Kimia & Logistik",
-    material: "HDPE",
-    entity: "PT Asia Pramulia Tbk",
-    companyKey: "PT Asia Pramulia Tbk",
-    description:
-      "Botol dan jerigen HDPE tahan surfaktan & bahan kimia (deterjen 1 L, cairan pembersih, pupuk, hingga jerigen 16,5 L) bergagang ergonomis.",
-    image: "/images/produk-entitas/asiapramulia/botol-deterjen-kimia.webp",
-    imageFit: "contain",
-    sourceUrl:
-      "https://asiapramulia.com/id/product-category/chemical-and-lubricant-packaging/",
-  },
-  {
-    id: "aspra-pail-cat-25kg",
-    name: "Pail & Galon Cat PP (2,5 kg – 25 kg)",
-    category: "Industri, Kimia & Logistik",
-    material: "PP",
-    entity: "PT Asia Pramulia Tbk",
-    companyKey: "PT Asia Pramulia Tbk",
-    description:
-      "Rangkaian galon, kaleng, dan ember cat PP ukuran 0,75 kg hingga 25 kg bertutup rapat kedap udara dengan opsi cetak label custom.",
-    image: "/images/produk-entitas/asiapramulia/pail-cat-25kg.webp",
-    imageFit: "contain",
-    sourceUrl: "https://asiapramulia.com/id/product-category/pail/",
-  },
-  {
-    id: "aspra-tutup-fliptop",
-    name: "Tutup Botol & Toples (Fliptop, Centel & Langgeng)",
-    category: "Toples & Kemasan Makanan",
-    material: "PP / PET",
-    entity: "PT Asia Pramulia Tbk",
-    companyKey: "PT Asia Pramulia Tbk",
-    description:
-      "Beragam penutup presisi (tutup fliptop polos, tutup centel, tutup berry PET, tutup langgeng PP/PET, dan long neck) bersegel aman.",
-    image: "/images/produk-entitas/asiapramulia/tutup-fliptop-pet.webp",
-    imageFit: "contain",
-    sourceUrl: "https://asiapramulia.com/id/product-category/cap/",
-  },
-  {
-    id: "aspra-egg-tray-thinwall",
-    name: "Egg Tray Plastik & Thin Wall Food Container 750 ml",
-    category: "Toples & Kemasan Makanan",
-    material: "PP",
-    entity: "PT Asia Pramulia Tbk",
-    companyKey: "PT Asia Pramulia Tbk",
-    description:
-      "Perlengkapan kemasan pangan & agribisnis mencakup egg tray tahan pecah yang dapat dicuci ulang, thin wall 750 ml, dan tutup EOE aluminium.",
-    image: "/images/produk-entitas/asiapramulia/egg-tray-thinwall.webp",
-    imageFit: "contain",
-    sourceUrl: "https://asiapramulia.com/id/product-category/lain-lain/",
-  },
-
   // =========================================================================
   // 3. PT BIOPLAST UNGGUL (bioplast.co.id) — 6 tambahan kategori resmi
   // =========================================================================
