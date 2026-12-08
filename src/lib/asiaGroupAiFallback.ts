@@ -236,7 +236,7 @@ export function generateGroundedFallbackReply(
 
   // 3. Specific Product / Material Search
   const matchingProducts = data.galleryProducts.filter((p) => {
-    const searchable = `${p.name} ${p.description} ${p.material} ${p.categoryLabel} ${p.entity}`.toLowerCase();
+    const searchable = `${p.name} ${p.subCategoryLabel ?? ""} ${p.description} ${p.material} ${p.dimensions ?? ""} ${p.categoryLabel} ${p.entity}`.toLowerCase();
     const tokens = q.split(/\s+/).filter((w) => w.length >= 2);
     return tokens.some(
       (token) =>

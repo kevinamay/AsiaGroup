@@ -9,6 +9,7 @@ import {
   TimelineMilestone,
 } from "@/data/asiaGroupData";
 import { Locale } from "./LanguageContext";
+import { ASIA_PLASTIK_PRODUCT_TRANSLATIONS } from "@/data/asiaPlastikProducts";
 
 type TimelineCategory = TimelineMilestone["category"];
 type SubsidiaryCategory = Subsidiary["category"];
@@ -54,6 +55,9 @@ interface CertificationOverlay {
 interface GalleryProductOverlay {
   name: string;
   description: string;
+  subCategoryLabel?: string;
+  dimensions?: string;
+  weight?: string;
 }
 
 interface LocaleDataPack {
@@ -536,11 +540,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       },
     },
     galleryProducts: {
-      "gal-galon-pet": {
-        name: "PET Mineral Water Gallon",
-        description:
-          "Food-grade refillable mineral water gallon in crystal-clear PET backed by the new 2024 Gunung Gangsir facility.",
-      },
+      ...ASIA_PLASTIK_PRODUCT_TRANSLATIONS.en,
       "gal-pet-can-peach": {
         name: "PET Juice & Fresh Beverage Can 350 ml",
         description:
@@ -1115,11 +1115,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       },
     },
     galleryProducts: {
-      "gal-galon-pet": {
-        name: "PET 矿泉水大桶",
-        description:
-          "由 2024 年投产的 Gunung Gangsir 新工厂支持生产，高透明食品级可循环装 PET 饮用水大桶。",
-      },
+      ...ASIA_PLASTIK_PRODUCT_TRANSLATIONS.zh,
       "gal-pet-can-peach": {
         name: "350ml 透明 PET 果汁易拉罐",
         description:
@@ -1361,6 +1357,9 @@ export function getLocalizedAsiaGroupData(locale: Locale) {
           ...prod,
           name: overlay?.name ?? prod.name,
           description: overlay?.description ?? prod.description,
+          subCategoryLabel: overlay?.subCategoryLabel ?? prod.subCategoryLabel,
+          dimensions: overlay?.dimensions ?? prod.dimensions,
+          weight: overlay?.weight ?? prod.weight,
           categoryLabel: pack.galleryCategories[prod.category] ?? prod.category,
         };
       }

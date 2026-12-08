@@ -36,9 +36,9 @@ export const PRODUCT_COMPANY_GROUPS: ProductCompanyGroupMeta[] = [
     rfqDivision: "Plastic Manufacture",
     aliases: ["CV Asia", "PT Asia Plastik", "Asia Plastik"],
     tagline: {
-      id: "Spesialis Injection & Blow Molding — palet, jerigen, box lipat, botol PET/HDPE, keselamatan jalan, dan perikanan.",
-      en: "Injection & Blow Molding specialist — industrial pallets, jerrycans, folding boxes, PET/HDPE bottles, road safety & fisheries.",
-      zh: "注塑与吹塑专家——工业托盘、化工桶、折叠周转箱、PET/HDPE 瓶、道路安全及渔业塑料制品。",
+      id: "15 kategori manufaktur lengkap (81 SKU) — Pallet, Keranjang, Box Lipat, Lalu Lintas, Botol PET/HDPE, Kosmetik, Minyak Goreng, Jerigen, Pail, hingga Perikanan.",
+      en: "Complete 15 manufacturing categories (81 SKUs) — Pallets, Crates, Foldable Boxes, Road Safety, PET/HDPE Bottles, Cosmetics, Cooking Oil, Jerrycans, Pails & Marine.",
+      zh: "完整的 15 大注塑与吹塑品类（81 款产品）——托盘、周转筐、折叠箱、交通隔离、PET/HDPE 瓶、化妆品、食用油、化工桶、涂料圆桶及水产养殖。",
     },
   },
   {
@@ -137,101 +137,6 @@ export const SCRAPED_ENTITY_PRODUCTS: (GalleryProductItem & {
   category: GalleryProductCategory;
   companyKey: ProductCompanyKey;
 })[] = [
-  // =========================================================================
-  // 1. CV ASIA & PT ASIA PLASTIK (asiaplastik.com) — 7 tambahan kategori resmi
-  // =========================================================================
-  {
-    id: "ap-box-lipat",
-    name: "Box Lipat Industri (Folding Box)",
-    category: "Industri, Kimia & Logistik",
-    material: "PP / HDPE",
-    entity: "CV Asia & PT Asia Plastik",
-    companyKey: "CV Asia & PT Asia Plastik",
-    description:
-      "Kontainer box lipat kokoh yang hemat ruang penyimpanan saat kosong untuk logistik gudang, distribusi ritel, dan manufaktur.",
-    image: "/images/produk-entitas/asiaplastik/box-lipat.webp",
-    imageFit: "cover",
-    sourceUrl: "https://asiaplastik.com/products/3/Folding%20Box",
-  },
-  {
-    id: "ap-keranjang-t25",
-    name: "Keranjang Industri T-25",
-    category: "Industri, Kimia & Logistik",
-    material: "HDPE / PP",
-    entity: "CV Asia & PT Asia Plastik",
-    companyKey: "CV Asia & PT Asia Plastik",
-    description:
-      "Keranjang plastik berventilasi seri T-25 tahan beban dan mudah ditumpuk untuk rantai pasok pabrik, pertanian, dan logistik.",
-    image: "/images/produk-entitas/asiaplastik/keranjang-industri-t25.webp",
-    imageFit: "cover",
-    sourceUrl: "https://asiaplastik.com/products/2/Industrial%20Basket",
-  },
-  {
-    id: "ap-botol-pupuk-pet",
-    name: "Botol Pupuk PET 250 cc (With Lining)",
-    category: "Industri, Kimia & Logistik",
-    material: "PET",
-    entity: "CV Asia & PT Asia Plastik",
-    companyKey: "CV Asia & PT Asia Plastik",
-    description:
-      "Botol agrokimia dan pupuk cair berbahan PET tebal dengan tutup berlapis seal anti-bocor untuk nutrisi tanaman dan pestisida.",
-    image: "/images/produk-entitas/asiaplastik/botol-pupuk-pet.webp",
-    imageFit: "cover",
-    sourceUrl: "https://asiaplastik.com/products/5/PET%20Fertilizer%20Bottles",
-  },
-  {
-    id: "ap-kemasan-kosmetik",
-    name: "Botol Kemasan Kosmetik & Foaming Pump",
-    category: "Industri, Kimia & Logistik",
-    material: "PET",
-    entity: "CV Asia & PT Asia Plastik",
-    companyKey: "CV Asia & PT Asia Plastik",
-    description:
-      "Botol PET jernih presisi tinggi dengan foaming pump dan tutup kosmetik untuk produk perawatan kulit, facial wash, dan personal care.",
-    image: "/images/produk-entitas/asiaplastik/kemasan-kosmetik-pet.webp",
-    imageFit: "cover",
-    sourceUrl: "https://asiaplastik.com/products/12/Cosmetic",
-  },
-  {
-    id: "ap-jerigen-oli",
-    name: "Jerigen Oli Pelumas 4L & 4,5L",
-    category: "Industri, Kimia & Logistik",
-    material: "HDPE",
-    entity: "CV Asia & PT Asia Plastik",
-    companyKey: "CV Asia & PT Asia Plastik",
-    description:
-      "Jerigen HDPE otomotif berdinding tebal tahan pelumas dan oli mesin (tersedia 4L, 4,5L, dan 5L) dengan gagang ergonomis.",
-    image: "/images/produk-entitas/asiaplastik/jerigen-oli-4-5l.webp",
-    imageFit: "cover",
-    sourceUrl: "https://asiaplastik.com/products/17/Oil%20Jerry%20Cans",
-  },
-  {
-    id: "ap-jerigen-lipat",
-    name: "Jerigen Lipat (Folding Jerry Can 5L)",
-    category: "Industri, Kimia & Logistik",
-    material: "HDPE / LDPE",
-    entity: "CV Asia & PT Asia Plastik",
-    companyKey: "CV Asia & PT Asia Plastik",
-    description:
-      "Jerigen fleksibel yang dapat dilipat rapat saat kosong untuk efisiensi ongkos kirim cairan industri, air bersih, maupun bahan baku.",
-    image: "/images/produk-entitas/asiaplastik/jerigen-lipat-5l.webp",
-    imageFit: "cover",
-    sourceUrl: "https://asiaplastik.com/products/18/Folding%20Jerry%20Cans",
-  },
-  {
-    id: "ap-float-ball-perikanan",
-    name: "Float Ball & Keranjang Perikanan Kelautan",
-    category: "Infrastruktur & Keselamatan Jalan",
-    material: "HDPE",
-    entity: "CV Asia & PT Asia Plastik",
-    companyKey: "CV Asia & PT Asia Plastik",
-    description:
-      "Pelampung bola HDPE tahan air laut & UV (30 cm, 36 cm, 40 cm), clam basket, serta kontainer budidaya kepiting soka.",
-    image: "/images/produk-entitas/asiaplastik/float-ball-perikanan.webp",
-    imageFit: "cover",
-    sourceUrl: "https://asiaplastik.com/products/21/Fisheries%20and%20Maritime",
-  },
-
   // =========================================================================
   // 2. PT ASIA PRAMULIA TBK (asiapramulia.com) — 6 tambahan kategori resmi
   // =========================================================================

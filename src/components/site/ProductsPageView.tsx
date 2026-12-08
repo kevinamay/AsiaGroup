@@ -29,6 +29,10 @@ import {
   GalleryProductItem,
 } from "@/data/asiaGroupData";
 import {
+  ASIA_PLASTIK_CATEGORIES,
+  type AsiaPlastikCategoryId,
+} from "@/data/asiaPlastikProducts";
+import {
   PRODUCT_COMPANY_GROUPS,
   type ProductCompanyKey,
   resolveProductCompanyKey,
@@ -42,6 +46,7 @@ import { SiteFooter } from "./SiteFooter";
 
 type CategoryFilter = "Semua" | GalleryProductCategory;
 type CompanyFilter = "Semua" | ProductCompanyKey;
+type ApCategoryFilter = "Semua" | AsiaPlastikCategoryId;
 
 const MATERIAL_FILTERS = [
   "Semua",
@@ -62,6 +67,8 @@ interface StudioLocaleCopy {
   statCategories: string;
   companyHeading: string;
   allCompanies: string;
+  apCategoryHeading: string;
+  allApCategories: string;
   categoryHeading: string;
   materialHeading: string;
   machineLabel: string;
@@ -83,6 +90,9 @@ interface StudioLocaleCopy {
   specResinType: string;
   specResinApp: string;
   specResinStock: string;
+  specDimensions: string;
+  specWeight: string;
+  specStaticLoad: string;
   standardsHeading: string;
   itemLabel: string;
   focusCompanyBtn: string;
@@ -115,6 +125,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     statCategories: "Kategori",
     companyHeading: "Sub-Kategori Perusahaan",
     allCompanies: "Semua Perusahaan",
+    apCategoryHeading: "Kategori Produk · Asia Plastik",
+    allApCategories: "Semua (81)",
     categoryHeading: "Kategori Produk",
     materialHeading: "Material / Tipe",
     machineLabel: "Mesin",
@@ -138,6 +150,9 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     specResinApp: "Aplikasi Mesin",
     specResinStock: "Gudang & Keaslian",
     standardsHeading: "Standar & Keunggulan Relevan",
+    specDimensions: "Dimensi",
+    specWeight: "Berat",
+    specStaticLoad: "Beban Statis",
     itemLabel: "Item",
     focusCompanyBtn: "Fokus Entitas",
     showAllCompaniesBtn: "Semua Perusahaan",
@@ -190,6 +205,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     statCategories: "Categories",
     companyHeading: "Company Sub-Categories",
     allCompanies: "All Companies",
+    apCategoryHeading: "Asia Plastik Categories",
+    allApCategories: "All (81)",
     categoryHeading: "Product Categories",
     materialHeading: "Material / Type",
     machineLabel: "Machinery",
@@ -213,6 +230,9 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     specResinApp: "Machine Applications",
     specResinStock: "Warehouses & Purity",
     standardsHeading: "Relevant Standards & Highlights",
+    specDimensions: "Dimensions",
+    specWeight: "Weight",
+    specStaticLoad: "Static Load",
     itemLabel: "Item",
     focusCompanyBtn: "Focus Company",
     showAllCompaniesBtn: "All Companies",
@@ -265,6 +285,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     statCategories: "产品分类",
     companyHeading: "按企业子分类筛选",
     allCompanies: "全部企业",
+    apCategoryHeading: "Asia Plastik 产品分类 (15)",
+    allApCategories: "全部 (81)",
     categoryHeading: "产品分类",
     materialHeading: "材质 / 类型",
     machineLabel: "机械设备",
@@ -288,6 +310,9 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     specResinApp: "适用加工工艺",
     specResinStock: "仓储与纯度",
     standardsHeading: "相关标准与优势",
+    specDimensions: "规格尺寸",
+    specWeight: "产品重量",
+    specStaticLoad: "静载承重",
     itemLabel: "第",
     focusCompanyBtn: "仅看该企业",
     showAllCompaniesBtn: "全部企业",
@@ -410,14 +435,25 @@ function getProductMeta(
   const isFood =
     item.category === "Kemasan Minuman & F&B" ||
     item.category === "Toples & Kemasan Makanan" ||
-    item.id === "gal-jerigen-minyak";
+    item.subCategoryId === "botol-minyak-goreng" ||
+    item.id === "ap-56-jerigen-lipat-5-liter" ||
+    item.id === "ap-28-galon-pet-19-liter" ||
+    item.id === "ap-29-galon-pet-15-liter-with-handle" ||
+    item.id === "ap-30-galon-pet-kotak-5-liter-with-handle" ||
+    item.id === "ap-31-botol-pet-minuman-bulat-350-ml-500-ml" ||
+    item.id === "ap-33-botol-pet-air-zam-zam-250-ml" ||
+    item.id === "ap-34-toples-pet-bumbu-200-ml-dengan-flip-top-shaker";
 
   const matUpper = item.material.toUpperCase();
   const processLabel =
-    item.id === "gal-palet-plastik" ||
+    item.subCategoryId === "pallet-industri" ||
+    item.subCategoryId === "keranjang-industri" ||
+    item.subCategoryId === "box-lipat" ||
+    item.subCategoryId === "kaleng-pail-plastik" ||
+    item.id === "ap-79-container-soft-shelled-crab" ||
+    item.id === "ap-80-clam-basket-type-01" ||
+    item.id === "ap-81-clam-basket-type-02" ||
     item.id === "gal-keranjang-industri" ||
-    item.id === "ap-box-lipat" ||
-    item.id === "ap-keranjang-t25" ||
     item.id === "bio-keranjang-ayam-pp" ||
     item.id === "bio-wadah-makanan-3cpt" ||
     item.id === "aspra-egg-tray-thinwall" ||
@@ -465,10 +501,21 @@ export function ProductsPageView() {
 
   const initialMaterial = searchParams.get("material");
   const initialEntity = searchParams.get("entitas");
+  const initialApCat = searchParams.get("apCat");
   const resolvedInitialCompany = resolveProductCompanyKey(initialEntity);
+  const validInitialApCat =
+    initialApCat &&
+    ASIA_PLASTIK_CATEGORIES.some((c) => c.id === initialApCat)
+      ? (initialApCat as AsiaPlastikCategoryId)
+      : null;
 
   const [activeCompany, setActiveCompany] = useState<CompanyFilter>(
-    resolvedInitialCompany ?? "Semua"
+    validInitialApCat
+      ? "CV Asia & PT Asia Plastik"
+      : (resolvedInitialCompany ?? "Semua")
+  );
+  const [activeApCategory, setActiveApCategory] = useState<ApCategoryFilter>(
+    validInitialApCat ?? "Semua"
   );
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("Semua");
   const [activeMaterial, setActiveMaterial] = useState<string>(
@@ -484,7 +531,11 @@ export function ProductsPageView() {
   const [rfqIds, setRfqIds] = useState<string[]>([]);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
-  const syncUrlParams = (nextMaterial: string, nextCompany: CompanyFilter) => {
+  const syncUrlParams = (
+    nextMaterial: string,
+    nextCompany: CompanyFilter,
+    nextApCat: ApCategoryFilter = activeApCategory
+  ) => {
     const params = new URLSearchParams(searchParams.toString());
     if (nextMaterial === "Semua") params.delete("material");
     else params.set("material", nextMaterial);
@@ -492,22 +543,40 @@ export function ProductsPageView() {
     if (nextCompany === "Semua") params.delete("entitas");
     else params.set("entitas", nextCompany);
 
+    if (nextApCat === "Semua") params.delete("apCat");
+    else params.set("apCat", nextApCat);
+
     const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
 
   const handleMaterialChange = (material: string) => {
     setActiveMaterial(material);
-    syncUrlParams(material, activeCompany);
+    syncUrlParams(material, activeCompany, activeApCategory);
   };
 
   const handleCompanyChange = (company: CompanyFilter) => {
+    const nextAp =
+      company === "CV Asia & PT Asia Plastik" ? activeApCategory : "Semua";
     setActiveCompany(company);
-    syncUrlParams(activeMaterial, company);
+    setActiveApCategory(nextAp);
+    syncUrlParams(activeMaterial, company, nextAp);
+  };
+
+  const handleApCategoryChange = (apCat: ApCategoryFilter) => {
+    const nextCompany: CompanyFilter =
+      apCat === "Semua" ? activeCompany : "CV Asia & PT Asia Plastik";
+    setActiveApCategory(apCat);
+    setActiveCompany(nextCompany);
+    if (apCat !== "Semua") {
+      setActiveCategory("Semua");
+    }
+    syncUrlParams(activeMaterial, nextCompany, apCat);
   };
 
   const handleResetFilters = () => {
     setActiveCompany("Semua");
+    setActiveApCategory("Semua");
     setActiveCategory("Semua");
     setActiveMaterial("Semua");
     setQuery("");
@@ -544,6 +613,14 @@ export function ProductsPageView() {
       if (activeCompany !== "Semua" && ck !== activeCompany) {
         return false;
       }
+      if (activeApCategory !== "Semua") {
+        if (
+          ck !== "CV Asia & PT Asia Plastik" ||
+          p.subCategoryId !== activeApCategory
+        ) {
+          return false;
+        }
+      }
       if (activeCategory !== "Semua" && p.category !== activeCategory) {
         return false;
       }
@@ -565,6 +642,8 @@ export function ProductsPageView() {
           p.material.toLowerCase().includes(q) ||
           p.entity.toLowerCase().includes(q) ||
           ck.toLowerCase().includes(q) ||
+          (p.subCategoryLabel ?? "").toLowerCase().includes(q) ||
+          (p.dimensions ?? "").toLowerCase().includes(q) ||
           p.categoryLabel.toLowerCase().includes(q)
         );
       }
@@ -573,25 +652,50 @@ export function ProductsPageView() {
   }, [
     data.galleryProducts,
     activeCompany,
+    activeApCategory,
     activeCategory,
     activeMaterial,
     query,
   ]);
 
-  // Group filtered products into ordered Company Sub-Category Sections
+  // Group filtered products into ordered Company Sub-Category Sections (and ordered 15 categories for Asia Plastik)
   const companySections = useMemo(() => {
-    return PRODUCT_COMPANY_GROUPS.map((group) => ({
-      group,
-      items: filteredProducts.filter(
+    return PRODUCT_COMPANY_GROUPS.map((group) => {
+      const items = filteredProducts.filter(
         (p) => getProductCompanyKey(p) === group.key
-      ),
-    })).filter((sec) => sec.items.length > 0);
+      );
+      if (group.key === "CV Asia & PT Asia Plastik") {
+        const subGroups = ASIA_PLASTIK_CATEGORIES.map((cat) => ({
+          cat,
+          items: items.filter((p) => p.subCategoryId === cat.id),
+        })).filter((sg) => sg.items.length > 0);
+        const orderedItems = subGroups.flatMap((sg) => sg.items);
+        return {
+          group,
+          items: orderedItems,
+          subGroups,
+        };
+      }
+      return {
+        group,
+        items,
+        subGroups: null,
+      };
+    }).filter((sec) => sec.items.length > 0);
   }, [filteredProducts]);
 
   // Flatten ordered display list for smooth Prev/Next navigation inside drawer
   const orderedVisibleProducts = useMemo(
     () => companySections.flatMap((sec) => sec.items),
     [companySections]
+  );
+
+  const asiaPlastikBaseCount = useMemo(
+    () =>
+      data.galleryProducts.filter(
+        (p) => getProductCompanyKey(p) === "CV Asia & PT Asia Plastik"
+      ).length,
+    [data.galleryProducts]
   );
 
   const drawerIndex = drawerProductId
@@ -638,11 +742,16 @@ export function ProductsPageView() {
 
   const hasActiveFilters =
     activeCompany !== "Semua" ||
+    activeApCategory !== "Semua" ||
     activeCategory !== "Semua" ||
     activeMaterial !== "Semua" ||
     query.trim().length > 0;
 
   const activeCategoryMeta = t.categories.find((c) => c.key === activeCategory);
+  const activeApCategoryMeta =
+    activeApCategory !== "Semua"
+      ? ASIA_PLASTIK_CATEGORIES.find((c) => c.id === activeApCategory)
+      : null;
 
   const selectedRfqProducts = data.galleryProducts.filter((p) =>
     rfqIds.includes(p.id)
@@ -717,7 +826,68 @@ export function ProductsPageView() {
 
       <div className="h-px bg-[#EAE4D7]" />
 
-      {/* 2. Product Category Filter */}
+      {/* 2. Specific Categories of CV Asia & PT Asia Plastik (15 Official Categories) */}
+      <div>
+        <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5 flex items-center gap-1.5">
+          <Layers className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+          <span className="truncate">{copy.apCategoryHeading}</span>
+        </div>
+        <div className="space-y-1">
+          <button
+            type="button"
+            onClick={() => handleApCategoryChange("Semua")}
+            className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
+              activeCompany === "CV Asia & PT Asia Plastik" &&
+              activeApCategory === "Semua"
+                ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+            }`}
+          >
+            <span className="truncate">{copy.allApCategories}</span>
+            <span
+              className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                activeCompany === "CV Asia & PT Asia Plastik" &&
+                activeApCategory === "Semua"
+                  ? "bg-white/20 text-white"
+                  : "bg-[#F4F0E8] text-slate-500"
+              }`}
+            >
+              {asiaPlastikBaseCount}
+            </span>
+          </button>
+
+          {ASIA_PLASTIK_CATEGORIES.map((cat) => {
+            const active = activeApCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => handleApCategoryChange(cat.id)}
+                className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
+                  active
+                    ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                    : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+                }`}
+              >
+                <span className="line-clamp-1">{cat.name[locale]}</span>
+                <span
+                  className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                    active
+                      ? "bg-white/20 text-white"
+                      : "bg-[#F4F0E8] text-slate-500"
+                  }`}
+                >
+                  {cat.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="h-px bg-[#EAE4D7]" />
+
+      {/* 3. Broad Product Category Filter */}
       <div>
         <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5">
           {copy.categoryHeading}
@@ -814,6 +984,115 @@ export function ProductsPageView() {
       </div>
     </div>
   );
+
+  const renderProductCard = (
+    prod: GalleryProductItem & { categoryLabel: string }
+  ) => {
+    const meta = getProductMeta(
+      prod,
+      companySkuIndexMap[prod.id] ?? 0,
+      copy
+    );
+    const inRfq = rfqIds.includes(prod.id);
+    const isContain = prod.imageFit === "contain";
+
+    return (
+      <article
+        key={prod.id}
+        onClick={() => setDrawerProductId(prod.id)}
+        className="group rounded-2xl bg-white border border-[#EAE4D7] hover:border-[#93C5FD] hover:shadow-[0_12px_32px_rgba(15,52,96,0.08)] transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
+      >
+        <div>
+          <div
+            className={`relative aspect-[4/3] overflow-hidden border-b border-[#F0EAE0] flex items-center justify-center ${
+              isContain ? "bg-white p-3.5" : "bg-[#F5F2EB]"
+            }`}
+          >
+            <img
+              src={prod.image}
+              alt={prod.name}
+              loading="lazy"
+              className={
+                isContain
+                  ? "max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500"
+                  : "w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+              }
+            />
+            <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+              <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#0F3460]/90 text-white backdrop-blur-xs">
+                {meta.sku}
+              </span>
+              <span
+                className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border backdrop-blur-xs ${getMaterialBadgeStyle(
+                  prod.material
+                )}`}
+              >
+                {prod.material === "Mesin" ? copy.machineLabel : prod.material}
+              </span>
+            </div>
+          </div>
+
+          <div className="p-4 space-y-2">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#2563EB] truncate">
+              {prod.subCategoryLabel ?? prod.categoryLabel}
+            </div>
+            <h3 className="font-serif text-[17px] leading-snug text-[#0F3460] group-hover:text-[#2563EB] transition">
+              {prod.name}
+            </h3>
+            {(prod.dimensions || prod.weight) && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                {prod.dimensions && (
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-[#F5F2EB] text-[10px] font-mono text-slate-600 truncate max-w-full">
+                    {prod.dimensions}
+                  </span>
+                )}
+                {prod.weight && (
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[10px] font-mono text-[#0F3460] font-semibold">
+                    {prod.weight}
+                  </span>
+                )}
+              </div>
+            )}
+            <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+              {prod.description}
+            </p>
+          </div>
+        </div>
+
+        <div className="px-4 py-3 border-t border-[#F2ECE1] bg-[#FCFBF8] flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 truncate">
+            <Building2 className="h-3 w-3 text-slate-400 shrink-0" />
+            <span className="truncate">{prod.entity}</span>
+          </span>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleRfq(prod.id);
+            }}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer shrink-0 ${
+              inRfq
+                ? "bg-[#0F3460] text-white border-[#0F3460]"
+                : "bg-white text-[#0F3460] border-[#DCE6F2] hover:border-[#2563EB]"
+            }`}
+          >
+            {inRfq ? (
+              <>
+                <Check className="h-3 w-3" />
+                <span>RFQ</span>
+              </>
+            ) : (
+              <>
+                <Plus className="h-3 w-3" />
+                <span>RFQ</span>
+              </>
+            )}
+          </button>
+        </div>
+      </article>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-[#FBF9F5] text-[#0F3460] flex flex-col">
@@ -963,6 +1242,11 @@ export function ProductsPageView() {
                   {activeCompany}
                 </span>
               )}
+              {activeApCategory !== "Semua" && activeApCategoryMeta && (
+                <span className="px-2 py-0.5 rounded-md bg-[#2563EB] text-white font-medium">
+                  {activeApCategoryMeta.name[locale]}
+                </span>
+              )}
               {activeCategory !== "Semua" && activeCategoryMeta && (
                 <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB] font-medium">
                   {activeCategoryMeta.label}
@@ -1021,7 +1305,7 @@ export function ProductsPageView() {
             </div>
           ) : (
             <div className="space-y-10">
-              {companySections.map(({ group, items }) => (
+              {companySections.map(({ group, items, subGroups }) => (
                 <section key={group.key} className="space-y-4">
                   {/* Architectural Company Sub-Category Section Header */}
                   <div className="rounded-2xl bg-white border border-[#EAE4D7] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-[0_2px_12px_rgba(15,52,96,0.03)]">
@@ -1076,103 +1360,72 @@ export function ProductsPageView() {
                     </div>
                   </div>
 
-                  {/* 3-Column Variant A Studio Cards */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-                    {items.map((prod) => {
-                      const meta = getProductMeta(
-                        prod,
-                        companySkuIndexMap[prod.id] ?? 0,
-                        copy
-                      );
-                      const inRfq = rfqIds.includes(prod.id);
-                      const isContain = prod.imageFit === "contain";
-
-                      return (
-                        <article
-                          key={prod.id}
-                          onClick={() => setDrawerProductId(prod.id)}
-                          className="group rounded-2xl bg-white border border-[#EAE4D7] hover:border-[#93C5FD] hover:shadow-[0_12px_32px_rgba(15,52,96,0.08)] transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
+                  {/* For CV Asia & PT Asia Plastik: Quick 15-Category Filter Strip + Categorized Sub-Sections */}
+                  {subGroups ? (
+                    <div className="space-y-7">
+                      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                        <button
+                          type="button"
+                          onClick={() => handleApCategoryChange("Semua")}
+                          className={`px-3 py-1.5 rounded-lg text-[11px] whitespace-nowrap border transition cursor-pointer ${
+                            activeApCategory === "Semua"
+                              ? "bg-[#0F3460] text-white border-[#0F3460] font-semibold"
+                              : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
+                          }`}
                         >
-                          <div>
-                            <div
-                              className={`relative aspect-[4/3] overflow-hidden border-b border-[#F0EAE0] flex items-center justify-center ${
-                                isContain ? "bg-white p-3.5" : "bg-[#F5F2EB]"
-                              }`}
-                            >
-                              <img
-                                src={prod.image}
-                                alt={prod.name}
-                                loading="lazy"
-                                className={
-                                  isContain
-                                    ? "max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500"
-                                    : "w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
-                                }
-                              />
-                              <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
-                                <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#0F3460]/90 text-white backdrop-blur-xs">
-                                  {meta.sku}
-                                </span>
-                                <span
-                                  className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border backdrop-blur-xs ${getMaterialBadgeStyle(
-                                    prod.material
-                                  )}`}
-                                >
-                                  {prod.material === "Mesin"
-                                    ? copy.machineLabel
-                                    : prod.material}
-                                </span>
-                              </div>
-                            </div>
-
-                            <div className="p-4 space-y-2">
-                              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#2563EB]">
-                                {prod.categoryLabel}
-                              </div>
-                              <h3 className="font-serif text-[17px] leading-snug text-[#0F3460] group-hover:text-[#2563EB] transition">
-                                {prod.name}
-                              </h3>
-                              <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
-                                {prod.description}
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="px-4 py-3 border-t border-[#F2ECE1] bg-[#FCFBF8] flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 truncate">
-                              <Building2 className="h-3 w-3 text-slate-400 shrink-0" />
-                              <span className="truncate">{prod.entity}</span>
-                            </span>
-
+                          {copy.allApCategories}
+                        </button>
+                        {ASIA_PLASTIK_CATEGORIES.map((cat) => {
+                          const active = activeApCategory === cat.id;
+                          return (
                             <button
+                              key={cat.id}
                               type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                toggleRfq(prod.id);
-                              }}
-                              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer shrink-0 ${
-                                inRfq
-                                  ? "bg-[#0F3460] text-white border-[#0F3460]"
-                                  : "bg-white text-[#0F3460] border-[#DCE6F2] hover:border-[#2563EB]"
+                              onClick={() => handleApCategoryChange(cat.id)}
+                              className={`px-3 py-1.5 rounded-lg text-[11px] whitespace-nowrap border transition cursor-pointer ${
+                                active
+                                  ? "bg-[#2563EB] text-white border-[#2563EB] font-semibold shadow-xs"
+                                  : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
                               }`}
                             >
-                              {inRfq ? (
-                                <>
-                                  <Check className="h-3 w-3" />
-                                  <span>RFQ</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Plus className="h-3 w-3" />
-                                  <span>RFQ</span>
-                                </>
-                              )}
+                              {cat.name[locale]} ({cat.count})
                             </button>
+                          );
+                        })}
+                      </div>
+
+                      {subGroups.map(({ cat, items: catItems }) => (
+                        <div key={cat.id} className="space-y-3.5">
+                          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-[#EAE4D7]">
+                            <div className="space-y-0.5">
+                              <div className="flex items-center gap-2">
+                                <h3 className="font-serif text-lg sm:text-xl text-[#0F3460]">
+                                  {cat.name[locale]}
+                                </h3>
+                                <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB]">
+                                  {catItems.length} {copy.productsUnit}
+                                </span>
+                              </div>
+                              {cat.subtitle[locale] && (
+                                <p className="text-xs text-slate-500">
+                                  {cat.subtitle[locale]}
+                                </p>
+                              )}
+                            </div>
                           </div>
-                        </article>
-                      );
-                    })}
-                  </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                            {catItems.map((prod) => renderProductCard(prod))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    /* 3-Column Variant A Studio Cards */
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                      {items.map((prod) => renderProductCard(prod))}
+                    </div>
+                  )}
                 </section>
               ))}
             </div>
@@ -1237,6 +1490,43 @@ export function ProductsPageView() {
                   {drawerProduct.description}
                 </p>
               </div>
+
+              {(drawerProduct.dimensions ||
+                drawerProduct.weight ||
+                drawerProduct.staticLoad) && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                  {drawerProduct.dimensions && (
+                    <div className="rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] p-3">
+                      <div className="text-[10px] font-mono uppercase text-[#2563EB]">
+                        {copy.specDimensions}
+                      </div>
+                      <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
+                        {drawerProduct.dimensions}
+                      </div>
+                    </div>
+                  )}
+                  {drawerProduct.weight && (
+                    <div className="rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] p-3">
+                      <div className="text-[10px] font-mono uppercase text-[#2563EB]">
+                        {copy.specWeight}
+                      </div>
+                      <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
+                        {drawerProduct.weight}
+                      </div>
+                    </div>
+                  )}
+                  {drawerProduct.staticLoad && (
+                    <div className="rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] p-3">
+                      <div className="text-[10px] font-mono uppercase text-[#2563EB]">
+                        {copy.specStaticLoad}
+                      </div>
+                      <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
+                        {drawerProduct.staticLoad}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">

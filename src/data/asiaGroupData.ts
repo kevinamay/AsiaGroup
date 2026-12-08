@@ -1,3 +1,4 @@
+import { ASIA_PLASTIK_PRODUCTS } from "./asiaPlastikProducts";
 import {
   SCRAPED_ENTITY_PRODUCTS,
   type ProductCompanyKey,
@@ -101,9 +102,14 @@ export interface GalleryProductItem {
   id: string;
   name: string;
   category: GalleryProductCategory;
+  subCategoryId?: string;
+  subCategoryLabel?: string;
   material: string;
   entity: string;
   companyKey?: ProductCompanyKey;
+  dimensions?: string;
+  weight?: string;
+  staticLoad?: string;
   description: string;
   image: string;
   imageFit?: "cover" | "contain";
@@ -1355,19 +1361,10 @@ export const ASIA_GROUP_DATA = {
   ] as ProductItem[],
 
   galleryProducts: [
-    // 1. Kemasan Minuman & F&B
-    {
-      id: "gal-galon-pet",
-      name: "Galon Air Mineral PET",
-      category: "Kemasan Minuman & F&B",
-      material: "PET",
-      entity: "CV Asia & PT Asia Plastik",
-      companyKey: "CV Asia & PT Asia Plastik",
-      description:
-        "Galon air minum isi ulang food-grade berbahan PET jernih yang didukung fasilitas baru Gunung Gangsir 2024.",
-      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20galon%20PET.jpg",
-      sourceUrl: "https://asiaplastik.com/home",
-    },
+    // 0. CV Asia & PT Asia Plastik — 81 Produk Lengkap dari 15 Kategori Resmi
+    ...ASIA_PLASTIK_PRODUCTS,
+
+    // 1. Kemasan Minuman & F&B (PT Asia Pramulia Tbk & PT Bioplast Unggul)
     {
       id: "gal-pet-can-peach",
       name: "Kaleng PET Jus & Minuman Segar 350 ml",
@@ -1452,32 +1449,8 @@ export const ASIA_GROUP_DATA = {
       image: "/images/crops/prod-soymilk-bottle.jpg",
       sourceUrl: "https://bioplast.co.id/product-category/kemasan-pet/botol/",
     },
-    {
-      id: "gal-cooking-oil-bottle",
-      name: "Botol PET Minyak Goreng Premium",
-      category: "Kemasan Minuman & F&B",
-      material: "PET",
-      entity: "CV Asia & PT Asia Plastik",
-      companyKey: "CV Asia & PT Asia Plastik",
-      description:
-        "Botol PET jernih berusuk penguat untuk kemasan minyak goreng kemasan ritel dan bahan pokok dapur.",
-      image: "/images/crops/prod-cooking-oil.jpg",
-      sourceUrl: "https://asiaplastik.com/products/13/Cooking%20Oil%20Bottle",
-    },
 
     // 2. Toples & Kemasan Makanan
-    {
-      id: "gal-bumbu-dapur",
-      name: "Toples Bumbu Dapur (Garam, Ketumbar, Kaldu Jamur)",
-      category: "Toples & Kemasan Makanan",
-      material: "PET / PP",
-      entity: "CV Asia & PT Asia Plastik",
-      companyKey: "CV Asia & PT Asia Plastik",
-      description:
-        "Toples bumbu praktis dengan tutup tabur (shaker flip-top) untuk garam, ketumbar, kaldu jamur, dan lada.",
-      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20bumbu%20daour.jpg",
-      sourceUrl: "https://asiaplastik.com/products/14/Various%20PET%20Packaging",
-    },
     {
       id: "gal-toples-rempah",
       name: "Toples Rempah (Kapulaga, Lada Hitam, Cabai, Star Anise)",
@@ -1553,30 +1526,6 @@ export const ASIA_GROUP_DATA = {
 
     // 3. Industri, Kimia & Logistik
     {
-      id: "gal-jerigen-kimia",
-      name: "Jerigen Bahan Kimia (Anti Foam)",
-      category: "Industri, Kimia & Logistik",
-      material: "HDPE",
-      entity: "CV Asia & PT Asia Plastik",
-      companyKey: "CV Asia & PT Asia Plastik",
-      description:
-        "Jerigen HDPE biru tugas berat tahan bahan kimia dan mudah ditumpuk untuk cairan Anti Foam serta agrokimia.",
-      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20jerigen.jpg",
-      sourceUrl: "https://asiaplastik.com/products/16/HDPE%20Chemical%20Jerry%20Cans",
-    },
-    {
-      id: "gal-jerigen-minyak",
-      name: "Jerigen Minyak Goreng 18 Liter",
-      category: "Industri, Kimia & Logistik",
-      material: "HDPE",
-      entity: "CV Asia & PT Asia Plastik",
-      companyKey: "CV Asia & PT Asia Plastik",
-      description:
-        "Jerigen HDPE food-grade berkapasitas 18 liter untuk distribusi minyak goreng curah dan dapur industri F&B.",
-      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20jerigen%2018%20liter.jpg",
-      sourceUrl: "https://asiaplastik.com/products/15/HDPE%20Jerry%20Cans",
-    },
-    {
       id: "gal-jerigen-seri",
       name: "Seri Jerigen HDPE Multi-Ukuran",
       category: "Industri, Kimia & Logistik",
@@ -1599,18 +1548,6 @@ export const ASIA_GROUP_DATA = {
         "Botol plastik HDPE putih dengan tutup segel merah untuk produk agrokimia, pupuk cair, farmasi, dan industri.",
       image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.13(1).jpeg",
       sourceUrl: "https://bioplast.co.id/product-category/kemasan-hdpe/",
-    },
-    {
-      id: "gal-ember-cat-25kg",
-      name: "Ember Cat (Wall Paint Pail 25 kg)",
-      category: "Industri, Kimia & Logistik",
-      material: "PP / HDPE",
-      entity: "CV Asia & PT Asia Plastik",
-      companyKey: "CV Asia & PT Asia Plastik",
-      description:
-        "Ember plastik bertutup rapat dan gagang kokoh untuk cat tembok, pelapis arsitektural, dan bahan bangunan.",
-      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20pail%2025%20kg.jpg",
-      sourceUrl: "https://asiaplastik.com/products/20/Plastic%20Cans%20and%20Pails",
     },
     {
       id: "gal-ember-cat-seri",
@@ -1637,18 +1574,6 @@ export const ASIA_GROUP_DATA = {
       sourceUrl: "https://bioplast.co.id/product-category/ember-kaleng-pp/",
     },
     {
-      id: "gal-palet-plastik",
-      name: "Palet Plastik Tugas Berat",
-      category: "Industri, Kimia & Logistik",
-      material: "HDPE / PP",
-      entity: "CV Asia & PT Asia Plastik",
-      companyKey: "CV Asia & PT Asia Plastik",
-      description:
-        "Palet plastik injection-moulded siap forklift untuk efisiensi pergudangan, manufaktur, dan logistik ekspor.",
-      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20pallet.jpg",
-      sourceUrl: "https://asiaplastik.com/products/1/industrial%20pallets",
-    },
-    {
       id: "gal-keranjang-industri",
       name: "Keranjang Industri & Perikanan",
       category: "Industri, Kimia & Logistik",
@@ -1671,32 +1596,6 @@ export const ASIA_GROUP_DATA = {
         "Botol pump PET berwarna amber elegan untuk produk perawatan kulit, sabun cair, sampo, dan hotel amenities.",
       image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.15.jpeg",
       sourceUrl: "https://bioplast.co.id/product-category/kemasan-pet/botol/botol-pump-fliptop/",
-    },
-
-    // 4. Infrastruktur & Keselamatan Jalan
-    {
-      id: "gal-road-barrier",
-      name: "Road Barrier (Traffic Block)",
-      category: "Infrastruktur & Keselamatan Jalan",
-      material: "HDPE",
-      entity: "CV Asia & PT Asia Plastik",
-      companyKey: "CV Asia & PT Asia Plastik",
-      description:
-        "Pembatas jalan interlocking blow-moulded berdaya lihat tinggi untuk rekayasa lalu lintas jalan raya dan proyek.",
-      image: "/images/crops/prod-road-barrier.jpg",
-      sourceUrl: "https://asiaplastik.com/products/4/Traffic%20Block%20dan%20Traffic%20Cone",
-    },
-    {
-      id: "gal-traffic-cone",
-      name: "Traffic Cone Reflektif",
-      category: "Infrastruktur & Keselamatan Jalan",
-      material: "HDPE / PVC",
-      entity: "CV Asia & PT Asia Plastik",
-      companyKey: "CV Asia & PT Asia Plastik",
-      description:
-        "Kerucut lalu lintas oranye dengan pemberat dasar stabil dan pita reflektif untuk keselamatan jalan dan area kerja.",
-      image: "/images/produk%20galery/asia%20palstik/foto%20compro%20asia%20traffic%20cone.jpg",
-      sourceUrl: "https://asiaplastik.com/products/4/Traffic%20Block%20dan%20Traffic%20Cone",
     },
     ...SCRAPED_ENTITY_PRODUCTS,
   ] as GalleryProductItem[],

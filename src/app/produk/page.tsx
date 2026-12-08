@@ -5,7 +5,7 @@ import { ProductsPageView } from "@/components/site/ProductsPageView";
 export const metadata: Metadata = {
   title: "Galeri Produk | Asia Group",
   description:
-    "Katalog resmi 71 produk dari 6 perusahaan Asia Group: Kemasan Minuman & F&B, Toples Makanan, Industri & Logistik, Keselamatan Jalan, Mesin Kemasan & Minuman, serta Biji Plastik (Virgin Resin).",
+    "Katalog resmi 136 produk dari 6 perusahaan Asia Group, termasuk 15 kategori lengkap CV Asia & PT Asia Plastik (81 SKU), Kemasan Minuman & F&B, Toples Makanan, Industri & Logistik, Keselamatan Jalan, Mesin Kemasan & Minuman, serta Biji Plastik (Virgin Resin).",
 };
 
 export default function ProdukPage() {
