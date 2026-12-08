@@ -434,7 +434,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         },
       ],
       credibilityTag: "Kredibilitas Industri",
-      credibilityHeading: "Dipercaya 40+ Mitra Industri & Tersertifikasi Resmi",
+      credibilityHeading: "Dipercaya 50+ Mitra Industri & Tersertifikasi Resmi",
       credibilityBtn: "Lihat 40 Pelanggan & Detail Sertifikasi",
     },
     about: {
@@ -818,7 +818,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       ],
       credibilityTag: "Industrial Credibility",
       credibilityHeading:
-        "Trusted by 40+ Industry Partners & Officially Certified",
+        "Trusted by 50+ Industry Partners & Officially Certified",
       credibilityBtn: "View 40 Customers & Certification Details",
     },
     about: {
@@ -1207,7 +1207,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         },
       ],
       credibilityTag: "行业公信力",
-      credibilityHeading: "携手 40+ 行业领军合作伙伴 · 权威体系认证",
+      credibilityHeading: "携手 50+ 行业领军合作伙伴 · 权威体系认证",
       credibilityBtn: "查看 40 家合作客户与认证详情",
     },
     about: {

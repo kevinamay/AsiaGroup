@@ -1,8 +1,9 @@
 import { ASIA_GROUP_DATA } from "@/data/asiaGroupData";
 
 export function CustomerMarquee() {
-  const row1 = ASIA_GROUP_DATA.customerLogos.slice(0, 20);
-  const row2 = ASIA_GROUP_DATA.customerLogos.slice(20, 40);
+  const midpoint = Math.ceil(ASIA_GROUP_DATA.customerLogos.length / 2);
+  const row1 = ASIA_GROUP_DATA.customerLogos.slice(0, midpoint);
+  const row2 = ASIA_GROUP_DATA.customerLogos.slice(midpoint);
 
   return (
     <div className="min-w-0 relative overflow-hidden py-2 marquee-wrapper space-y-4">
