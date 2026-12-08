@@ -17,6 +17,7 @@ import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
+import { ScrollReveal } from "./ScrollReveal";
 
 type CategoryFilter = "Semua" | CsrCategory;
 
@@ -98,78 +99,84 @@ export function CsrPageView() {
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 sm:space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredPrograms.map((csr) => (
-            <article
+          {filteredPrograms.map((csr, idx) => (
+            <ScrollReveal
               key={csr.id}
-              className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-4 flex flex-col justify-between"
+              variant="fade-up"
+              delayMs={(idx % 2) * 90}
+              className="h-full"
             >
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setLightboxItemId(csr.id)}
-                  className="w-full rounded-2xl overflow-hidden aspect-[16/10] bg-[#EFF6FF] relative group cursor-pointer"
-                >
-                  <img
-                    src={csr.photo}
-                    alt={csr.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                  />
-                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#0F3460]/85 text-white text-[10px] font-medium px-3 py-1 opacity-0 group-hover:opacity-100 transition">
-                    <ZoomIn className="h-3 w-3" />
-                    {t.zoomIn}
-                  </span>
-                </button>
-
-                <div className="px-3 pt-5 pb-3 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-[#EFF6FF] text-[#2563EB] px-3 py-0.5 text-[11px] font-medium">
-                      {csr.categoryLabel} · {csr.metricBadge}
+              <article className="h-full bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-4 flex flex-col justify-between">
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxItemId(csr.id)}
+                    className="w-full rounded-2xl overflow-hidden aspect-[16/10] bg-[#EFF6FF] relative group cursor-pointer"
+                  >
+                    <img
+                      src={csr.photo}
+                      alt={csr.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    />
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#0F3460]/85 text-white text-[10px] font-medium px-3 py-1 opacity-0 group-hover:opacity-100 transition">
+                      <ZoomIn className="h-3 w-3" />
+                      {t.zoomIn}
                     </span>
-                    <span className="text-xs text-slate-500">{csr.entity}</span>
-                  </div>
+                  </button>
 
-                  <h2 className="font-serif text-2xl text-[#0F3460]">
-                    {csr.title}
-                  </h2>
+                  <div className="px-3 pt-5 pb-3 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full bg-[#EFF6FF] text-[#2563EB] px-3 py-0.5 text-[11px] font-medium">
+                        {csr.categoryLabel} · {csr.metricBadge}
+                      </span>
+                      <span className="text-xs text-slate-500">{csr.entity}</span>
+                    </div>
 
-                  <div className="inline-flex items-center gap-1 text-xs text-slate-500">
-                    <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
-                    {csr.location}
-                  </div>
+                    <h2 className="font-serif text-2xl text-[#0F3460]">
+                      {csr.title}
+                    </h2>
 
-                  <div className="space-y-2 text-sm text-slate-600 leading-relaxed pt-1">
-                    {(csr.fullParagraphs ?? [csr.details]).map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
+                    <div className="inline-flex items-center gap-1 text-xs text-slate-500">
+                      <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                      {csr.location}
+                    </div>
+
+                    <div className="space-y-2 text-sm text-slate-600 leading-relaxed pt-1">
+                      {(csr.fullParagraphs ?? [csr.details]).map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </ScrollReveal>
           ))}
         </div>
 
         {/* Sinergi Daur Ulang */}
-        <section className="rounded-3xl bg-[#EFF6FF]/70 border border-[#DCE6F2] p-7 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB]">
-              <Recycle className="h-4 w-4" />
-              {t.synergyTag}
+        <ScrollReveal variant="fade-up">
+          <section className="rounded-3xl bg-[#EFF6FF]/70 border border-[#DCE6F2] p-7 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB]">
+                <Recycle className="h-4 w-4" />
+                {t.synergyTag}
+              </div>
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#0F3460]">
+                {t.synergyHeading}
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {t.synergyBodyBefore} <strong>PT Asia Plastik</strong>{" "}
+                {t.synergyBodyAfter}
+              </p>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#0F3460]">
-              {t.synergyHeading}
-            </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              {t.synergyBodyBefore} <strong>PT Asia Plastik</strong>{" "}
-              {t.synergyBodyAfter}
-            </p>
-          </div>
-          <Link
-            href="/lini-bisnis?pilar=daur-ulang"
-            className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] text-white px-5 py-3 text-xs font-semibold hover:bg-[#2563EB] transition shrink-0 self-start lg:self-auto"
-          >
-            {t.synergyBtn} <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </section>
+            <Link
+              href="/lini-bisnis?pilar=daur-ulang"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] text-white px-5 py-3 text-xs font-semibold hover:bg-[#2563EB] transition shrink-0 self-start lg:self-auto"
+            >
+              {t.synergyBtn} <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </section>
+        </ScrollReveal>
       </main>
 
       <SiteFooter />

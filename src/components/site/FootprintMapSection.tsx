@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Factory, Globe2, Navigation } from "lucide-react";
+import { ScrollReveal } from "./ScrollReveal";
 import { PLANT_LOCATIONS } from "@/config/siteConfig";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
@@ -197,7 +198,8 @@ export function FootprintMapSection() {
   ];
 
   return (
-    <section className="rounded-3xl bg-white border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-4 sm:p-6 lg:p-7 space-y-4 sm:space-y-5">
+    <ScrollReveal variant="fade-up">
+      <section className="rounded-3xl bg-white border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-4 sm:p-6 lg:p-7 space-y-4 sm:space-y-5">
       {/* Header + Mode Switcher */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-4 border-b border-[#F0EAE0]">
         <div className="max-w-2xl">
@@ -444,6 +446,7 @@ export function FootprintMapSection() {
           </div>
         </div>
       </div>
-    </section>
+      </section>
+    </ScrollReveal>
   );
 }

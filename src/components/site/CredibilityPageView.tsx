@@ -11,6 +11,7 @@ import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CertificationShowcase } from "./CertificationShowcase";
+import { ScrollReveal } from "./ScrollReveal";
 
 type SectorFilter = "Semua" | CustomerLogoSector;
 
@@ -72,77 +73,82 @@ export function CredibilityPageView() {
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-12 sm:space-y-16">
         {/* Bagian 1: 5 Sertifikasi Resmi */}
-        <section className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-                {t.certsTag}
-              </span>
-              <h2 className="font-serif text-3xl text-[#0F3460] mt-1">
-                {t.certsHeading}
-              </h2>
+        <ScrollReveal variant="fade-up">
+          <section className="space-y-6">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                  {t.certsTag}
+                </span>
+                <h2 className="font-serif text-3xl text-[#0F3460] mt-1">
+                  {t.certsHeading}
+                </h2>
+              </div>
+              <span className="text-xs text-slate-500">{t.certsHint}</span>
             </div>
-            <span className="text-xs text-slate-500">{t.certsHint}</span>
-          </div>
 
-          <CertificationShowcase showDetailsBox={false} showDetailedCards />
-        </section>
+            <CertificationShowcase showDetailsBox={false} showDetailedCards />
+          </section>
+        </ScrollReveal>
 
         {/* Profil Emiten Publik & Tata Kelola ASPRA Tbk */}
-        <section className="rounded-3xl bg-gradient-to-br from-[#0F3460] to-[#1E4B85] text-white p-6 sm:p-8 lg:p-10 shadow-lg space-y-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#93C5FD]">
-                <Building2 className="h-4 w-4" />
-                <span>{extra.aspraTag}</span>
+        <ScrollReveal variant="fade-up">
+          <section className="rounded-3xl bg-gradient-to-br from-[#0F3460] to-[#1E4B85] text-white p-6 sm:p-8 lg:p-10 shadow-lg space-y-6">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="space-y-2 max-w-2xl">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#93C5FD]">
+                  <Building2 className="h-4 w-4" />
+                  <span>{extra.aspraTag}</span>
+                </div>
+                <h2 className="font-serif text-2xl sm:text-3xl">
+                  {extra.aspraHeading}
+                </h2>
               </div>
-              <h2 className="font-serif text-2xl sm:text-3xl">
-                {extra.aspraHeading}
-              </h2>
+              <span className="rounded-full bg-white/10 border border-white/20 px-3.5 py-1.5 text-xs font-medium text-[#93C5FD]">
+                {extra.aspraBadge}
+              </span>
             </div>
-            <span className="rounded-full bg-white/10 border border-white/20 px-3.5 py-1.5 text-xs font-medium text-[#93C5FD]">
-              {extra.aspraBadge}
-            </span>
-          </div>
 
-          <p className="text-sm text-slate-200 leading-relaxed max-w-3xl">
-            {extra.aspraSummary}
-          </p>
+            <p className="text-sm text-slate-200 leading-relaxed max-w-3xl">
+              {extra.aspraSummary}
+            </p>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {extra.aspraMetrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-2xl bg-white/10 border border-white/15 p-4"
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {extra.aspraMetrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="rounded-2xl bg-white/10 border border-white/15 p-4"
+                >
+                  <div className="text-[11px] text-[#93C5FD]">{metric.label}</div>
+                  <div className="text-sm font-semibold mt-1">{metric.value}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/lini-bisnis#pt-asia-pramulia"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white text-[#0F3460] hover:bg-[#EFF6FF] px-5 py-2.5 text-xs font-semibold transition"
               >
-                <div className="text-[11px] text-[#93C5FD]">{metric.label}</div>
-                <div className="text-sm font-semibold mt-1">{metric.value}</div>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap gap-3 pt-1">
-            <Link
-              href="/lini-bisnis#pt-asia-pramulia"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white text-[#0F3460] hover:bg-[#EFF6FF] px-5 py-2.5 text-xs font-semibold transition"
-            >
-              <span>{extra.aspraLinkEntities}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-            <Link
-              href="/csr"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-2.5 text-xs font-semibold transition"
-            >
-              <span>{extra.aspraLinkCsr}</span>
-            </Link>
-          </div>
-        </section>
+                <span>{extra.aspraLinkEntities}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/csr"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-2.5 text-xs font-semibold transition"
+              >
+                <span>{extra.aspraLinkCsr}</span>
+              </Link>
+            </div>
+          </section>
+        </ScrollReveal>
 
         {/* Bagian 2: Grid 40 Logo Pelanggan */}
-        <section
-          id="pelanggan"
-          className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-5 sm:p-8 lg:p-10 space-y-6"
-        >
+        <ScrollReveal variant="fade-up">
+          <section
+            id="pelanggan"
+            className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-5 sm:p-8 lg:p-10 space-y-6"
+          >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
@@ -226,23 +232,26 @@ export function CredibilityPageView() {
               ))}
             </div>
           )}
-        </section>
+          </section>
+        </ScrollReveal>
 
         {/* Tautan ke Halaman CSR */}
-        <section className="rounded-3xl bg-[#EFF6FF]/70 border border-[#DCE6F2] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <div className="font-serif text-xl text-[#0F3460]">{t.csrTitle}</div>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              {t.csrDesc}
-            </p>
-          </div>
-          <Link
-            href="/csr"
-            className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#2563EB] transition shrink-0"
-          >
-            {t.csrBtn} <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </section>
+        <ScrollReveal variant="fade-up">
+          <section className="rounded-3xl bg-[#EFF6FF]/70 border border-[#DCE6F2] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <div className="font-serif text-xl text-[#0F3460]">{t.csrTitle}</div>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                {t.csrDesc}
+              </p>
+            </div>
+            <Link
+              href="/csr"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#2563EB] transition shrink-0"
+            >
+              {t.csrBtn} <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </section>
+        </ScrollReveal>
       </main>
 
       <SiteFooter />

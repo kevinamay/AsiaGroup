@@ -13,6 +13,7 @@ import {
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
+import { ScrollReveal } from "./ScrollReveal";
 
 const CERT_BADGES = [
   "ISO 9001:2015",
@@ -90,7 +91,7 @@ export function SiteFooter() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.28),transparent_58%)]"
       />
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
+      <ScrollReveal variant="fade-up" className="relative max-w-6xl mx-auto px-4 sm:px-6">
         {/* Top Commitment & Quick Actions Strip */}
         <div className="pt-12 sm:pt-14 pb-8 sm:pb-10 border-b border-white/12 flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
           <div className="space-y-4 max-w-2xl">
@@ -267,7 +268,7 @@ export function SiteFooter() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
 
       {/* Bottom Legal & Heritage Bar */}
       <div className="relative border-t border-white/10 bg-black/20">

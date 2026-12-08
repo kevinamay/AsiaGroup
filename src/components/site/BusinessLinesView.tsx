@@ -21,6 +21,7 @@ import {
 } from "@/data/entityPhotoGalleries";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
+import { ScrollReveal } from "./ScrollReveal";
 
 interface EntityPhotoCarouselProps {
   slides: EntityGallerySlide[];
@@ -384,7 +385,7 @@ export function BusinessLinesView() {
         {/* Carousel Entity Switcher Deck */}
         {visibleSubsidiaries.length > 0 && activeSub && (
           <div className="space-y-5">
-            <div className="relative flex items-center gap-2">
+            <ScrollReveal variant="fade-up" className="relative flex items-center gap-2">
               {visibleSubsidiaries.length > 3 && (
                 <button
                   type="button"
@@ -445,13 +446,14 @@ export function BusinessLinesView() {
                   <ChevronRight className="h-4 w-4" />
                 </button>
               )}
-            </div>
+            </ScrollReveal>
 
             {/* Unified Proportional Spotlight Stage */}
-            <article
-              id={activeSub.id}
-              className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_8px_32px_rgba(15,52,96,0.05)] p-5 sm:p-8 space-y-6 scroll-mt-24"
-            >
+            <ScrollReveal variant="zoom-in">
+              <article
+                id={activeSub.id}
+                className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_8px_32px_rgba(15,52,96,0.05)] p-5 sm:p-8 space-y-6 scroll-mt-24"
+              >
               {/* Top Company Identity Header + View Entity Products CTA */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#F0EAE0]">
                 <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
@@ -555,26 +557,29 @@ export function BusinessLinesView() {
                   </div>
                 )}
               </div>
-            </article>
+              </article>
+            </ScrollReveal>
           </div>
         )}
 
-        <div className="rounded-3xl bg-[#EFF6FF]/70 border border-[#DCE6F2] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <div className="font-serif text-xl text-[#0F3460]">
-              {t.ctaTitle}
+        <ScrollReveal variant="fade-up">
+          <div className="rounded-3xl bg-[#EFF6FF]/70 border border-[#DCE6F2] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <div className="font-serif text-xl text-[#0F3460]">
+                {t.ctaTitle}
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                {t.ctaDescPrefix} {data.galleryProducts.length} {t.ctaDescSuffix}
+              </p>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              {t.ctaDescPrefix} {data.galleryProducts.length} {t.ctaDescSuffix}
-            </p>
+            <Link
+              href="/produk"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#2563EB] transition shrink-0"
+            >
+              {t.ctaBtn} <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
-          <Link
-            href="/produk"
-            className="inline-flex items-center gap-2 rounded-full bg-[#0F3460] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#2563EB] transition shrink-0"
-          >
-            {t.ctaBtn} <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
+        </ScrollReveal>
       </main>
 
       <SiteFooter />
