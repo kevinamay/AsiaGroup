@@ -2245,42 +2245,7 @@ export function ProductsPageView() {
 
         {/* Right Catalog Column */}
         <div className="flex-1 min-w-0 w-full space-y-6">
-          {/* Quick Horizontal Company Sub-Category Strip */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-            <button
-              type="button"
-              onClick={() => handleCompanyChange("Semua")}
-              className={`px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap border transition cursor-pointer ${
-                activeCompany === "Semua"
-                  ? "bg-[#0F3460] text-white border-[#0F3460] font-semibold"
-                  : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
-              }`}
-            >
-              {copy.allCompanies} ({data.galleryProducts.length})
-            </button>
-            {PRODUCT_COMPANY_GROUPS.map((group) => {
-              const count = data.galleryProducts.filter(
-                (p) => getProductCompanyKey(p) === group.key
-              ).length;
-              const active = activeCompany === group.key;
-              return (
-                <button
-                  key={group.key}
-                  type="button"
-                  onClick={() => handleCompanyChange(group.key)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap border transition cursor-pointer ${
-                    active
-                      ? "bg-[#2563EB] text-white border-[#2563EB] font-semibold shadow-xs"
-                      : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
-                  }`}
-                >
-                  {group.shortLabel} ({count})
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Clean Status Toolbar & Multi-RFQ Basket */}
+          {/* Clean Status Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#EAE4D7]">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
               <span className="font-semibold text-[#0F3460]">
