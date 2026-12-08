@@ -44,6 +44,10 @@ import {
   type BioplastSubCategoryId,
 } from "@/data/bioplastProducts";
 import {
+  YJM_CATEGORIES,
+  type YjmCategoryId,
+} from "@/data/yjmProducts";
+import {
   PRODUCT_COMPANY_GROUPS,
   type ProductCompanyKey,
   resolveProductCompanyKey,
@@ -63,6 +67,7 @@ type BioCategoryFilter =
   | "Semua"
   | BioplastParentCategoryId
   | BioplastSubCategoryId;
+type YjmCategoryFilter = "Semua" | YjmCategoryId;
 
 const MATERIAL_FILTERS = [
   "Semua",
@@ -97,6 +102,8 @@ interface StudioLocaleCopy {
   allAspraCategories: string;
   bioCategoryHeading: string;
   allBioCategories: string;
+  yjmCategoryHeading: string;
+  allYjmCategories: string;
   categoryHeading: string;
   materialHeading: string;
   machineLabel: string;
@@ -120,6 +127,8 @@ interface StudioLocaleCopy {
   specResinStock: string;
   specDimensions: string;
   specWeight: string;
+  specMachineSpec1: string;
+  specMachineSpec2: string;
   specStaticLoad: string;
   standardsHeading: string;
   itemLabel: string;
@@ -159,6 +168,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allAspraCategories: "Semua (180)",
     bioCategoryHeading: "Bioplast Unggul (4)",
     allBioCategories: "Semua (134)",
+    yjmCategoryHeading: "Yoewono Jaya Mandiri (7)",
+    allYjmCategories: "Semua (44)",
     categoryHeading: "Kategori Produk",
     materialHeading: "Material / Tipe",
     machineLabel: "Mesin",
@@ -184,6 +195,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     standardsHeading: "Standar & Keunggulan Relevan",
     specDimensions: "Dimensi",
     specWeight: "Berat",
+    specMachineSpec1: "Model & Spesifikasi",
+    specMachineSpec2: "Kapasitas & Daya",
     specStaticLoad: "Beban Statis",
     itemLabel: "Item",
     focusCompanyBtn: "Fokus Entitas",
@@ -243,6 +256,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allAspraCategories: "All (180)",
     bioCategoryHeading: "Bioplast Unggul (4)",
     allBioCategories: "All (134)",
+    yjmCategoryHeading: "Yoewono Jaya Mandiri (7)",
+    allYjmCategories: "All (44)",
     categoryHeading: "Product Categories",
     materialHeading: "Material / Type",
     machineLabel: "Machinery",
@@ -268,6 +283,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     standardsHeading: "Relevant Standards & Highlights",
     specDimensions: "Dimensions",
     specWeight: "Weight",
+    specMachineSpec1: "Model & Specs",
+    specMachineSpec2: "Output & Power",
     specStaticLoad: "Static Load",
     itemLabel: "Item",
     focusCompanyBtn: "Focus Company",
@@ -327,6 +344,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allAspraCategories: "全部 (180)",
     bioCategoryHeading: "Bioplast (4)",
     allBioCategories: "全部 (134)",
+    yjmCategoryHeading: "Yoewono YJM 机械 (7)",
+    allYjmCategories: "全部 (44)",
     categoryHeading: "产品分类",
     materialHeading: "材质 / 类型",
     machineLabel: "机械设备",
@@ -352,6 +371,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     standardsHeading: "相关标准与优势",
     specDimensions: "规格尺寸",
     specWeight: "产品重量",
+    specMachineSpec1: "型号与规格",
+    specMachineSpec2: "产能与功率",
     specStaticLoad: "静载承重",
     itemLabel: "第",
     focusCompanyBtn: "仅看该企业",
@@ -566,6 +587,7 @@ export function ProductsPageView() {
   const initialApCat = searchParams.get("apCat");
   const initialAspraCat = searchParams.get("aspraCat");
   const initialBioCat = searchParams.get("bioCat");
+  const initialYjmCat = searchParams.get("yjmCat");
   const resolvedInitialCompany = resolveProductCompanyKey(initialEntity);
   const validInitialApCat =
     initialApCat &&
@@ -582,6 +604,10 @@ export function ProductsPageView() {
       BIOPLAST_SUBCATEGORIES.some((c) => c.id === initialBioCat))
       ? (initialBioCat as BioplastParentCategoryId | BioplastSubCategoryId)
       : null;
+  const validInitialYjmCat =
+    initialYjmCat && YJM_CATEGORIES.some((c) => c.id === initialYjmCat)
+      ? (initialYjmCat as YjmCategoryId)
+      : null;
 
   const [activeCompany, setActiveCompany] = useState<CompanyFilter>(
     validInitialApCat
@@ -590,7 +616,9 @@ export function ProductsPageView() {
         ? "PT Asia Pramulia Tbk"
         : validInitialBioCat
           ? "PT Bioplast Unggul"
-          : (resolvedInitialCompany ?? "Semua")
+          : validInitialYjmCat
+            ? "PT Yoewono Jaya Mandiri"
+            : (resolvedInitialCompany ?? "Semua")
   );
   const [activeApCategory, setActiveApCategory] = useState<ApCategoryFilter>(
     validInitialApCat ?? "Semua"
@@ -600,9 +628,13 @@ export function ProductsPageView() {
   const [activeBioCategory, setActiveBioCategory] = useState<BioCategoryFilter>(
     validInitialBioCat ?? "Semua"
   );
+  const [activeYjmCategory, setActiveYjmCategory] = useState<YjmCategoryFilter>(
+    validInitialYjmCat ?? "Semua"
+  );
   const [apMenuOpen, setApMenuOpen] = useState<boolean>(true);
   const [aspraMenuOpen, setAspraMenuOpen] = useState<boolean>(true);
   const [bioMenuOpen, setBioMenuOpen] = useState<boolean>(true);
+  const [yjmMenuOpen, setYjmMenuOpen] = useState<boolean>(true);
   const [bioExpandedParents, setBioExpandedParents] = useState<string[]>(
     validInitialBioCat
       ? [
@@ -633,7 +665,8 @@ export function ProductsPageView() {
     nextCompany: CompanyFilter,
     nextApCat: ApCategoryFilter = activeApCategory,
     nextAspraCat: AspraCategoryFilter = activeAspraCategory,
-    nextBioCat: BioCategoryFilter = activeBioCategory
+    nextBioCat: BioCategoryFilter = activeBioCategory,
+    nextYjmCat: YjmCategoryFilter = activeYjmCategory
   ) => {
     const params = new URLSearchParams(searchParams.toString());
     if (nextMaterial === "Semua") params.delete("material");
@@ -651,6 +684,9 @@ export function ProductsPageView() {
     if (nextBioCat === "Semua") params.delete("bioCat");
     else params.set("bioCat", nextBioCat);
 
+    if (nextYjmCat === "Semua") params.delete("yjmCat");
+    else params.set("yjmCat", nextYjmCat);
+
     const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
@@ -662,7 +698,8 @@ export function ProductsPageView() {
       activeCompany,
       activeApCategory,
       activeAspraCategory,
-      activeBioCategory
+      activeBioCategory,
+      activeYjmCategory
     );
   };
 
@@ -673,14 +710,18 @@ export function ProductsPageView() {
       company === "PT Asia Pramulia Tbk" ? activeAspraCategory : "Semua";
     const nextBio =
       company === "PT Bioplast Unggul" ? activeBioCategory : "Semua";
+    const nextYjm =
+      company === "PT Yoewono Jaya Mandiri" ? activeYjmCategory : "Semua";
     setActiveCompany(company);
     setActiveApCategory(nextAp);
     setActiveAspraCategory(nextAspra);
     setActiveBioCategory(nextBio);
+    setActiveYjmCategory(nextYjm);
     if (company === "CV Asia & PT Asia Plastik") setApMenuOpen(true);
     if (company === "PT Asia Pramulia Tbk") setAspraMenuOpen(true);
     if (company === "PT Bioplast Unggul") setBioMenuOpen(true);
-    syncUrlParams(activeMaterial, company, nextAp, nextAspra, nextBio);
+    if (company === "PT Yoewono Jaya Mandiri") setYjmMenuOpen(true);
+    syncUrlParams(activeMaterial, company, nextAp, nextAspra, nextBio, nextYjm);
   };
 
   const handleApCategoryChange = (apCat: ApCategoryFilter) => {
@@ -688,12 +729,13 @@ export function ProductsPageView() {
     setActiveApCategory(apCat);
     setActiveAspraCategory("Semua");
     setActiveBioCategory("Semua");
+    setActiveYjmCategory("Semua");
     setActiveCompany(nextCompany);
     setApMenuOpen(true);
     if (apCat !== "Semua") {
       setActiveCategory("Semua");
     }
-    syncUrlParams(activeMaterial, nextCompany, apCat, "Semua", "Semua");
+    syncUrlParams(activeMaterial, nextCompany, apCat, "Semua", "Semua", "Semua");
   };
 
   const handleAspraCategoryChange = (aspraCat: AspraCategoryFilter) => {
@@ -701,12 +743,13 @@ export function ProductsPageView() {
     setActiveAspraCategory(aspraCat);
     setActiveApCategory("Semua");
     setActiveBioCategory("Semua");
+    setActiveYjmCategory("Semua");
     setActiveCompany(nextCompany);
     setAspraMenuOpen(true);
     if (aspraCat !== "Semua") {
       setActiveCategory("Semua");
     }
-    syncUrlParams(activeMaterial, nextCompany, "Semua", aspraCat, "Semua");
+    syncUrlParams(activeMaterial, nextCompany, "Semua", aspraCat, "Semua", "Semua");
   };
 
   const handleBioCategoryChange = (bioCat: BioCategoryFilter) => {
@@ -714,12 +757,27 @@ export function ProductsPageView() {
     setActiveBioCategory(bioCat);
     setActiveApCategory("Semua");
     setActiveAspraCategory("Semua");
+    setActiveYjmCategory("Semua");
     setActiveCompany(nextCompany);
     setBioMenuOpen(true);
     if (bioCat !== "Semua") {
       setActiveCategory("Semua");
     }
-    syncUrlParams(activeMaterial, nextCompany, "Semua", "Semua", bioCat);
+    syncUrlParams(activeMaterial, nextCompany, "Semua", "Semua", bioCat, "Semua");
+  };
+
+  const handleYjmCategoryChange = (yjmCat: YjmCategoryFilter) => {
+    const nextCompany: CompanyFilter = "PT Yoewono Jaya Mandiri";
+    setActiveYjmCategory(yjmCat);
+    setActiveApCategory("Semua");
+    setActiveAspraCategory("Semua");
+    setActiveBioCategory("Semua");
+    setActiveCompany(nextCompany);
+    setYjmMenuOpen(true);
+    if (yjmCat !== "Semua") {
+      setActiveCategory("Semua");
+    }
+    syncUrlParams(activeMaterial, nextCompany, "Semua", "Semua", "Semua", yjmCat);
   };
 
   const handleResetFilters = () => {
@@ -727,6 +785,7 @@ export function ProductsPageView() {
     setActiveApCategory("Semua");
     setActiveAspraCategory("Semua");
     setActiveBioCategory("Semua");
+    setActiveYjmCategory("Semua");
     setActiveCategory("Semua");
     setActiveMaterial("Semua");
     setQuery("");
@@ -788,6 +847,14 @@ export function ProductsPageView() {
           return false;
         }
       }
+      if (activeYjmCategory !== "Semua") {
+        if (
+          ck !== "PT Yoewono Jaya Mandiri" ||
+          p.subCategoryId !== activeYjmCategory
+        ) {
+          return false;
+        }
+      }
       if (activeCategory !== "Semua" && p.category !== activeCategory) {
         return false;
       }
@@ -822,6 +889,7 @@ export function ProductsPageView() {
     activeApCategory,
     activeAspraCategory,
     activeBioCategory,
+    activeYjmCategory,
     activeCategory,
     activeMaterial,
     query,
@@ -878,6 +946,19 @@ export function ProductsPageView() {
         };
       }
 
+      if (group.key === "PT Yoewono Jaya Mandiri") {
+        const subGroups = YJM_CATEGORIES.map((cat) => ({
+          cat: cat as SubCategoryOption,
+          items: items.filter((p) => p.subCategoryId === cat.id),
+        })).filter((sg) => sg.items.length > 0);
+        return {
+          group,
+          items: subGroups.flatMap((sg) => sg.items),
+          subType: "yjm" as const,
+          subGroups,
+        };
+      }
+
       return {
         group,
         items,
@@ -913,6 +994,14 @@ export function ProductsPageView() {
     () =>
       data.galleryProducts.filter(
         (p) => getProductCompanyKey(p) === "PT Bioplast Unggul"
+      ).length,
+    [data.galleryProducts]
+  );
+
+  const yjmBaseCount = useMemo(
+    () =>
+      data.galleryProducts.filter(
+        (p) => getProductCompanyKey(p) === "PT Yoewono Jaya Mandiri"
       ).length,
     [data.galleryProducts]
   );
@@ -964,6 +1053,7 @@ export function ProductsPageView() {
     activeApCategory !== "Semua" ||
     activeAspraCategory !== "Semua" ||
     activeBioCategory !== "Semua" ||
+    activeYjmCategory !== "Semua" ||
     activeCategory !== "Semua" ||
     activeMaterial !== "Semua" ||
     query.trim().length > 0;
@@ -982,6 +1072,10 @@ export function ProductsPageView() {
       ? BIOPLAST_PARENT_CATEGORIES.find((c) => c.id === activeBioCategory) ??
         BIOPLAST_SUBCATEGORIES.find((c) => c.id === activeBioCategory) ??
         null
+      : null;
+  const activeYjmCategoryMeta =
+    activeYjmCategory !== "Semua"
+      ? YJM_CATEGORIES.find((c) => c.id === activeYjmCategory)
       : null;
   const activeBioParentId: BioplastParentCategoryId | null =
     activeBioCategory === "Semua"
@@ -1350,6 +1444,81 @@ export function ProductsPageView() {
                     </div>
                   )}
                 </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      <div className="h-px bg-[#EAE4D7]" />
+
+      {/* 2D. Specific Sub-Categories of PT Yoewono Jaya Mandiri (7 Sub-Categories / 44 Items) */}
+      <div>
+        <button
+          type="button"
+          onClick={() => setYjmMenuOpen((v) => !v)}
+          className="w-full flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.08em] text-slate-600 hover:text-[#0F3460] mb-2 cursor-pointer"
+        >
+          <span className="flex items-center gap-1.5 min-w-0">
+            <Layers className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+            <span className="truncate font-semibold">{copy.yjmCategoryHeading}</span>
+          </span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 shrink-0 transition-transform ${
+              yjmMenuOpen ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+
+        {yjmMenuOpen && (
+          <div className="space-y-1">
+            <button
+              type="button"
+              onClick={() => handleYjmCategoryChange("Semua")}
+              className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
+                activeCompany === "PT Yoewono Jaya Mandiri" &&
+                activeYjmCategory === "Semua"
+                  ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                  : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+              }`}
+            >
+              <span className="truncate">{copy.allYjmCategories}</span>
+              <span
+                className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                  activeCompany === "PT Yoewono Jaya Mandiri" &&
+                  activeYjmCategory === "Semua"
+                    ? "bg-white/20 text-white"
+                    : "bg-[#F4F0E8] text-slate-500"
+                }`}
+              >
+                {yjmBaseCount}
+              </span>
+            </button>
+
+            {YJM_CATEGORIES.map((cat) => {
+              const active = activeYjmCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => handleYjmCategoryChange(cat.id)}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
+                    active
+                      ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                      : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+                  }`}
+                >
+                  <span className="line-clamp-1">{cat.name[locale]}</span>
+                  <span
+                    className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : "bg-[#F4F0E8] text-slate-500"
+                    }`}
+                  >
+                    {cat.count}
+                  </span>
+                </button>
               );
             })}
           </div>
@@ -1728,6 +1897,11 @@ export function ProductsPageView() {
                   {activeBioCategoryMeta.name[locale]}
                 </span>
               )}
+              {activeYjmCategory !== "Semua" && activeYjmCategoryMeta && (
+                <span className="px-2 py-0.5 rounded-md bg-[#2563EB] text-white font-medium">
+                  {activeYjmCategoryMeta.name[locale]}
+                </span>
+              )}
               {activeCategory !== "Semua" && activeCategoryMeta && (
                 <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB] font-medium">
                   {activeCategoryMeta.label}
@@ -1794,26 +1968,34 @@ export function ProductsPageView() {
                       ? (ASPRA_CATEGORIES as SubCategoryOption[])
                       : subType === "bio"
                         ? (BIOPLAST_PARENT_CATEGORIES as SubCategoryOption[])
-                        : null;
+                        : subType === "yjm"
+                          ? (YJM_CATEGORIES as SubCategoryOption[])
+                          : null;
                 const activeSubId =
                   subType === "ap"
                     ? activeApCategory
                     : subType === "aspra"
                       ? activeAspraCategory
-                      : activeBioCategory;
+                      : subType === "bio"
+                        ? activeBioCategory
+                        : activeYjmCategory;
                 const allSubLabel =
                   subType === "ap"
                     ? copy.allApCategories
                     : subType === "aspra"
                       ? copy.allAspraCategories
-                      : copy.allBioCategories;
+                      : subType === "bio"
+                        ? copy.allBioCategories
+                        : copy.allYjmCategories;
                 const onSelectSub = (id: string) => {
                   if (subType === "ap") {
                     handleApCategoryChange(id as ApCategoryFilter);
                   } else if (subType === "aspra") {
                     handleAspraCategoryChange(id as AspraCategoryFilter);
-                  } else {
+                  } else if (subType === "bio") {
                     handleBioCategoryChange(id as BioCategoryFilter);
+                  } else {
+                    handleYjmCategoryChange(id as YjmCategoryFilter);
                   }
                 };
                 const bioLeafPills =
@@ -2047,7 +2229,9 @@ export function ProductsPageView() {
                   {drawerProduct.dimensions && (
                     <div className="rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] p-3">
                       <div className="text-[10px] font-mono uppercase text-[#2563EB]">
-                        {copy.specDimensions}
+                        {drawerProduct.material === "Mesin"
+                          ? copy.specMachineSpec1
+                          : copy.specDimensions}
                       </div>
                       <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
                         {drawerProduct.dimensions}
@@ -2057,7 +2241,9 @@ export function ProductsPageView() {
                   {drawerProduct.weight && (
                     <div className="rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] p-3">
                       <div className="text-[10px] font-mono uppercase text-[#2563EB]">
-                        {copy.specWeight}
+                        {drawerProduct.material === "Mesin"
+                          ? copy.specMachineSpec2
+                          : copy.specWeight}
                       </div>
                       <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
                         {drawerProduct.weight}

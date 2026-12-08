@@ -12,6 +12,7 @@ import { Locale } from "./LanguageContext";
 import { ASIA_PLASTIK_PRODUCT_TRANSLATIONS } from "@/data/asiaPlastikProducts";
 import { ASPRA_PRODUCT_TRANSLATIONS } from "@/data/aspraProducts";
 import { BIOPLAST_PRODUCT_TRANSLATIONS } from "@/data/bioplastProducts";
+import { YJM_PRODUCT_TRANSLATIONS } from "@/data/yjmProducts";
 
 type TimelineCategory = TimelineMilestone["category"];
 type SubsidiaryCategory = Subsidiary["category"];
@@ -545,6 +546,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       ...ASIA_PLASTIK_PRODUCT_TRANSLATIONS.en,
       ...ASPRA_PRODUCT_TRANSLATIONS.en,
       ...BIOPLAST_PRODUCT_TRANSLATIONS.en,
+      ...YJM_PRODUCT_TRANSLATIONS.en,
     },
   },
 
@@ -987,6 +989,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       ...ASIA_PLASTIK_PRODUCT_TRANSLATIONS.zh,
       ...ASPRA_PRODUCT_TRANSLATIONS.zh,
       ...BIOPLAST_PRODUCT_TRANSLATIONS.zh,
+      ...YJM_PRODUCT_TRANSLATIONS.zh,
     },
   },
 };

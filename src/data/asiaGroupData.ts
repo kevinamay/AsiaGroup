@@ -1,6 +1,7 @@
 import { ASIA_PLASTIK_PRODUCTS } from "./asiaPlastikProducts";
 import { ASPRA_PRODUCTS } from "./aspraProducts";
 import { BIOPLAST_PRODUCTS } from "./bioplastProducts";
+import { YJM_PRODUCTS } from "./yjmProducts";
 import {
   SCRAPED_ENTITY_PRODUCTS,
   type ProductCompanyKey,
@@ -1374,7 +1375,10 @@ export const ASIA_GROUP_DATA = {
     // 2. PT Bioplast Unggul — 134 Produk Lengkap dari 4 Kategori & 18 Sub-Kategori Resmi
     ...BIOPLAST_PRODUCTS,
 
-    // 3. PT Yoewono Jaya Mandiri, PT Jaya Inovatif Masindo & PT Sinergi Abadi Plastik
+    // 3. PT Yoewono Jaya Mandiri (YJM) — 44 Mesin & Lini Produksi dari 7 Sub-Kategori Resmi
+    ...YJM_PRODUCTS,
+
+    // 4. PT Jaya Inovatif Masindo & PT Sinergi Abadi Plastik
     ...SCRAPED_ENTITY_PRODUCTS,
   ] as GalleryProductItem[],
 
