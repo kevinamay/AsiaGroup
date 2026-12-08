@@ -18,10 +18,57 @@ interface ScrollRevealProps {
   className?: string;
 }
 
+type ObserverCallback = (entry: IntersectionObserverEntry) => void;
+
+interface SharedObserverPoolEntry {
+  observer: IntersectionObserver;
+  listeners: Map<Element, ObserverCallback>;
+}
+
+const SHARED_OBSERVER_POOL = new Map<number, SharedObserverPoolEntry>();
+
+function observeWithSharedPool(
+  element: Element,
+  threshold: number,
+  callback: ObserverCallback
+): () => void {
+  let poolEntry = SHARED_OBSERVER_POOL.get(threshold);
+  if (!poolEntry) {
+    const listeners = new Map<Element, ObserverCallback>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const cb = listeners.get(entry.target);
+          if (cb) cb(entry);
+        }
+      },
+      {
+        threshold: [0, threshold, 0.25],
+        rootMargin: "0px 0px -3% 0px",
+      }
+    );
+    poolEntry = { observer, listeners };
+    SHARED_OBSERVER_POOL.set(threshold, poolEntry);
+  }
+
+  poolEntry.listeners.set(element, callback);
+  poolEntry.observer.observe(element);
+
+  return () => {
+    const current = SHARED_OBSERVER_POOL.get(threshold);
+    if (!current) return;
+    current.listeners.delete(element);
+    current.observer.unobserve(element);
+    if (current.listeners.size === 0) {
+      current.observer.disconnect();
+      SHARED_OBSERVER_POOL.delete(threshold);
+    }
+  };
+}
+
 /**
- * Repeatable bi-directional scroll reveal wrapper.
- * Resets smoothly whenever the element leaves the viewport so scrolling
- * back up or down replays the transition cleanly every time.
+ * Repeatable bi-directional scroll reveal wrapper backed by a shared
+ * IntersectionObserver pool so hundreds of product cards animate smoothly at 60fps.
  */
 export function ScrollReveal({
   children,
@@ -42,26 +89,14 @@ export function ScrollReveal({
       return () => window.cancelAnimationFrame(id);
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-
-        if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
-          setRevealed(true);
-        } else if (!entry.isIntersecting) {
-          // Completely outside viewport: reset so future scrolls replay smoothly
-          setRevealed(false);
-        }
-      },
-      {
-        threshold: [0, threshold, 0.25],
-        rootMargin: "0px 0px -3% 0px",
+    return observeWithSharedPool(node, threshold, (entry) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
+        setRevealed(true);
+      } else if (!entry.isIntersecting) {
+        // Completely outside viewport: reset so future scrolls replay smoothly
+        setRevealed(false);
       }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
+    });
   }, [threshold]);
 
   return (

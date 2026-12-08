@@ -2022,7 +2022,8 @@ export function ProductsPageView() {
   );
 
   const renderProductCard = (
-    prod: GalleryProductItem & { categoryLabel: string }
+    prod: GalleryProductItem & { categoryLabel: string },
+    idx = 0
   ) => {
     const meta = getProductMeta(
       prod,
@@ -2033,11 +2034,17 @@ export function ProductsPageView() {
     const isContain = prod.imageFit === "contain";
 
     return (
-      <article
+      <ScrollReveal
         key={prod.id}
-        onClick={() => setDrawerProductId(prod.id)}
-        className="group rounded-2xl bg-white border border-[#EAE4D7] hover:border-[#93C5FD] hover:shadow-[0_12px_32px_rgba(15,52,96,0.08)] transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
+        variant="zoom-in"
+        delayMs={(idx % 3) * 65}
+        threshold={0.04}
+        className="h-full"
       >
+        <article
+          onClick={() => setDrawerProductId(prod.id)}
+          className="h-full group rounded-2xl bg-white border border-[#EAE4D7] hover:border-[#93C5FD] hover:shadow-[0_12px_32px_rgba(15,52,96,0.08)] transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
+        >
         <div>
           <div
             className={`relative aspect-[4/3] overflow-hidden border-b border-[#F0EAE0] flex items-center justify-center ${
@@ -2126,7 +2133,8 @@ export function ProductsPageView() {
             )}
           </button>
         </div>
-      </article>
+        </article>
+      </ScrollReveal>
     );
   };
 
@@ -2550,7 +2558,11 @@ export function ProductsPageView() {
 
                         {subGroups.map(({ cat, items: catItems }) => (
                           <div key={cat.id} className="space-y-3.5">
-                            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-[#EAE4D7]">
+                            <ScrollReveal
+                              variant="fade-right"
+                              threshold={0.05}
+                              className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-[#EAE4D7]"
+                            >
                               <div className="space-y-0.5">
                                 <div className="flex items-center gap-2">
                                   <h3 className="font-serif text-lg sm:text-xl text-[#0F3460]">
@@ -2566,10 +2578,12 @@ export function ProductsPageView() {
                                   </p>
                                 )}
                               </div>
-                            </div>
+                            </ScrollReveal>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-                              {catItems.map((prod) => renderProductCard(prod))}
+                              {catItems.map((prod, idx) =>
+                                renderProductCard(prod, idx)
+                              )}
                             </div>
                           </div>
                         ))}
@@ -2577,7 +2591,7 @@ export function ProductsPageView() {
                     ) : (
                       /* 3-Column Variant A Studio Cards */
                       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-                        {items.map((prod) => renderProductCard(prod))}
+                        {items.map((prod, idx) => renderProductCard(prod, idx))}
                       </div>
                     )}
                   </section>
