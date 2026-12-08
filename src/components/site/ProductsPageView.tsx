@@ -7,17 +7,14 @@ import {
   ArrowRight,
   ArrowUpRight,
   Building2,
-  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ClipboardList,
   ExternalLink,
   Globe,
   Layers,
   MapPin,
   MessageCircle,
-  Plus,
   RotateCcw,
   Search,
   ShieldCheck,
@@ -125,9 +122,7 @@ interface StudioLocaleCopy {
   trustTitle: string;
   trustBody: string;
   mobileFilterBtn: string;
-  rfqCountSuffix: string;
-  sendRfqBtn: string;
-  clearRfqAria: string;
+  orderNowBtn: string;
   clearSearchAria: string;
   descHeading: string;
   specMaterial: string;
@@ -166,7 +161,6 @@ interface StudioLocaleCopy {
   complianceIndustrial: string[];
   complianceMachine: string[];
   complianceResin: string[];
-  rfqWaPrefix: (count: number) => string;
 }
 
 const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
@@ -197,9 +191,7 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     trustBody:
       "Mencakup 3 pabrik kemasan (Food Grade, Halal BPJPH, HACCP, ISO 9001:2015), 2 entitas mesin produksi, dan distributor biji plastik 100% virgin.",
     mobileFilterBtn: "Filter Katalog",
-    rfqCountSuffix: "produk di Daftar RFQ",
-    sendRfqBtn: "Kirim RFQ",
-    clearRfqAria: "Kosongkan daftar RFQ",
+    orderNowBtn: "Pesan Sekarang",
     clearSearchAria: "Hapus pencarian",
     descHeading: "Deskripsi Produk",
     specMaterial: "Material Polimer",
@@ -260,8 +252,6 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
       "TDS Tersedia",
       "Armada Kirim Sendiri",
     ],
-    rfqWaPrefix: (count) =>
-      `Halo Tim Sales Asia Group, saya ingin meminta penawaran RFQ untuk ${count} produk berikut:`,
   },
   en: {
     eyebrowLeft: "Official B2B Catalog",
@@ -290,9 +280,7 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     trustBody:
       "Uniting 3 packaging factories (Food Grade, BPJPH Halal, HACCP, ISO 9001:2015), 2 industrial machinery providers, and 100% virgin resin distribution.",
     mobileFilterBtn: "Catalog Filters",
-    rfqCountSuffix: "items in RFQ List",
-    sendRfqBtn: "Send RFQ",
-    clearRfqAria: "Clear RFQ list",
+    orderNowBtn: "Order Now",
     clearSearchAria: "Clear search",
     descHeading: "Product Description",
     specMaterial: "Polymer Material",
@@ -353,8 +341,6 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
       "TDS Available",
       "In-House Delivery Fleet",
     ],
-    rfqWaPrefix: (count) =>
-      `Hello Asia Group Sales Team, I would like to request an RFQ quotation for the following ${count} products:`,
   },
   zh: {
     eyebrowLeft: "官方 B2B 产品目录",
@@ -383,9 +369,7 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     trustBody:
       "涵盖 3 家塑料包装制造厂（食品级、清真、HACCP、ISO 9001:2015）、2 家饮料及吹瓶机械公司及 100% 原生树脂原料分销。",
     mobileFilterBtn: "筛选目录",
-    rfqCountSuffix: "项已加入询价单",
-    sendRfqBtn: "发送询价",
-    clearRfqAria: "清空询价单",
+    orderNowBtn: "立即订购",
     clearSearchAria: "清除搜索",
     descHeading: "产品说明",
     specMaterial: "聚合物材质",
@@ -429,10 +413,60 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     complianceIndustrial: ["耐化学腐蚀", "ISO 9001:2015", "B2B 堆码标准"],
     complianceMachine: ["交钥匙工业整线", "PLC / 全伺服控制", "售后与备件支持"],
     complianceResin: ["100% 原厂原生颗粒", "非再生料", "提供 TDS 报告", "自有车队配送"],
-    rfqWaPrefix: (count) =>
-      `您好 Asia Group 销售团队，我想就以下 ${count} 款产品申请 B2B 报价：`,
   },
 };
+
+function buildProductOrderWaMessage(
+  prod: GalleryProductItem & { categoryLabel: string },
+  sku: string,
+  copy: StudioLocaleCopy,
+  locale: Locale
+): string {
+  const productType = prod.subCategoryLabel ?? prod.categoryLabel;
+  const materialLabel =
+    prod.material === "Mesin" ? copy.machineLabel : prod.material;
+  const specParts = [prod.dimensions, prod.weight, prod.staticLoad].filter(
+    Boolean
+  );
+  const specLine = specParts.join(" · ");
+
+  if (locale === "en") {
+    return [
+      "Hello Asia Group Sales Team, I would like to order / inquire about the following product:",
+      `• Product Type: ${productType}`,
+      `• Product Name: ${prod.name} (${sku})`,
+      `• Material / Spec: ${materialLabel}`,
+      ...(specLine ? [`• Dimensions / Capacity: ${specLine}`] : []),
+      `• Company: ${prod.entity}`,
+      "",
+      "Please share stock availability, MOQ, and quotation details. Thank you.",
+    ].join("\n");
+  }
+
+  if (locale === "zh") {
+    return [
+      "您好 Asia Group 销售团队，我想咨询 / 订购以下产品：",
+      `• 产品类别：${productType}`,
+      `• 产品名称：${prod.name} (${sku})`,
+      `• 材质 / 类型：${materialLabel}`,
+      ...(specLine ? [`• 规格参数：${specLine}`] : []),
+      `• 所属企业：${prod.entity}`,
+      "",
+      "请提供现货情况、起订量 (MOQ) 及报价单，谢谢！",
+    ].join("\n");
+  }
+
+  return [
+    "Halo Tim Sales Asia Group, saya ingin memesan / menanyakan tipe barang berikut:",
+    `• Tipe / Kategori: ${productType}`,
+    `• Nama Produk: ${prod.name} (${sku})`,
+    `• Material / Jenis: ${materialLabel}`,
+    ...(specLine ? [`• Spesifikasi: ${specLine}`] : []),
+    `• Perusahaan: ${prod.entity}`,
+    "",
+    "Mohon informasi ketersediaan stok, MOQ, dan penawaran harganya. Terima kasih.",
+  ].join("\n");
+}
 
 function getMaterialBadgeStyle(material: string): string {
   const m = material.toUpperCase();
@@ -710,7 +744,6 @@ export function ProductsPageView() {
   );
   const [query, setQuery] = useState("");
   const [drawerProductId, setDrawerProductId] = useState<string | null>(null);
-  const [rfqIds, setRfqIds] = useState<string[]>([]);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   const syncUrlParams = (
@@ -966,12 +999,6 @@ export function ProductsPageView() {
     setActiveMaterial("Semua");
     setQuery("");
     router.replace(pathname, { scroll: false });
-  };
-
-  const toggleRfq = (id: string) => {
-    setRfqIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
   };
 
   const getProductCompanyKey = (p: GalleryProductItem): ProductCompanyKey =>
@@ -1331,16 +1358,6 @@ export function ProductsPageView() {
         BIOPLAST_SUBCATEGORIES.find((c) => c.id === activeBioCategory)
           ?.parentId ??
         null);
-
-  const selectedRfqProducts = data.galleryProducts.filter((p) =>
-    rfqIds.includes(p.id)
-  );
-  const bundledWaText =
-    selectedRfqProducts.length > 0
-      ? `${copy.rfqWaPrefix(selectedRfqProducts.length)} ${selectedRfqProducts
-          .map((p) => `${p.name} (${p.entity})`)
-          .join(", ")}.`
-      : "";
 
   const FilterPanel = (
     <div className="space-y-6">
@@ -2030,7 +2047,9 @@ export function ProductsPageView() {
       companySkuIndexMap[prod.id] ?? 0,
       copy
     );
-    const inRfq = rfqIds.includes(prod.id);
+    const waHref = buildWhatsAppUrl(
+      buildProductOrderWaMessage(prod, meta.sku, copy, locale)
+    );
     const isContain = prod.imageFit === "contain";
 
     return (
@@ -2108,30 +2127,16 @@ export function ProductsPageView() {
             <span className="truncate">{prod.entity}</span>
           </span>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleRfq(prod.id);
-            }}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer shrink-0 ${
-              inRfq
-                ? "bg-[#0F3460] text-white border-[#0F3460]"
-                : "bg-white text-[#0F3460] border-[#DCE6F2] hover:border-[#2563EB]"
-            }`}
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#128C7E] hover:bg-[#0F766E] text-white shadow-xs transition shrink-0"
           >
-            {inRfq ? (
-              <>
-                <Check className="h-3 w-3" />
-                <span>RFQ</span>
-              </>
-            ) : (
-              <>
-                <Plus className="h-3 w-3" />
-                <span>RFQ</span>
-              </>
-            )}
-          </button>
+            <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+            <span>{copy.orderNowBtn}</span>
+          </a>
         </div>
         </article>
       </ScrollReveal>
@@ -2329,31 +2334,6 @@ export function ProductsPageView() {
                 </span>
               )}
             </div>
-
-            {selectedRfqProducts.length > 0 && (
-              <div className="flex items-center gap-2 rounded-full bg-[#0F3460] text-white pl-3.5 pr-1.5 py-1 text-xs shadow-sm">
-                <ClipboardList className="h-3.5 w-3.5 text-[#60A5FA]" />
-                <span>
-                  {selectedRfqProducts.length} {copy.rfqCountSuffix}
-                </span>
-                <a
-                  href={buildWhatsAppUrl(bundledWaText)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] px-3 py-1 text-[11px] font-semibold transition"
-                >
-                  {copy.sendRfqBtn}
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setRfqIds([])}
-                  aria-label={copy.clearRfqAria}
-                  className="p-1 rounded-full hover:bg-white/15 cursor-pointer"
-                >
-                  <X className="h-3 w-3" />
-                </button>
-              </div>
-            )}
           </div>
 
           {companySections.length === 0 ? (
@@ -2828,7 +2808,12 @@ export function ProductsPageView() {
                 </Link>
                 <a
                   href={buildWhatsAppUrl(
-                    `${extra.waPrefillPrefix} ${drawerProduct.name} (${drawerProduct.material}, ${drawerProduct.entity}).`
+                    buildProductOrderWaMessage(
+                      drawerProduct,
+                      drawerMeta.sku,
+                      copy,
+                      locale
+                    )
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
