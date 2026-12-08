@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
-  ArrowRight,
   ArrowUpRight,
   Building2,
   ChevronDown,
@@ -13,7 +12,6 @@ import {
   ExternalLink,
   Globe,
   Layers,
-  MapPin,
   MessageCircle,
   RotateCcw,
   Search,
@@ -2383,61 +2381,6 @@ export function ProductsPageView() {
 
                 return (
                   <section key={group.key} className="space-y-4">
-                    {/* Architectural Company Sub-Category Section Header */}
-                    <ScrollReveal variant="fade-up">
-                      <div className="rounded-2xl bg-white border border-[#EAE4D7] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-[0_2px_12px_rgba(15,52,96,0.03)]">
-                        <div className="space-y-1 min-w-0">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <h2 className="font-serif text-xl sm:text-2xl text-[#0F3460] leading-tight">
-                              {group.key}
-                            </h2>
-                            <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB]">
-                              {items.length} {copy.productsUnit}
-                            </span>
-                          </div>
-                          <p className="text-xs text-slate-600 leading-relaxed">
-                            {group.tagline[locale]}
-                          </p>
-                          <div className="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
-                            <MapPin className="h-3 w-3 shrink-0" />
-                            <span>{group.location}</span>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2 shrink-0">
-                          <a
-                            href={group.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE6F2] bg-[#FBF9F5] hover:bg-[#EFF6FF] hover:border-[#93C5FD] text-[#0F3460] px-3 py-1.5 text-[11px] font-semibold transition"
-                          >
-                            <Globe className="h-3.5 w-3.5 text-[#2563EB]" />
-                            <span>{group.websiteLabel}</span>
-                            <ExternalLink className="h-3 w-3 text-slate-400" />
-                          </a>
-
-                          {activeCompany === "Semua" ? (
-                            <button
-                              type="button"
-                              onClick={() => handleCompanyChange(group.key)}
-                              className="inline-flex items-center gap-1 rounded-xl bg-[#0F3460] hover:bg-[#2563EB] text-white px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer"
-                            >
-                              <span>{copy.focusCompanyBtn}</span>
-                              <ArrowRight className="h-3 w-3" />
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => handleCompanyChange("Semua")}
-                              className="inline-flex items-center gap-1 rounded-xl border border-[#EAE4D7] bg-white hover:bg-[#FBF9F5] text-slate-600 px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer"
-                            >
-                              <span>{copy.showAllCompaniesBtn}</span>
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    </ScrollReveal>
-
                     {/* For CV Asia & PT Asia Plastik (15), PT Asia Pramulia Tbk (10), and PT Bioplast Unggul (4 parent + 18 leaf): Quick Filter Strips + Grouped Sections */}
                     {subGroups && subCategoriesList ? (
                       <div className="space-y-6">
