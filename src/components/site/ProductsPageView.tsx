@@ -153,11 +153,11 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     statCategories: "Kategori",
     companyHeading: "Sub-Kategori Perusahaan",
     allCompanies: "Semua Perusahaan",
-    apCategoryHeading: "Kategori · Asia Plastik (15)",
+    apCategoryHeading: "Asia Plastik (15)",
     allApCategories: "Semua (81)",
-    aspraCategoryHeading: "Kategori · Asia Pramulia (10)",
+    aspraCategoryHeading: "Asia Pramulia (10)",
     allAspraCategories: "Semua (180)",
-    bioCategoryHeading: "Kategori · Bioplast (4)",
+    bioCategoryHeading: "Bioplast Unggul (4)",
     allBioCategories: "Semua (134)",
     categoryHeading: "Kategori Produk",
     materialHeading: "Material / Tipe",
@@ -237,11 +237,11 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     statCategories: "Categories",
     companyHeading: "Company Sub-Categories",
     allCompanies: "All Companies",
-    apCategoryHeading: "Asia Plastik Categories (15)",
+    apCategoryHeading: "Asia Plastik (15)",
     allApCategories: "All (81)",
-    aspraCategoryHeading: "Asia Pramulia Categories (10)",
+    aspraCategoryHeading: "Asia Pramulia (10)",
     allAspraCategories: "All (180)",
-    bioCategoryHeading: "Bioplast Categories (4)",
+    bioCategoryHeading: "Bioplast Unggul (4)",
     allBioCategories: "All (134)",
     categoryHeading: "Product Categories",
     materialHeading: "Material / Type",
@@ -321,11 +321,11 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     statCategories: "产品分类",
     companyHeading: "按企业子分类筛选",
     allCompanies: "全部企业",
-    apCategoryHeading: "Asia Plastik 产品分类 (15)",
+    apCategoryHeading: "Asia Plastik (15)",
     allApCategories: "全部 (81)",
-    aspraCategoryHeading: "Asia Pramulia 产品分类 (10)",
+    aspraCategoryHeading: "Asia Pramulia (10)",
     allAspraCategories: "全部 (180)",
-    bioCategoryHeading: "Bioplast 产品分类 (4)",
+    bioCategoryHeading: "Bioplast (4)",
     allBioCategories: "全部 (134)",
     categoryHeading: "产品分类",
     materialHeading: "材质 / 类型",
@@ -1070,11 +1070,11 @@ export function ProductsPageView() {
         <button
           type="button"
           onClick={() => setApMenuOpen((v) => !v)}
-          className="w-full flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-slate-500 hover:text-[#0F3460] mb-2 cursor-pointer"
+          className="w-full flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.08em] text-slate-600 hover:text-[#0F3460] mb-2 cursor-pointer"
         >
           <span className="flex items-center gap-1.5 min-w-0">
             <Layers className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
-            <span className="truncate">{copy.apCategoryHeading}</span>
+            <span className="truncate font-semibold">{copy.apCategoryHeading}</span>
           </span>
           <ChevronDown
             className={`h-3.5 w-3.5 shrink-0 transition-transform ${
@@ -1145,11 +1145,11 @@ export function ProductsPageView() {
         <button
           type="button"
           onClick={() => setAspraMenuOpen((v) => !v)}
-          className="w-full flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-slate-500 hover:text-[#0F3460] mb-2 cursor-pointer"
+          className="w-full flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.08em] text-slate-600 hover:text-[#0F3460] mb-2 cursor-pointer"
         >
           <span className="flex items-center gap-1.5 min-w-0">
             <Layers className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
-            <span className="truncate">{copy.aspraCategoryHeading}</span>
+            <span className="truncate font-semibold">{copy.aspraCategoryHeading}</span>
           </span>
           <ChevronDown
             className={`h-3.5 w-3.5 shrink-0 transition-transform ${
@@ -1220,11 +1220,11 @@ export function ProductsPageView() {
         <button
           type="button"
           onClick={() => setBioMenuOpen((v) => !v)}
-          className="w-full flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-slate-500 hover:text-[#0F3460] mb-2 cursor-pointer"
+          className="w-full flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.08em] text-slate-600 hover:text-[#0F3460] mb-2 cursor-pointer"
         >
           <span className="flex items-center gap-1.5 min-w-0">
             <Layers className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
-            <span className="truncate">{copy.bioCategoryHeading}</span>
+            <span className="truncate font-semibold">{copy.bioCategoryHeading}</span>
           </span>
           <ChevronDown
             className={`h-3.5 w-3.5 shrink-0 transition-transform ${
