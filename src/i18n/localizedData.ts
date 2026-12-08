@@ -11,6 +11,7 @@ import {
 import { Locale } from "./LanguageContext";
 import { ASIA_PLASTIK_PRODUCT_TRANSLATIONS } from "@/data/asiaPlastikProducts";
 import { ASPRA_PRODUCT_TRANSLATIONS } from "@/data/aspraProducts";
+import { BIOPLAST_PRODUCT_TRANSLATIONS } from "@/data/bioplastProducts";
 
 type TimelineCategory = TimelineMilestone["category"];
 type SubsidiaryCategory = Subsidiary["category"];
@@ -543,51 +544,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
     galleryProducts: {
       ...ASIA_PLASTIK_PRODUCT_TRANSLATIONS.en,
       ...ASPRA_PRODUCT_TRANSLATIONS.en,
-      "gal-soymilk": {
-        name: "Square Soymilk & Dairy Bottles",
-        description:
-          "Ergonomic square-profile bottles ideal for fresh soymilk, dairy drinks, and health beverages.",
-      },
-      "gal-toples-pasta": {
-        name: "Tall Pasta, Nut & Biscuit Jars",
-        description:
-          "Multi-height food-contact PET cylinders for spaghetti, cashews, almonds, and crisp biscuits.",
-      },
-      "gal-toples-modular": {
-        name: "Modular Cylinder Snack Jars",
-        description:
-          "Four modular heights with sleek metallic screw caps for chips, coffee beans, nuts, and dry foods.",
-      },
-      "gal-toples-popcorn": {
-        name: "Handle-Carry Snack & Popcorn Tub",
-        description:
-          "Large-capacity transparent tub with built-in carry handle for popcorn and family snacks.",
-      },
-      "gal-jerigen-seri": {
-        name: "Multi-Size HDPE Jerrycan Series",
-        description:
-          "Standard HDPE jerrycans with red tamper-evident caps for mild chemicals, food liquids, and lubricants.",
-      },
-      "gal-botol-hdpe-seri": {
-        name: "Multi-Capacity HDPE Industrial Bottles",
-        description:
-          "White HDPE bottles with red security seals for agrochemicals, liquid fertilizers, pharma, and industrial liquids.",
-      },
-      "gal-ember-biru": {
-        name: "Heavy-Duty Blue Industrial Pail",
-        description:
-          "Impact-resistant navy pails for chemicals, lubricants, inks, and bulk food ingredients.",
-      },
-      "gal-keranjang-industri": {
-        name: "Industrial & Fishery Crates",
-        description:
-          "Stackable ventilated plastic crates designed for factory logistics, agriculture, and cold-chain seafood.",
-      },
-      "gal-botol-pump": {
-        name: "Amber Cosmetic & Lotion Pump Bottles",
-        description:
-          "Sleek amber PET pump bottles for skincare serums, liquid soaps, shampoos, and hospitality amenities.",
-      },
+      ...BIOPLAST_PRODUCT_TRANSLATIONS.en,
     },
   },
 
@@ -1029,51 +986,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
     galleryProducts: {
       ...ASIA_PLASTIK_PRODUCT_TRANSLATIONS.zh,
       ...ASPRA_PRODUCT_TRANSLATIONS.zh,
-      "gal-soymilk": {
-        name: "方形鲜豆奶与乳品瓶",
-        description:
-          "符合人体工程学的方形瓶身，专为鲜磨豆奶、乳饮料及健康饮品打造。",
-      },
-      "gal-toples-pasta": {
-        name: "意面、坚果与饼干高身储存罐",
-        description:
-          "多高度规格的食品接触级透明 PET 罐，适用于意大利面、腰果、杏仁及脆饼。",
-      },
-      "gal-toples-modular": {
-        name: "模块化金属旋盖零食圆柱罐",
-        description:
-          "四种模块化高度搭配金属质感旋盖，适配薯片、咖啡豆、坚果与干货。",
-      },
-      "gal-toples-popcorn": {
-        name: "便携提手爆米花与家庭分享罐",
-        description:
-          "大容量高透明塑料罐并带一体式提手，专为爆米花与家庭装零食设计。",
-      },
-      "gal-jerigen-seri": {
-        name: "多规格标准 HDPE 塑料桶",
-        description:
-          "配备红色防盗盖的多尺寸 HDPE 塑料桶，适配温和化工液、食品原料与润滑油。",
-      },
-      "gal-botol-hdpe-seri": {
-        name: "多容量 HDPE 工业/农化药瓶",
-        description:
-          "带红色防盗封口的白色高密度 HDPE 瓶，广泛用于农药化肥、医药与化工液体。",
-      },
-      "gal-ember-biru": {
-        name: "深蓝色重型工业圆桶",
-        description:
-          "耐冲击抗跌落的深蓝塑料桶，适用于化工试剂、润滑油、油墨及大宗食品配料。",
-      },
-      "gal-keranjang-industri": {
-        name: "工业与水产冷链透气周转筐",
-        description:
-          "可稳固堆叠的镂空透气塑料筐，专为工厂物流、果蔬农业及海鲜水产冷链运输打造。",
-      },
-      "gal-botol-pump": {
-        name: "琥珀色美妆洗护按压泵瓶",
-        description:
-          "质感优雅的琥珀色 PET 按压泵瓶，适用于护肤品、洗手液、洗发露与星级酒店洗护备品。",
-      },
+      ...BIOPLAST_PRODUCT_TRANSLATIONS.zh,
     },
   },
 };

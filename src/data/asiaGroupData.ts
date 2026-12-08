@@ -1,5 +1,6 @@
 import { ASIA_PLASTIK_PRODUCTS } from "./asiaPlastikProducts";
 import { ASPRA_PRODUCTS } from "./aspraProducts";
+import { BIOPLAST_PRODUCTS } from "./bioplastProducts";
 import {
   SCRAPED_ENTITY_PRODUCTS,
   type ProductCompanyKey,
@@ -103,6 +104,7 @@ export interface GalleryProductItem {
   id: string;
   name: string;
   category: GalleryProductCategory;
+  parentCategoryId?: string;
   subCategoryId?: string;
   subCategoryIds?: string[];
   subCategoryLabel?: string;
@@ -1369,115 +1371,10 @@ export const ASIA_GROUP_DATA = {
     // 1. PT Asia Pramulia Tbk (ASPRA) — 180 Produk Lengkap dari 10 Sub-Kategori Resmi
     ...ASPRA_PRODUCTS,
 
-    // 2. PT Bioplast Unggul — Galeri Kemasan Minuman, Toples, Jerigen, Pail & Krat
-    {
-      id: "gal-soymilk",
-      name: "Botol Minuman Susu Kedelai (Soymilk)",
-      category: "Kemasan Minuman & F&B",
-      material: "HDPE / PET",
-      entity: "PT Bioplast Unggul",
-      companyKey: "PT Bioplast Unggul",
-      description:
-        "Botol persegi ergonomis yang ideal untuk susu kedelai segar, produk susu, dan minuman kesehatan.",
-      image: "/images/crops/prod-soymilk-bottle.jpg",
-      sourceUrl: "https://bioplast.co.id/product-category/kemasan-pet/botol/",
-    },
-    {
-      id: "gal-toples-pasta",
-      name: "Toples Tinggi Pasta, Kacang & Biskuit",
-      category: "Toples & Kemasan Makanan",
-      material: "PET",
-      entity: "PT Bioplast Unggul",
-      companyKey: "PT Bioplast Unggul",
-      description:
-        "Wadah silinder PET food-contact beragam tinggi untuk spageti/pasta, kacang mete, almond, dan kukis.",
-      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-28%20at%2008.23.05.jpeg",
-      sourceUrl: "https://bioplast.co.id/product-category/kemasan-pet/toples/",
-    },
-    {
-      id: "gal-toples-modular",
-      name: "Seri Toples Silinder Modular (Kacang & Keripik)",
-      category: "Toples & Kemasan Makanan",
-      material: "PET",
-      entity: "PT Bioplast Unggul",
-      companyKey: "PT Bioplast Unggul",
-      description:
-        "Toples PET bertutup ulir metalik dalam 4 tinggi modular untuk keripik, biji kopi, kacang, dan makanan kering.",
-      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-28%20at%2008.23.04.jpeg",
-      sourceUrl: "https://bioplast.co.id/product-category/kemasan-pet/toples/",
-    },
-    {
-      id: "gal-toples-popcorn",
-      name: "Toples Jinjing Camilan & Popcorn",
-      category: "Toples & Kemasan Makanan",
-      material: "PET / PP",
-      entity: "PT Bioplast Unggul",
-      companyKey: "PT Bioplast Unggul",
-      description:
-        "Toples transparan berkapasitas besar dengan gagang jinjing praktis untuk popcorn dan camilan keluarga.",
-      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.13.jpeg",
-      sourceUrl: "https://bioplast.co.id/product-category/kemasan-pet/toples/",
-    },
-    {
-      id: "gal-jerigen-seri",
-      name: "Seri Jerigen HDPE Multi-Ukuran",
-      category: "Industri, Kimia & Logistik",
-      material: "HDPE",
-      entity: "PT Bioplast Unggul",
-      companyKey: "PT Bioplast Unggul",
-      description:
-        "Rangkaian jerigen HDPE standar dengan tutup merah segel aman untuk bahan kimia ringan, pangan, dan pelumas.",
-      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.13(2).jpeg",
-      sourceUrl: "https://bioplast.co.id/product-category/kemasan-hdpe/",
-    },
-    {
-      id: "gal-botol-hdpe-seri",
-      name: "Seri Botol HDPE Beragam Kapasitas",
-      category: "Industri, Kimia & Logistik",
-      material: "HDPE",
-      entity: "PT Bioplast Unggul",
-      companyKey: "PT Bioplast Unggul",
-      description:
-        "Botol plastik HDPE putih dengan tutup segel merah untuk produk agrokimia, pupuk cair, farmasi, dan industri.",
-      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.13(1).jpeg",
-      sourceUrl: "https://bioplast.co.id/product-category/kemasan-hdpe/",
-    },
-    {
-      id: "gal-ember-biru",
-      name: "Ember Industri Biru Tugas Berat",
-      category: "Industri, Kimia & Logistik",
-      material: "HDPE / PP",
-      entity: "PT Bioplast Unggul",
-      companyKey: "PT Bioplast Unggul",
-      description:
-        "Pail industri biru tua tahan benturan untuk bahan kimia, pelumas, tinta, serta bahan baku pangan curah.",
-      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.13(3).jpeg",
-      sourceUrl: "https://bioplast.co.id/product-category/ember-kaleng-pp/",
-    },
-    {
-      id: "gal-keranjang-industri",
-      name: "Keranjang Industri & Perikanan",
-      category: "Industri, Kimia & Logistik",
-      material: "HDPE",
-      entity: "PT Bioplast Unggul",
-      companyKey: "PT Bioplast Unggul",
-      description:
-        "Keranjang krat berventilasi yang dapat ditumpuk untuk logistik pabrik, pertanian, serta perikanan rantai dingin.",
-      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.12.jpeg",
-      sourceUrl: "https://bioplast.co.id/product-category/produk-lainnya/krat-industri/",
-    },
-    {
-      id: "gal-botol-pump",
-      name: "Botol Pump Amber Kosmetik & Sabun",
-      category: "Industri, Kimia & Logistik",
-      material: "PET",
-      entity: "PT Bioplast Unggul",
-      companyKey: "PT Bioplast Unggul",
-      description:
-        "Botol pump PET berwarna amber elegan untuk produk perawatan kulit, sabun cair, sampo, dan hotel amenities.",
-      image: "/images/produk%20galery/foto%20produk%20bioplast/WhatsApp%20Image%202025-06-26%20at%2018.46.15.jpeg",
-      sourceUrl: "https://bioplast.co.id/product-category/kemasan-pet/botol/botol-pump-fliptop/",
-    },
+    // 2. PT Bioplast Unggul — 134 Produk Lengkap dari 4 Kategori & 18 Sub-Kategori Resmi
+    ...BIOPLAST_PRODUCTS,
+
+    // 3. PT Yoewono Jaya Mandiri, PT Jaya Inovatif Masindo & PT Sinergi Abadi Plastik
     ...SCRAPED_ENTITY_PRODUCTS,
   ] as GalleryProductItem[],
 

@@ -38,6 +38,12 @@ import {
   type AspraCategoryId,
 } from "@/data/aspraProducts";
 import {
+  BIOPLAST_PARENT_CATEGORIES,
+  BIOPLAST_SUBCATEGORIES,
+  type BioplastParentCategoryId,
+  type BioplastSubCategoryId,
+} from "@/data/bioplastProducts";
+import {
   PRODUCT_COMPANY_GROUPS,
   type ProductCompanyKey,
   resolveProductCompanyKey,
@@ -53,6 +59,10 @@ type CategoryFilter = "Semua" | GalleryProductCategory;
 type CompanyFilter = "Semua" | ProductCompanyKey;
 type ApCategoryFilter = "Semua" | AsiaPlastikCategoryId;
 type AspraCategoryFilter = "Semua" | AspraCategoryId;
+type BioCategoryFilter =
+  | "Semua"
+  | BioplastParentCategoryId
+  | BioplastSubCategoryId;
 
 const MATERIAL_FILTERS = [
   "Semua",
@@ -85,6 +95,8 @@ interface StudioLocaleCopy {
   allApCategories: string;
   aspraCategoryHeading: string;
   allAspraCategories: string;
+  bioCategoryHeading: string;
+  allBioCategories: string;
   categoryHeading: string;
   materialHeading: string;
   machineLabel: string;
@@ -145,6 +157,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allApCategories: "Semua (81)",
     aspraCategoryHeading: "Kategori · Asia Pramulia (10)",
     allAspraCategories: "Semua (180)",
+    bioCategoryHeading: "Kategori · Bioplast (4)",
+    allBioCategories: "Semua (134)",
     categoryHeading: "Kategori Produk",
     materialHeading: "Material / Tipe",
     machineLabel: "Mesin",
@@ -227,6 +241,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allApCategories: "All (81)",
     aspraCategoryHeading: "Asia Pramulia Categories (10)",
     allAspraCategories: "All (180)",
+    bioCategoryHeading: "Bioplast Categories (4)",
+    allBioCategories: "All (134)",
     categoryHeading: "Product Categories",
     materialHeading: "Material / Type",
     machineLabel: "Machinery",
@@ -309,6 +325,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allApCategories: "全部 (81)",
     aspraCategoryHeading: "Asia Pramulia 产品分类 (10)",
     allAspraCategories: "全部 (180)",
+    bioCategoryHeading: "Bioplast 产品分类 (4)",
+    allBioCategories: "全部 (134)",
     categoryHeading: "产品分类",
     materialHeading: "材质 / 类型",
     machineLabel: "机械设备",
@@ -467,6 +485,13 @@ function getProductMeta(
     item.subCategoryId === "petcan" ||
     item.subCategoryId === "toples" ||
     item.subCategoryId === "cap" ||
+    item.subCategoryId === "botol-pet" ||
+    item.subCategoryId === "kaleng-pet" ||
+    item.subCategoryId === "kaleng-pop" ||
+    item.subCategoryId === "toples-pet" ||
+    item.subCategoryId === "toples-bumbu" ||
+    item.subCategoryId === "galon-pet-19-lt" ||
+    item.subCategoryId === "wadah-makanan" ||
     item.id === "ap-56-jerigen-lipat-5-liter" ||
     item.id === "ap-28-galon-pet-19-liter" ||
     item.id === "ap-29-galon-pet-15-liter-with-handle" ||
@@ -484,6 +509,10 @@ function getProductMeta(
         item.subCategoryId === "kaleng-pail-plastik" ||
         item.subCategoryId === "pail" ||
         item.subCategoryId === "cap" ||
+        item.parentCategoryId === "ember-kaleng-pp" ||
+        item.subCategoryId === "keranjang-ayam" ||
+        item.subCategoryId === "krat-industri" ||
+        item.subCategoryId === "wadah-makanan" ||
         item.id === "aspra-070-pot-lulur" ||
         item.id === "aspra-086-thinwall-750ml" ||
         item.id === "aspra-097-egg-tray-kecil" ||
@@ -491,9 +520,6 @@ function getProductMeta(
         item.id === "ap-79-container-soft-shelled-crab" ||
         item.id === "ap-80-clam-basket-type-01" ||
         item.id === "ap-81-clam-basket-type-02" ||
-        item.id === "gal-keranjang-industri" ||
-        item.id === "bio-keranjang-ayam-pp" ||
-        item.id === "bio-wadah-makanan-3cpt" ||
         item.id.includes("ember") ||
         item.id.includes("pail")
       ? "Injection Molding"
@@ -539,6 +565,7 @@ export function ProductsPageView() {
   const initialEntity = searchParams.get("entitas");
   const initialApCat = searchParams.get("apCat");
   const initialAspraCat = searchParams.get("aspraCat");
+  const initialBioCat = searchParams.get("bioCat");
   const resolvedInitialCompany = resolveProductCompanyKey(initialEntity);
   const validInitialApCat =
     initialApCat &&
@@ -549,21 +576,44 @@ export function ProductsPageView() {
     initialAspraCat && ASPRA_CATEGORIES.some((c) => c.id === initialAspraCat)
       ? (initialAspraCat as AspraCategoryId)
       : null;
+  const validInitialBioCat =
+    initialBioCat &&
+    (BIOPLAST_PARENT_CATEGORIES.some((c) => c.id === initialBioCat) ||
+      BIOPLAST_SUBCATEGORIES.some((c) => c.id === initialBioCat))
+      ? (initialBioCat as BioplastParentCategoryId | BioplastSubCategoryId)
+      : null;
 
   const [activeCompany, setActiveCompany] = useState<CompanyFilter>(
     validInitialApCat
       ? "CV Asia & PT Asia Plastik"
       : validInitialAspraCat
         ? "PT Asia Pramulia Tbk"
-        : (resolvedInitialCompany ?? "Semua")
+        : validInitialBioCat
+          ? "PT Bioplast Unggul"
+          : (resolvedInitialCompany ?? "Semua")
   );
   const [activeApCategory, setActiveApCategory] = useState<ApCategoryFilter>(
     validInitialApCat ?? "Semua"
   );
   const [activeAspraCategory, setActiveAspraCategory] =
     useState<AspraCategoryFilter>(validInitialAspraCat ?? "Semua");
+  const [activeBioCategory, setActiveBioCategory] = useState<BioCategoryFilter>(
+    validInitialBioCat ?? "Semua"
+  );
   const [apMenuOpen, setApMenuOpen] = useState<boolean>(true);
   const [aspraMenuOpen, setAspraMenuOpen] = useState<boolean>(true);
+  const [bioMenuOpen, setBioMenuOpen] = useState<boolean>(true);
+  const [bioExpandedParents, setBioExpandedParents] = useState<string[]>(
+    validInitialBioCat
+      ? [
+          BIOPLAST_PARENT_CATEGORIES.find((c) => c.id === validInitialBioCat)
+            ?.id ??
+            BIOPLAST_SUBCATEGORIES.find((c) => c.id === validInitialBioCat)
+              ?.parentId ??
+            "ember-kaleng-pp",
+        ]
+      : ["ember-kaleng-pp", "kemasan-hdpe", "kemasan-pet", "produk-lainnya"]
+  );
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("Semua");
   const [activeMaterial, setActiveMaterial] = useState<string>(
     initialMaterial &&
@@ -582,7 +632,8 @@ export function ProductsPageView() {
     nextMaterial: string,
     nextCompany: CompanyFilter,
     nextApCat: ApCategoryFilter = activeApCategory,
-    nextAspraCat: AspraCategoryFilter = activeAspraCategory
+    nextAspraCat: AspraCategoryFilter = activeAspraCategory,
+    nextBioCat: BioCategoryFilter = activeBioCategory
   ) => {
     const params = new URLSearchParams(searchParams.toString());
     if (nextMaterial === "Semua") params.delete("material");
@@ -597,13 +648,22 @@ export function ProductsPageView() {
     if (nextAspraCat === "Semua") params.delete("aspraCat");
     else params.set("aspraCat", nextAspraCat);
 
+    if (nextBioCat === "Semua") params.delete("bioCat");
+    else params.set("bioCat", nextBioCat);
+
     const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
 
   const handleMaterialChange = (material: string) => {
     setActiveMaterial(material);
-    syncUrlParams(material, activeCompany, activeApCategory, activeAspraCategory);
+    syncUrlParams(
+      material,
+      activeCompany,
+      activeApCategory,
+      activeAspraCategory,
+      activeBioCategory
+    );
   };
 
   const handleCompanyChange = (company: CompanyFilter) => {
@@ -611,47 +671,62 @@ export function ProductsPageView() {
       company === "CV Asia & PT Asia Plastik" ? activeApCategory : "Semua";
     const nextAspra =
       company === "PT Asia Pramulia Tbk" ? activeAspraCategory : "Semua";
+    const nextBio =
+      company === "PT Bioplast Unggul" ? activeBioCategory : "Semua";
     setActiveCompany(company);
     setActiveApCategory(nextAp);
     setActiveAspraCategory(nextAspra);
+    setActiveBioCategory(nextBio);
     if (company === "CV Asia & PT Asia Plastik") setApMenuOpen(true);
     if (company === "PT Asia Pramulia Tbk") setAspraMenuOpen(true);
-    syncUrlParams(activeMaterial, company, nextAp, nextAspra);
+    if (company === "PT Bioplast Unggul") setBioMenuOpen(true);
+    syncUrlParams(activeMaterial, company, nextAp, nextAspra, nextBio);
   };
 
   const handleApCategoryChange = (apCat: ApCategoryFilter) => {
-    const nextCompany: CompanyFilter =
-      apCat === "Semua" && activeCompany === "Semua"
-        ? "CV Asia & PT Asia Plastik"
-        : apCat === "Semua"
-          ? "CV Asia & PT Asia Plastik"
-          : "CV Asia & PT Asia Plastik";
+    const nextCompany: CompanyFilter = "CV Asia & PT Asia Plastik";
     setActiveApCategory(apCat);
     setActiveAspraCategory("Semua");
+    setActiveBioCategory("Semua");
     setActiveCompany(nextCompany);
     setApMenuOpen(true);
     if (apCat !== "Semua") {
       setActiveCategory("Semua");
     }
-    syncUrlParams(activeMaterial, nextCompany, apCat, "Semua");
+    syncUrlParams(activeMaterial, nextCompany, apCat, "Semua", "Semua");
   };
 
   const handleAspraCategoryChange = (aspraCat: AspraCategoryFilter) => {
     const nextCompany: CompanyFilter = "PT Asia Pramulia Tbk";
     setActiveAspraCategory(aspraCat);
     setActiveApCategory("Semua");
+    setActiveBioCategory("Semua");
     setActiveCompany(nextCompany);
     setAspraMenuOpen(true);
     if (aspraCat !== "Semua") {
       setActiveCategory("Semua");
     }
-    syncUrlParams(activeMaterial, nextCompany, "Semua", aspraCat);
+    syncUrlParams(activeMaterial, nextCompany, "Semua", aspraCat, "Semua");
+  };
+
+  const handleBioCategoryChange = (bioCat: BioCategoryFilter) => {
+    const nextCompany: CompanyFilter = "PT Bioplast Unggul";
+    setActiveBioCategory(bioCat);
+    setActiveApCategory("Semua");
+    setActiveAspraCategory("Semua");
+    setActiveCompany(nextCompany);
+    setBioMenuOpen(true);
+    if (bioCat !== "Semua") {
+      setActiveCategory("Semua");
+    }
+    syncUrlParams(activeMaterial, nextCompany, "Semua", "Semua", bioCat);
   };
 
   const handleResetFilters = () => {
     setActiveCompany("Semua");
     setActiveApCategory("Semua");
     setActiveAspraCategory("Semua");
+    setActiveBioCategory("Semua");
     setActiveCategory("Semua");
     setActiveMaterial("Semua");
     setQuery("");
@@ -704,6 +779,15 @@ export function ProductsPageView() {
           return false;
         }
       }
+      if (activeBioCategory !== "Semua") {
+        const matchesBio =
+          p.parentCategoryId === activeBioCategory ||
+          p.subCategoryId === activeBioCategory ||
+          p.subCategoryIds?.includes(activeBioCategory);
+        if (ck !== "PT Bioplast Unggul" || !matchesBio) {
+          return false;
+        }
+      }
       if (activeCategory !== "Semua" && p.category !== activeCategory) {
         return false;
       }
@@ -737,6 +821,7 @@ export function ProductsPageView() {
     activeCompany,
     activeApCategory,
     activeAspraCategory,
+    activeBioCategory,
     activeCategory,
     activeMaterial,
     query,
@@ -780,6 +865,19 @@ export function ProductsPageView() {
         };
       }
 
+      if (group.key === "PT Bioplast Unggul") {
+        const subGroups = BIOPLAST_SUBCATEGORIES.map((cat) => ({
+          cat: cat as SubCategoryOption,
+          items: items.filter((p) => p.subCategoryId === cat.id),
+        })).filter((sg) => sg.items.length > 0);
+        return {
+          group,
+          items: subGroups.flatMap((sg) => sg.items),
+          subType: "bio" as const,
+          subGroups,
+        };
+      }
+
       return {
         group,
         items,
@@ -807,6 +905,14 @@ export function ProductsPageView() {
     () =>
       data.galleryProducts.filter(
         (p) => getProductCompanyKey(p) === "PT Asia Pramulia Tbk"
+      ).length,
+    [data.galleryProducts]
+  );
+
+  const bioBaseCount = useMemo(
+    () =>
+      data.galleryProducts.filter(
+        (p) => getProductCompanyKey(p) === "PT Bioplast Unggul"
       ).length,
     [data.galleryProducts]
   );
@@ -857,6 +963,7 @@ export function ProductsPageView() {
     activeCompany !== "Semua" ||
     activeApCategory !== "Semua" ||
     activeAspraCategory !== "Semua" ||
+    activeBioCategory !== "Semua" ||
     activeCategory !== "Semua" ||
     activeMaterial !== "Semua" ||
     query.trim().length > 0;
@@ -870,6 +977,20 @@ export function ProductsPageView() {
     activeAspraCategory !== "Semua"
       ? ASPRA_CATEGORIES.find((c) => c.id === activeAspraCategory)
       : null;
+  const activeBioCategoryMeta =
+    activeBioCategory !== "Semua"
+      ? BIOPLAST_PARENT_CATEGORIES.find((c) => c.id === activeBioCategory) ??
+        BIOPLAST_SUBCATEGORIES.find((c) => c.id === activeBioCategory) ??
+        null
+      : null;
+  const activeBioParentId: BioplastParentCategoryId | null =
+    activeBioCategory === "Semua"
+      ? null
+      : (BIOPLAST_PARENT_CATEGORIES.find((c) => c.id === activeBioCategory)
+          ?.id ??
+        BIOPLAST_SUBCATEGORIES.find((c) => c.id === activeBioCategory)
+          ?.parentId ??
+        null);
 
   const selectedRfqProducts = data.galleryProducts.filter((p) =>
     rfqIds.includes(p.id)
@@ -1086,6 +1207,149 @@ export function ProductsPageView() {
                     {cat.count}
                   </span>
                 </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      <div className="h-px bg-[#EAE4D7]" />
+
+      {/* 2C. Specific Categories & Nested Sub-Categories of PT Bioplast Unggul (4 Parent / 18 Leaf) */}
+      <div>
+        <button
+          type="button"
+          onClick={() => setBioMenuOpen((v) => !v)}
+          className="w-full flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-slate-500 hover:text-[#0F3460] mb-2 cursor-pointer"
+        >
+          <span className="flex items-center gap-1.5 min-w-0">
+            <Layers className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+            <span className="truncate">{copy.bioCategoryHeading}</span>
+          </span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 shrink-0 transition-transform ${
+              bioMenuOpen ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+
+        {bioMenuOpen && (
+          <div className="space-y-1">
+            <button
+              type="button"
+              onClick={() => handleBioCategoryChange("Semua")}
+              className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
+                activeCompany === "PT Bioplast Unggul" &&
+                activeBioCategory === "Semua"
+                  ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                  : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+              }`}
+            >
+              <span className="truncate">{copy.allBioCategories}</span>
+              <span
+                className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                  activeCompany === "PT Bioplast Unggul" &&
+                  activeBioCategory === "Semua"
+                    ? "bg-white/20 text-white"
+                    : "bg-[#F4F0E8] text-slate-500"
+                }`}
+              >
+                {bioBaseCount}
+              </span>
+            </button>
+
+            {BIOPLAST_PARENT_CATEGORIES.map((parent) => {
+              const parentActive = activeBioCategory === parent.id;
+              const branchActive = activeBioParentId === parent.id;
+              const expanded =
+                bioExpandedParents.includes(parent.id) || branchActive;
+              const children = BIOPLAST_SUBCATEGORIES.filter(
+                (s) => s.parentId === parent.id
+              );
+
+              return (
+                <div key={parent.id} className="space-y-0.5">
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleBioCategoryChange(parent.id);
+                        if (!bioExpandedParents.includes(parent.id)) {
+                          setBioExpandedParents((prev) => [...prev, parent.id]);
+                        }
+                      }}
+                      className={`flex-1 min-w-0 flex items-center justify-between gap-1.5 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
+                        parentActive
+                          ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                          : branchActive
+                            ? "bg-[#EFF6FF] text-[#0F3460] font-semibold"
+                            : "text-slate-700 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+                      }`}
+                    >
+                      <span className="line-clamp-1">{parent.name[locale]}</span>
+                      <span
+                        className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                          parentActive
+                            ? "bg-white/20 text-white"
+                            : "bg-[#F4F0E8] text-slate-500"
+                        }`}
+                      >
+                        {parent.count}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Toggle ${parent.name[locale]}`}
+                      onClick={() =>
+                        setBioExpandedParents((prev) =>
+                          prev.includes(parent.id)
+                            ? prev.filter((x) => x !== parent.id)
+                            : [...prev, parent.id]
+                        )
+                      }
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-[#0F3460] hover:bg-[#F3EFE6] cursor-pointer shrink-0"
+                    >
+                      <ChevronDown
+                        className={`h-3 w-3 transition-transform ${
+                          expanded ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  {expanded && (
+                    <div className="pl-3 ml-2 border-l border-[#EAE4D7] space-y-0.5 py-0.5">
+                      {children.map((sub) => {
+                        const subActive = activeBioCategory === sub.id;
+                        return (
+                          <button
+                            key={sub.id}
+                            type="button"
+                            onClick={() => handleBioCategoryChange(sub.id)}
+                            className={`w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg text-left text-[11px] transition cursor-pointer ${
+                              subActive
+                                ? "bg-[#2563EB] text-white font-semibold shadow-xs"
+                                : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+                            }`}
+                          >
+                            <span className="line-clamp-1">
+                              {sub.name[locale]}
+                            </span>
+                            <span
+                              className={`font-mono text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
+                                subActive
+                                  ? "bg-white/20 text-white"
+                                  : "bg-[#F4F0E8] text-slate-500"
+                              }`}
+                            >
+                              {sub.count}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>
@@ -1459,6 +1723,11 @@ export function ProductsPageView() {
                   {activeAspraCategoryMeta.name[locale]}
                 </span>
               )}
+              {activeBioCategory !== "Semua" && activeBioCategoryMeta && (
+                <span className="px-2 py-0.5 rounded-md bg-[#2563EB] text-white font-medium">
+                  {activeBioCategoryMeta.name[locale]}
+                </span>
+              )}
               {activeCategory !== "Semua" && activeCategoryMeta && (
                 <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB] font-medium">
                   {activeCategoryMeta.label}
@@ -1523,20 +1792,37 @@ export function ProductsPageView() {
                     ? (ASIA_PLASTIK_CATEGORIES as SubCategoryOption[])
                     : subType === "aspra"
                       ? (ASPRA_CATEGORIES as SubCategoryOption[])
-                      : null;
+                      : subType === "bio"
+                        ? (BIOPLAST_PARENT_CATEGORIES as SubCategoryOption[])
+                        : null;
                 const activeSubId =
-                  subType === "ap" ? activeApCategory : activeAspraCategory;
+                  subType === "ap"
+                    ? activeApCategory
+                    : subType === "aspra"
+                      ? activeAspraCategory
+                      : activeBioCategory;
                 const allSubLabel =
                   subType === "ap"
                     ? copy.allApCategories
-                    : copy.allAspraCategories;
+                    : subType === "aspra"
+                      ? copy.allAspraCategories
+                      : copy.allBioCategories;
                 const onSelectSub = (id: string) => {
                   if (subType === "ap") {
                     handleApCategoryChange(id as ApCategoryFilter);
-                  } else {
+                  } else if (subType === "aspra") {
                     handleAspraCategoryChange(id as AspraCategoryFilter);
+                  } else {
+                    handleBioCategoryChange(id as BioCategoryFilter);
                   }
                 };
+                const bioLeafPills =
+                  subType === "bio"
+                    ? BIOPLAST_SUBCATEGORIES.filter(
+                        (s) =>
+                          !activeBioParentId || s.parentId === activeBioParentId
+                      )
+                    : null;
 
                 return (
                   <section key={group.key} className="space-y-4">
@@ -1593,38 +1879,67 @@ export function ProductsPageView() {
                       </div>
                     </div>
 
-                    {/* For CV Asia & PT Asia Plastik (15) and PT Asia Pramulia Tbk (10): Quick Sub-Category Strip + Grouped Sections */}
+                    {/* For CV Asia & PT Asia Plastik (15), PT Asia Pramulia Tbk (10), and PT Bioplast Unggul (4 parent + 18 leaf): Quick Filter Strips + Grouped Sections */}
                     {subGroups && subCategoriesList ? (
-                      <div className="space-y-7">
-                        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                          <button
-                            type="button"
-                            onClick={() => onSelectSub("Semua")}
-                            className={`px-3 py-1.5 rounded-lg text-[11px] whitespace-nowrap border transition cursor-pointer ${
-                              activeSubId === "Semua"
-                                ? "bg-[#0F3460] text-white border-[#0F3460] font-semibold"
-                                : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
-                            }`}
-                          >
-                            {allSubLabel}
-                          </button>
-                          {subCategoriesList.map((cat) => {
-                            const active = activeSubId === cat.id;
-                            return (
-                              <button
-                                key={cat.id}
-                                type="button"
-                                onClick={() => onSelectSub(cat.id)}
-                                className={`px-3 py-1.5 rounded-lg text-[11px] whitespace-nowrap border transition cursor-pointer ${
-                                  active
-                                    ? "bg-[#2563EB] text-white border-[#2563EB] font-semibold shadow-xs"
-                                    : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
-                                }`}
-                              >
-                                {cat.name[locale]} ({cat.count})
-                              </button>
-                            );
-                          })}
+                      <div className="space-y-6">
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                            <button
+                              type="button"
+                              onClick={() => onSelectSub("Semua")}
+                              className={`px-3 py-1.5 rounded-lg text-[11px] whitespace-nowrap border transition cursor-pointer ${
+                                activeSubId === "Semua"
+                                  ? "bg-[#0F3460] text-white border-[#0F3460] font-semibold"
+                                  : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
+                              }`}
+                            >
+                              {allSubLabel}
+                            </button>
+                            {subCategoriesList.map((cat) => {
+                              const active =
+                                activeSubId === cat.id ||
+                                (subType === "bio" &&
+                                  activeBioParentId === cat.id);
+                              return (
+                                <button
+                                  key={cat.id}
+                                  type="button"
+                                  onClick={() => onSelectSub(cat.id)}
+                                  className={`px-3 py-1.5 rounded-lg text-[11px] whitespace-nowrap border transition cursor-pointer ${
+                                    active
+                                      ? "bg-[#2563EB] text-white border-[#2563EB] font-semibold shadow-xs"
+                                      : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
+                                  }`}
+                                >
+                                  {cat.name[locale]} ({cat.count})
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {bioLeafPills && bioLeafPills.length > 0 && (
+                            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                              {bioLeafPills.map((sub) => {
+                                const active = activeBioCategory === sub.id;
+                                return (
+                                  <button
+                                    key={sub.id}
+                                    type="button"
+                                    onClick={() =>
+                                      handleBioCategoryChange(sub.id)
+                                    }
+                                    className={`px-2.5 py-1 rounded-md text-[10px] whitespace-nowrap border transition cursor-pointer ${
+                                      active
+                                        ? "bg-[#0F3460] text-white border-[#0F3460] font-semibold"
+                                        : "bg-[#FBF9F5] text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
+                                    }`}
+                                  >
+                                    {sub.name[locale]} ({sub.count})
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
                         </div>
 
                         {subGroups.map(({ cat, items: catItems }) => (

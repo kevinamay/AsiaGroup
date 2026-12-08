@@ -64,9 +64,9 @@ export const PRODUCT_COMPANY_GROUPS: ProductCompanyGroupMeta[] = [
     rfqDivision: "Plastic Manufacture",
     aliases: ["PT Bioplast Unggul", "Bioplast"],
     tagline: {
-      id: "Pusat manufaktur kemasan wilayah barat — ember & kaleng PP, jerigen HDPE, botol & toples PET, galon 19L, dan krat industri.",
-      en: "West Java packaging hub — PP pails & cans, HDPE chemical jerrycans, PET bottles/jars/pop cans, 19L gallons & industrial crates.",
-      zh: "西爪哇包装生产基地——PP 桶与罐、HDPE 化工桶、PET 瓶/罐/易拉罐、19L 大桶及工业周转筐。",
+      id: "4 kategori utama & 18 sub-kategori lengkap (134 SKU) — Ember & Kaleng PP, Kemasan HDPE, Kemasan PET (Botol, Kaleng & Toples), hingga Galon 19L, Krat & Mesin Sealing.",
+      en: "Complete 4 parent categories & 18 sub-categories (134 SKUs) — PP Buckets & Pails, HDPE Containers, PET Bottles/Cans/Jars, 19L Gallons, Crates & Can Sealers.",
+      zh: "完整的 4 大主类与 18 个子分类（134 款 SKU）——PP 桶与罐、HDPE 化工桶、PET 瓶/易拉罐/调味罐、19 升大桶、周转筐及封罐机。",
     },
   },
   {
@@ -137,90 +137,6 @@ export const SCRAPED_ENTITY_PRODUCTS: (GalleryProductItem & {
   category: GalleryProductCategory;
   companyKey: ProductCompanyKey;
 })[] = [
-  // =========================================================================
-  // 3. PT BIOPLAST UNGGUL (bioplast.co.id) — 6 tambahan kategori resmi
-  // =========================================================================
-  {
-    id: "bio-pail-pp-10l",
-    name: "Pail & Kaleng PP (Seri DL, Eco & Pull-Up 1L–20L)",
-    category: "Industri, Kimia & Logistik",
-    material: "PP",
-    entity: "PT Bioplast Unggul",
-    companyKey: "PT Bioplast Unggul",
-    description:
-      "Ember dan kaleng plastik PP ukuran kecil, sedang, hingga besar (750 ml – 20 L) dengan tutup pull-up kedap untuk cat, makanan, dan kimia.",
-    image: "/images/produk-entitas/bioplast/pail-pp-10l.webp",
-    imageFit: "contain",
-    sourceUrl: "https://bioplast.co.id/product-category/ember-kaleng-pp/",
-  },
-  {
-    id: "bio-jerigen-chemical-30l",
-    name: "Jerigen HDPE Chemical Biru Double Layer (20L–32,5L)",
-    category: "Industri, Kimia & Logistik",
-    material: "HDPE",
-    entity: "PT Bioplast Unggul",
-    companyKey: "PT Bioplast Unggul",
-    description:
-      "Jerigen industri HDPE tugas berat berstruktur double layer (seri MC & CH-B 20 L, 25 L, 30 L, 32,5 L) tahan korosi kimia dan aman ditumpuk.",
-    image: "/images/produk-entitas/bioplast/jerigen-hdpe-chemical-30l.webp",
-    imageFit: "cover",
-    sourceUrl: "https://bioplast.co.id/product-category/kemasan-hdpe/",
-  },
-  {
-    id: "bio-pop-can-pet",
-    name: "Kaleng PET & Pop Can Bening (250 ml – 650 ml)",
-    category: "Kemasan Minuman & F&B",
-    material: "PET",
-    entity: "PT Bioplast Unggul",
-    companyKey: "PT Bioplast Unggul",
-    description:
-      "Seri PET Can dan Pop Can sejernih kristal untuk minuman kafe, teh, cold brew, serta camilan dengan penutup seam-top kedap udara.",
-    image: "/images/produk-entitas/bioplast/pop-can-pet-350ml.webp",
-    imageFit: "cover",
-    sourceUrl: "https://bioplast.co.id/product-category/kemasan-pet/kaleng-pet-id/",
-  },
-  {
-    id: "bio-galon-pet-19l",
-    name: "Galon Air Mineral PET 19 Liter Bioplast",
-    category: "Kemasan Minuman & F&B",
-    material: "PET",
-    entity: "PT Bioplast Unggul",
-    companyKey: "PT Bioplast Unggul",
-    description:
-      "Galon air minum PET 19 liter food-grade BPA-Free (varian bening & biru) berdiameter 270 mm dengan kejernihan dan kekuatan bentur tinggi.",
-    image: "/images/produk-entitas/bioplast/galon-pet-19l.webp",
-    imageFit: "contain",
-    sourceUrl: "https://bioplast.co.id/product/galon-pet-19-lt/",
-  },
-  {
-    id: "bio-keranjang-ayam-pp",
-    name: "Keranjang Ayam PP (Kecil & Besar)",
-    category: "Industri, Kimia & Logistik",
-    material: "PP",
-    entity: "PT Bioplast Unggul",
-    companyKey: "PT Bioplast Unggul",
-    description:
-      "Krat pengangkut unggas berbahan PP impact-resistant dengan ventilasi optimal dan pintu akses atas untuk distribusi peternakan.",
-    image: "/images/produk-entitas/bioplast/keranjang-ayam-pp.webp",
-    imageFit: "cover",
-    sourceUrl:
-      "https://bioplast.co.id/product-category/produk-lainnya/keranjang-ayam/",
-  },
-  {
-    id: "bio-wadah-makanan-3cpt",
-    name: "Wadah Makanan 3-Sekat & Mesin Sealing Kaleng",
-    category: "Toples & Kemasan Makanan",
-    material: "PP",
-    entity: "PT Bioplast Unggul",
-    companyKey: "PT Bioplast Unggul",
-    description:
-      "Food container 3 kompartemen food-grade tahan panas untuk katering & bento, didukung ketersediaan mesin sealing kaleng PET portable.",
-    image: "/images/produk-entitas/bioplast/wadah-makanan-3cpt.webp",
-    imageFit: "cover",
-    sourceUrl:
-      "https://bioplast.co.id/product-category/produk-lainnya/wadah-makanan/",
-  },
-
   // =========================================================================
   // 4. PT YOEWONO JAYA MANDIRI (yjmmachine.com/projects) — 12 lini mesin resmi
   // =========================================================================
