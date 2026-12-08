@@ -434,8 +434,8 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         },
       ],
       credibilityTag: "Kredibilitas Industri",
-      credibilityHeading: "Dipercaya 50+ Mitra Industri & Tersertifikasi Resmi",
-      credibilityBtn: "Lihat 40 Pelanggan & Detail Sertifikasi",
+      credibilityHeading: "Dipercaya 60+ Mitra Industri & Tersertifikasi Resmi",
+      credibilityBtn: "Lihat 67 Pelanggan & Detail Sertifikasi",
     },
     about: {
       badge: "Tentang Kami · 1962–2025",
@@ -818,8 +818,8 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       ],
       credibilityTag: "Industrial Credibility",
       credibilityHeading:
-        "Trusted by 50+ Industry Partners & Officially Certified",
-      credibilityBtn: "View 40 Customers & Certification Details",
+        "Trusted by 60+ Industry Partners & Officially Certified",
+      credibilityBtn: "View 67 Customers & Certification Details",
     },
     about: {
       badge: "About Us · 1962–2025",
@@ -1207,8 +1207,8 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         },
       ],
       credibilityTag: "行业公信力",
-      credibilityHeading: "携手 50+ 行业领军合作伙伴 · 权威体系认证",
-      credibilityBtn: "查看 40 家合作客户与认证详情",
+      credibilityHeading: "携手 60+ 行业领军合作伙伴 · 权威体系认证",
+      credibilityBtn: "查看 67 家合作客户与认证详情",
     },
     about: {
       badge: "关于我们 · 1962–2025",

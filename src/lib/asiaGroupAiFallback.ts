@@ -415,9 +415,9 @@ export function generateGroundedFallbackReply(
 
     if (locale === "en") {
       return {
-        reply: `Asia Group holds 5 official verifications & certifications and is trusted by 40+ major Indonesian/multinational partners (including Indofood, Greenfields, Nippon Paint, Kimia Farma, Wilmar, MS Glow) plus 500+ B2B resin clients:\n\n${certsList}`,
+        reply: `Asia Group holds 5 official verifications & certifications and is trusted by 60+ major Indonesian/multinational partners (including Indofood, Greenfields, Nippon Paint, Kimia Farma, Wilmar, MS Glow) plus 500+ B2B resin clients:\n\n${certsList}`,
         links: [
-          { label: "Certifications & 40+ Partners", href: "/kredibilitas" },
+          { label: "Certifications & 60+ Partners", href: "/kredibilitas" },
           { label: "Company Profile PDF", href: "/company-profile" },
         ],
         suggestions: [
@@ -429,9 +429,9 @@ export function generateGroundedFallbackReply(
     }
     if (locale === "zh") {
       return {
-        reply: `Asia Group 持有 5 项官方权威资质认证，并深受 40 余家知名企业及 500+ B2B 树脂客户信赖（包括 Indofood、Greenfields、Nippon Paint、Kimia Farma、Wilmar 等）：\n\n${certsList}`,
+        reply: `Asia Group 持有 5 项官方权威资质认证，并深受 60 余家知名企业及 500+ B2B 树脂客户信赖（包括 Indofood、Greenfields、Nippon Paint、Kimia Farma、Wilmar 等）：\n\n${certsList}`,
         links: [
-          { label: "查看证书与 40+ 客户", href: "/kredibilitas" },
+          { label: "查看证书与 60+ 客户", href: "/kredibilitas" },
           { label: "集团宣传册 PDF", href: "/company-profile" },
         ],
         suggestions: [
@@ -442,7 +442,7 @@ export function generateGroundedFallbackReply(
       };
     }
     return {
-      reply: `Asia Group memiliki 5 sertifikasi & standar resmi serta dipercaya oleh 40+ mitra industri terkemuka (seperti Indofood, Greenfields, Nippon Paint, Kimia Farma, Wilmar, MS Glow) dan 500+ klien B2B lini resin:\n\n${certsList}`,
+      reply: `Asia Group memiliki 5 sertifikasi & standar resmi serta dipercaya oleh 60+ mitra industri terkemuka (seperti Indofood, Greenfields, Nippon Paint, Kimia Farma, Wilmar, MS Glow) dan 500+ klien B2B lini resin:\n\n${certsList}`,
       links: [
         { label: "Lihat Detail Sertifikasi & Mitra", href: "/kredibilitas" },
         { label: "Unduh Company Profile PDF", href: "/company-profile" },
