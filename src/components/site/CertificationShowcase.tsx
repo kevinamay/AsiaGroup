@@ -2,12 +2,9 @@
 
 import { useEffect, useState } from "react";
 import {
-  Building2,
-  Calendar,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  MapPin,
   ShieldCheck,
   X,
   ZoomIn,
@@ -16,9 +13,6 @@ import { CertificationItem } from "@/data/asiaGroupData";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
-import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
-
-const RENEWAL_CERT_IDS = new Set(["halal", "haccp", "iso9001"]);
 
 interface CertificationShowcaseProps {
   showDetailsBox?: boolean;
@@ -31,7 +25,6 @@ export function CertificationShowcase({
 }: CertificationShowcaseProps) {
   const { locale } = useLanguage();
   const t = UI_TRANSLATIONS[locale].certShowcase;
-  const credExtra = EXTRA_FEATURE_TEXTS[locale].credibilityExtra;
   const certifications = getLocalizedAsiaGroupData(locale).certifications;
 
   const [selectedCertId, setSelectedCertId] = useState<string | null>(
@@ -154,7 +147,7 @@ export function CertificationShowcase({
                 </span>
               </button>
 
-              <div className="lg:col-span-9 p-5 sm:p-8 flex flex-col justify-between gap-4">
+              <div className="lg:col-span-9 p-5 sm:p-8 flex flex-col justify-center gap-4">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#2563EB]">
@@ -186,66 +179,6 @@ export function CertificationShowcase({
                           {item}
                         </span>
                       ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="pt-4 border-t border-[#F0EAE0] grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
-                  <div className="flex items-start gap-2">
-                    <Building2 className="h-3.5 w-3.5 text-[#2563EB] mt-0.5 shrink-0" />
-                    <div>
-                      <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                        {t.holderIssuerLabel}
-                      </div>
-                      <div className="font-semibold text-[#0F3460]">
-                        {cert.holder}
-                      </div>
-                      <div className="text-[11px] text-slate-500">
-                        {cert.issuer}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2">
-                    <Calendar className="h-3.5 w-3.5 text-[#2563EB] mt-0.5 shrink-0" />
-                    <div>
-                      <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                        {t.validityLabel}
-                      </div>
-                      {cert.initialDate && (
-                        <div>
-                          {t.initialPrefix} {cert.initialDate}
-                        </div>
-                      )}
-                      {cert.issuedDate && (
-                        <div>
-                          {t.issuedPrefix} {cert.issuedDate}
-                        </div>
-                      )}
-                      {cert.validUntil && (
-                        <div className="font-semibold text-[#0F3460]">
-                          {t.untilPrefix} {cert.validUntil}
-                        </div>
-                      )}
-                      <div className="mt-1 inline-flex items-center rounded-full bg-[#EFF6FF] text-[#2563EB] px-2.5 py-0.5 text-[10px] font-semibold">
-                        {RENEWAL_CERT_IDS.has(cert.id)
-                          ? credExtra.renewalStatus
-                          : credExtra.activeStatus}
-                      </div>
-                    </div>
-                  </div>
-
-                  {cert.address && (
-                    <div className="flex items-start gap-2">
-                      <MapPin className="h-3.5 w-3.5 text-[#2563EB] mt-0.5 shrink-0" />
-                      <div>
-                        <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                          {t.locationLabel}
-                        </div>
-                        <div className="text-[11px] text-slate-600 leading-snug">
-                          {cert.address}
-                        </div>
-                      </div>
                     </div>
                   )}
                 </div>
