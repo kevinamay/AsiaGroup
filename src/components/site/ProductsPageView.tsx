@@ -714,12 +714,12 @@ export function ProductsPageView() {
   const [activeSiaCategory, setActiveSiaCategory] = useState<SiaCategoryFilter>(
     validInitialSiaCat ?? "Semua"
   );
-  const [apMenuOpen, setApMenuOpen] = useState<boolean>(true);
-  const [aspraMenuOpen, setAspraMenuOpen] = useState<boolean>(true);
-  const [bioMenuOpen, setBioMenuOpen] = useState<boolean>(true);
-  const [yjmMenuOpen, setYjmMenuOpen] = useState<boolean>(true);
-  const [jimMenuOpen, setJimMenuOpen] = useState<boolean>(true);
-  const [siaMenuOpen, setSiaMenuOpen] = useState<boolean>(true);
+  const [apMenuOpen, setApMenuOpen] = useState<boolean>(Boolean(validInitialApCat));
+  const [aspraMenuOpen, setAspraMenuOpen] = useState<boolean>(Boolean(validInitialAspraCat));
+  const [bioMenuOpen, setBioMenuOpen] = useState<boolean>(Boolean(validInitialBioCat));
+  const [yjmMenuOpen, setYjmMenuOpen] = useState<boolean>(Boolean(validInitialYjmCat));
+  const [jimMenuOpen, setJimMenuOpen] = useState<boolean>(Boolean(validInitialJimCat));
+  const [siaMenuOpen, setSiaMenuOpen] = useState<boolean>(Boolean(validInitialSiaCat));
   const [bioExpandedParents, setBioExpandedParents] = useState<string[]>(
     validInitialBioCat
       ? [
@@ -729,7 +729,7 @@ export function ProductsPageView() {
               ?.parentId ??
             "ember-kaleng-pp",
         ]
-      : ["ember-kaleng-pp", "kemasan-hdpe", "kemasan-pet", "produk-lainnya"]
+      : []
   );
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("Semua");
   const [activeMaterial, setActiveMaterial] = useState<string>(
