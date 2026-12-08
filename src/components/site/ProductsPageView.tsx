@@ -52,6 +52,10 @@ import {
   type JimCategoryId,
 } from "@/data/jimProducts";
 import {
+  SIAPLAST_CATEGORIES,
+  type SiaplastCategoryId,
+} from "@/data/siaplastProducts";
+import {
   PRODUCT_COMPANY_GROUPS,
   type ProductCompanyKey,
   resolveProductCompanyKey,
@@ -73,6 +77,7 @@ type BioCategoryFilter =
   | BioplastSubCategoryId;
 type YjmCategoryFilter = "Semua" | YjmCategoryId;
 type JimCategoryFilter = "Semua" | JimCategoryId;
+type SiaCategoryFilter = "Semua" | SiaplastCategoryId;
 
 const MATERIAL_FILTERS = [
   "Semua",
@@ -111,6 +116,8 @@ interface StudioLocaleCopy {
   allYjmCategories: string;
   jimCategoryHeading: string;
   allJimCategories: string;
+  siaCategoryHeading: string;
+  allSiaCategories: string;
   categoryHeading: string;
   materialHeading: string;
   machineLabel: string;
@@ -132,6 +139,7 @@ interface StudioLocaleCopy {
   specResinType: string;
   specResinApp: string;
   specResinStock: string;
+  specResinGrade: string;
   specDimensions: string;
   specWeight: string;
   specMachineSpec1: string;
@@ -179,6 +187,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allYjmCategories: "Semua (37)",
     jimCategoryHeading: "Jaya Inovatif Masindo (8)",
     allJimCategories: "Semua (38)",
+    siaCategoryHeading: "Siaplast Virgin Resin (4)",
+    allSiaCategories: "Semua (10)",
     categoryHeading: "Kategori Produk",
     materialHeading: "Material / Tipe",
     machineLabel: "Mesin",
@@ -201,6 +211,7 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     specResinType: "Jenis Biji Plastik",
     specResinApp: "Aplikasi Mesin",
     specResinStock: "Gudang & Keaslian",
+    specResinGrade: "Kemasan & Jaminan",
     standardsHeading: "Standar & Keunggulan Relevan",
     specDimensions: "Dimensi",
     specWeight: "Berat",
@@ -269,6 +280,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allYjmCategories: "All (37)",
     jimCategoryHeading: "Jaya Inovatif Masindo (8)",
     allJimCategories: "All (38)",
+    siaCategoryHeading: "Siaplast Virgin Resin (4)",
+    allSiaCategories: "All (10)",
     categoryHeading: "Product Categories",
     materialHeading: "Material / Type",
     machineLabel: "Machinery",
@@ -291,6 +304,7 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     specResinType: "Resin Polymer",
     specResinApp: "Machine Applications",
     specResinStock: "Warehouses & Purity",
+    specResinGrade: "Packaging & Purity",
     standardsHeading: "Relevant Standards & Highlights",
     specDimensions: "Dimensions",
     specWeight: "Weight",
@@ -359,6 +373,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allYjmCategories: "全部 (37)",
     jimCategoryHeading: "Jaya Inovatif JIM (8)",
     allJimCategories: "全部 (38)",
+    siaCategoryHeading: "Siaplast 原生树脂 (4)",
+    allSiaCategories: "全部 (10)",
     categoryHeading: "产品分类",
     materialHeading: "材质 / 类型",
     machineLabel: "机械设备",
@@ -381,6 +397,7 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     specResinType: "树脂类型",
     specResinApp: "适用加工工艺",
     specResinStock: "仓储与纯度",
+    specResinGrade: "包装与品质",
     standardsHeading: "相关标准与优势",
     specDimensions: "规格尺寸",
     specWeight: "产品重量",
@@ -602,6 +619,7 @@ export function ProductsPageView() {
   const initialBioCat = searchParams.get("bioCat");
   const initialYjmCat = searchParams.get("yjmCat");
   const initialJimCat = searchParams.get("jimCat");
+  const initialSiaCat = searchParams.get("siaCat");
   const resolvedInitialCompany = resolveProductCompanyKey(initialEntity);
   const validInitialApCat =
     initialApCat &&
@@ -626,6 +644,10 @@ export function ProductsPageView() {
     initialJimCat && JIM_CATEGORIES.some((c) => c.id === initialJimCat)
       ? (initialJimCat as JimCategoryId)
       : null;
+  const validInitialSiaCat =
+    initialSiaCat && SIAPLAST_CATEGORIES.some((c) => c.id === initialSiaCat)
+      ? (initialSiaCat as SiaplastCategoryId)
+      : null;
 
   const [activeCompany, setActiveCompany] = useState<CompanyFilter>(
     validInitialApCat
@@ -638,7 +660,9 @@ export function ProductsPageView() {
             ? "PT Yoewono Jaya Mandiri"
             : validInitialJimCat
               ? "PT Jaya Inovatif Masindo"
-              : (resolvedInitialCompany ?? "Semua")
+              : validInitialSiaCat
+                ? "PT Sinergi Abadi Plastik"
+                : (resolvedInitialCompany ?? "Semua")
   );
   const [activeApCategory, setActiveApCategory] = useState<ApCategoryFilter>(
     validInitialApCat ?? "Semua"
@@ -654,11 +678,15 @@ export function ProductsPageView() {
   const [activeJimCategory, setActiveJimCategory] = useState<JimCategoryFilter>(
     validInitialJimCat ?? "Semua"
   );
+  const [activeSiaCategory, setActiveSiaCategory] = useState<SiaCategoryFilter>(
+    validInitialSiaCat ?? "Semua"
+  );
   const [apMenuOpen, setApMenuOpen] = useState<boolean>(true);
   const [aspraMenuOpen, setAspraMenuOpen] = useState<boolean>(true);
   const [bioMenuOpen, setBioMenuOpen] = useState<boolean>(true);
   const [yjmMenuOpen, setYjmMenuOpen] = useState<boolean>(true);
   const [jimMenuOpen, setJimMenuOpen] = useState<boolean>(true);
+  const [siaMenuOpen, setSiaMenuOpen] = useState<boolean>(true);
   const [bioExpandedParents, setBioExpandedParents] = useState<string[]>(
     validInitialBioCat
       ? [
@@ -691,7 +719,8 @@ export function ProductsPageView() {
     nextAspraCat: AspraCategoryFilter = activeAspraCategory,
     nextBioCat: BioCategoryFilter = activeBioCategory,
     nextYjmCat: YjmCategoryFilter = activeYjmCategory,
-    nextJimCat: JimCategoryFilter = activeJimCategory
+    nextJimCat: JimCategoryFilter = activeJimCategory,
+    nextSiaCat: SiaCategoryFilter = activeSiaCategory
   ) => {
     const params = new URLSearchParams(searchParams.toString());
     if (nextMaterial === "Semua") params.delete("material");
@@ -715,6 +744,9 @@ export function ProductsPageView() {
     if (nextJimCat === "Semua") params.delete("jimCat");
     else params.set("jimCat", nextJimCat);
 
+    if (nextSiaCat === "Semua") params.delete("siaCat");
+    else params.set("siaCat", nextSiaCat);
+
     const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
@@ -728,7 +760,8 @@ export function ProductsPageView() {
       activeAspraCategory,
       activeBioCategory,
       activeYjmCategory,
-      activeJimCategory
+      activeJimCategory,
+      activeSiaCategory
     );
   };
 
@@ -743,17 +776,21 @@ export function ProductsPageView() {
       company === "PT Yoewono Jaya Mandiri" ? activeYjmCategory : "Semua";
     const nextJim =
       company === "PT Jaya Inovatif Masindo" ? activeJimCategory : "Semua";
+    const nextSia =
+      company === "PT Sinergi Abadi Plastik" ? activeSiaCategory : "Semua";
     setActiveCompany(company);
     setActiveApCategory(nextAp);
     setActiveAspraCategory(nextAspra);
     setActiveBioCategory(nextBio);
     setActiveYjmCategory(nextYjm);
     setActiveJimCategory(nextJim);
+    setActiveSiaCategory(nextSia);
     if (company === "CV Asia & PT Asia Plastik") setApMenuOpen(true);
     if (company === "PT Asia Pramulia Tbk") setAspraMenuOpen(true);
     if (company === "PT Bioplast Unggul") setBioMenuOpen(true);
     if (company === "PT Yoewono Jaya Mandiri") setYjmMenuOpen(true);
     if (company === "PT Jaya Inovatif Masindo") setJimMenuOpen(true);
+    if (company === "PT Sinergi Abadi Plastik") setSiaMenuOpen(true);
     syncUrlParams(
       activeMaterial,
       company,
@@ -761,7 +798,8 @@ export function ProductsPageView() {
       nextAspra,
       nextBio,
       nextYjm,
-      nextJim
+      nextJim,
+      nextSia
     );
   };
 
@@ -772,6 +810,7 @@ export function ProductsPageView() {
     setActiveBioCategory("Semua");
     setActiveYjmCategory("Semua");
     setActiveJimCategory("Semua");
+    setActiveSiaCategory("Semua");
     setActiveCompany(nextCompany);
     setApMenuOpen(true);
     if (apCat !== "Semua") {
@@ -781,6 +820,7 @@ export function ProductsPageView() {
       activeMaterial,
       nextCompany,
       apCat,
+      "Semua",
       "Semua",
       "Semua",
       "Semua",
@@ -795,6 +835,7 @@ export function ProductsPageView() {
     setActiveBioCategory("Semua");
     setActiveYjmCategory("Semua");
     setActiveJimCategory("Semua");
+    setActiveSiaCategory("Semua");
     setActiveCompany(nextCompany);
     setAspraMenuOpen(true);
     if (aspraCat !== "Semua") {
@@ -805,6 +846,7 @@ export function ProductsPageView() {
       nextCompany,
       "Semua",
       aspraCat,
+      "Semua",
       "Semua",
       "Semua",
       "Semua"
@@ -818,6 +860,7 @@ export function ProductsPageView() {
     setActiveAspraCategory("Semua");
     setActiveYjmCategory("Semua");
     setActiveJimCategory("Semua");
+    setActiveSiaCategory("Semua");
     setActiveCompany(nextCompany);
     setBioMenuOpen(true);
     if (bioCat !== "Semua") {
@@ -830,6 +873,7 @@ export function ProductsPageView() {
       "Semua",
       bioCat,
       "Semua",
+      "Semua",
       "Semua"
     );
   };
@@ -841,6 +885,7 @@ export function ProductsPageView() {
     setActiveAspraCategory("Semua");
     setActiveBioCategory("Semua");
     setActiveJimCategory("Semua");
+    setActiveSiaCategory("Semua");
     setActiveCompany(nextCompany);
     setYjmMenuOpen(true);
     if (yjmCat !== "Semua") {
@@ -853,6 +898,7 @@ export function ProductsPageView() {
       "Semua",
       "Semua",
       yjmCat,
+      "Semua",
       "Semua"
     );
   };
@@ -864,6 +910,7 @@ export function ProductsPageView() {
     setActiveAspraCategory("Semua");
     setActiveBioCategory("Semua");
     setActiveYjmCategory("Semua");
+    setActiveSiaCategory("Semua");
     setActiveCompany(nextCompany);
     setJimMenuOpen(true);
     if (jimCat !== "Semua") {
@@ -876,7 +923,33 @@ export function ProductsPageView() {
       "Semua",
       "Semua",
       "Semua",
-      jimCat
+      jimCat,
+      "Semua"
+    );
+  };
+
+  const handleSiaCategoryChange = (siaCat: SiaCategoryFilter) => {
+    const nextCompany: CompanyFilter = "PT Sinergi Abadi Plastik";
+    setActiveSiaCategory(siaCat);
+    setActiveApCategory("Semua");
+    setActiveAspraCategory("Semua");
+    setActiveBioCategory("Semua");
+    setActiveYjmCategory("Semua");
+    setActiveJimCategory("Semua");
+    setActiveCompany(nextCompany);
+    setSiaMenuOpen(true);
+    if (siaCat !== "Semua") {
+      setActiveCategory("Semua");
+    }
+    syncUrlParams(
+      activeMaterial,
+      nextCompany,
+      "Semua",
+      "Semua",
+      "Semua",
+      "Semua",
+      "Semua",
+      siaCat
     );
   };
 
@@ -887,6 +960,7 @@ export function ProductsPageView() {
     setActiveBioCategory("Semua");
     setActiveYjmCategory("Semua");
     setActiveJimCategory("Semua");
+    setActiveSiaCategory("Semua");
     setActiveCategory("Semua");
     setActiveMaterial("Semua");
     setQuery("");
@@ -964,6 +1038,14 @@ export function ProductsPageView() {
           return false;
         }
       }
+      if (activeSiaCategory !== "Semua") {
+        if (
+          ck !== "PT Sinergi Abadi Plastik" ||
+          p.subCategoryId !== activeSiaCategory
+        ) {
+          return false;
+        }
+      }
       if (activeCategory !== "Semua" && p.category !== activeCategory) {
         return false;
       }
@@ -1000,6 +1082,7 @@ export function ProductsPageView() {
     activeBioCategory,
     activeYjmCategory,
     activeJimCategory,
+    activeSiaCategory,
     activeCategory,
     activeMaterial,
     query,
@@ -1082,6 +1165,19 @@ export function ProductsPageView() {
         };
       }
 
+      if (group.key === "PT Sinergi Abadi Plastik") {
+        const subGroups = SIAPLAST_CATEGORIES.map((cat) => ({
+          cat: cat as SubCategoryOption,
+          items: items.filter((p) => p.subCategoryId === cat.id),
+        })).filter((sg) => sg.items.length > 0);
+        return {
+          group,
+          items: subGroups.flatMap((sg) => sg.items),
+          subType: "sia" as const,
+          subGroups,
+        };
+      }
+
       return {
         group,
         items,
@@ -1137,6 +1233,14 @@ export function ProductsPageView() {
     [data.galleryProducts]
   );
 
+  const siaBaseCount = useMemo(
+    () =>
+      data.galleryProducts.filter(
+        (p) => getProductCompanyKey(p) === "PT Sinergi Abadi Plastik"
+      ).length,
+    [data.galleryProducts]
+  );
+
   const drawerIndex = drawerProductId
     ? orderedVisibleProducts.findIndex((p) => p.id === drawerProductId)
     : -1;
@@ -1186,6 +1290,7 @@ export function ProductsPageView() {
     activeBioCategory !== "Semua" ||
     activeYjmCategory !== "Semua" ||
     activeJimCategory !== "Semua" ||
+    activeSiaCategory !== "Semua" ||
     activeCategory !== "Semua" ||
     activeMaterial !== "Semua" ||
     query.trim().length > 0;
@@ -1212,6 +1317,10 @@ export function ProductsPageView() {
   const activeJimCategoryMeta =
     activeJimCategory !== "Semua"
       ? JIM_CATEGORIES.find((c) => c.id === activeJimCategory)
+      : null;
+  const activeSiaCategoryMeta =
+    activeSiaCategory !== "Semua"
+      ? SIAPLAST_CATEGORIES.find((c) => c.id === activeSiaCategory)
       : null;
   const activeBioParentId: BioplastParentCategoryId | null =
     activeBioCategory === "Semua"
@@ -1738,6 +1847,81 @@ export function ProductsPageView() {
 
       <div className="h-px bg-[#EAE4D7]" />
 
+      {/* 2F. Specific Sub-Categories of PT Sinergi Abadi Plastik / Siaplast (4 Polimer / 10 Grades) */}
+      <div>
+        <button
+          type="button"
+          onClick={() => setSiaMenuOpen((v) => !v)}
+          className="w-full flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.08em] text-slate-600 hover:text-[#0F3460] mb-2 cursor-pointer"
+        >
+          <span className="flex items-center gap-1.5 min-w-0">
+            <Layers className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+            <span className="truncate font-semibold">{copy.siaCategoryHeading}</span>
+          </span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 shrink-0 transition-transform ${
+              siaMenuOpen ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+
+        {siaMenuOpen && (
+          <div className="space-y-1">
+            <button
+              type="button"
+              onClick={() => handleSiaCategoryChange("Semua")}
+              className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
+                activeCompany === "PT Sinergi Abadi Plastik" &&
+                activeSiaCategory === "Semua"
+                  ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                  : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+              }`}
+            >
+              <span className="truncate">{copy.allSiaCategories}</span>
+              <span
+                className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                  activeCompany === "PT Sinergi Abadi Plastik" &&
+                  activeSiaCategory === "Semua"
+                    ? "bg-white/20 text-white"
+                    : "bg-[#F4F0E8] text-slate-500"
+                }`}
+              >
+                {siaBaseCount}
+              </span>
+            </button>
+
+            {SIAPLAST_CATEGORIES.map((cat) => {
+              const active = activeSiaCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => handleSiaCategoryChange(cat.id)}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
+                    active
+                      ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                      : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+                  }`}
+                >
+                  <span className="line-clamp-1">{cat.name[locale]}</span>
+                  <span
+                    className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : "bg-[#F4F0E8] text-slate-500"
+                    }`}
+                  >
+                    {cat.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      <div className="h-px bg-[#EAE4D7]" />
+
       {/* 3. Broad Product Category Filter */}
       <div>
         <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5">
@@ -2118,6 +2302,11 @@ export function ProductsPageView() {
                   {activeJimCategoryMeta.name[locale]}
                 </span>
               )}
+              {activeSiaCategory !== "Semua" && activeSiaCategoryMeta && (
+                <span className="px-2 py-0.5 rounded-md bg-[#2563EB] text-white font-medium">
+                  {activeSiaCategoryMeta.name[locale]}
+                </span>
+              )}
               {activeCategory !== "Semua" && activeCategoryMeta && (
                 <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB] font-medium">
                   {activeCategoryMeta.label}
@@ -2188,7 +2377,9 @@ export function ProductsPageView() {
                           ? (YJM_CATEGORIES as SubCategoryOption[])
                           : subType === "jim"
                             ? (JIM_CATEGORIES as SubCategoryOption[])
-                            : null;
+                            : subType === "sia"
+                              ? (SIAPLAST_CATEGORIES as SubCategoryOption[])
+                              : null;
                 const activeSubId =
                   subType === "ap"
                     ? activeApCategory
@@ -2198,7 +2389,9 @@ export function ProductsPageView() {
                         ? activeBioCategory
                         : subType === "yjm"
                           ? activeYjmCategory
-                          : activeJimCategory;
+                          : subType === "jim"
+                            ? activeJimCategory
+                            : activeSiaCategory;
                 const allSubLabel =
                   subType === "ap"
                     ? copy.allApCategories
@@ -2208,7 +2401,9 @@ export function ProductsPageView() {
                         ? copy.allBioCategories
                         : subType === "yjm"
                           ? copy.allYjmCategories
-                          : copy.allJimCategories;
+                          : subType === "jim"
+                            ? copy.allJimCategories
+                            : copy.allSiaCategories;
                 const onSelectSub = (id: string) => {
                   if (subType === "ap") {
                     handleApCategoryChange(id as ApCategoryFilter);
@@ -2218,8 +2413,10 @@ export function ProductsPageView() {
                     handleBioCategoryChange(id as BioCategoryFilter);
                   } else if (subType === "yjm") {
                     handleYjmCategoryChange(id as YjmCategoryFilter);
-                  } else {
+                  } else if (subType === "jim") {
                     handleJimCategoryChange(id as JimCategoryFilter);
+                  } else {
+                    handleSiaCategoryChange(id as SiaCategoryFilter);
                   }
                 };
                 const bioLeafPills =
@@ -2455,7 +2652,10 @@ export function ProductsPageView() {
                       <div className="text-[10px] font-mono uppercase text-[#2563EB]">
                         {drawerProduct.material === "Mesin"
                           ? copy.specMachineSpec1
-                          : copy.specDimensions}
+                          : drawerProduct.category ===
+                              "Biji Plastik (Virgin Resin)"
+                            ? copy.specResinApp
+                            : copy.specDimensions}
                       </div>
                       <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
                         {drawerProduct.dimensions}
@@ -2467,7 +2667,10 @@ export function ProductsPageView() {
                       <div className="text-[10px] font-mono uppercase text-[#2563EB]">
                         {drawerProduct.material === "Mesin"
                           ? copy.specMachineSpec2
-                          : copy.specWeight}
+                          : drawerProduct.category ===
+                              "Biji Plastik (Virgin Resin)"
+                            ? copy.specResinGrade
+                            : copy.specWeight}
                       </div>
                       <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
                         {drawerProduct.weight}

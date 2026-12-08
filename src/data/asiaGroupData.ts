@@ -3,6 +3,7 @@ import { ASPRA_PRODUCTS } from "./aspraProducts";
 import { BIOPLAST_PRODUCTS } from "./bioplastProducts";
 import { YJM_PRODUCTS } from "./yjmProducts";
 import { JIM_PRODUCTS } from "./jimProducts";
+import { SIAPLAST_PRODUCTS } from "./siaplastProducts";
 import {
   SCRAPED_ENTITY_PRODUCTS,
   type ProductCompanyKey,
@@ -1382,7 +1383,10 @@ export const ASIA_GROUP_DATA = {
     // 4. PT Jaya Inovatif Masindo (JIM) — 38 Model Mesin dari 8 Seri/Sub-Kategori Resmi
     ...JIM_PRODUCTS,
 
-    // 5. PT Sinergi Abadi Plastik (Siaplast) — 4 Resin Virgin
+    // 5. PT Sinergi Abadi Plastik (Siaplast) — 10 Grade Resin Virgin dari 4 Sub-Kategori Resmi
+    ...SIAPLAST_PRODUCTS,
+
+    // 6. Legacy scraped fallback
     ...SCRAPED_ENTITY_PRODUCTS,
   ] as GalleryProductItem[],
 

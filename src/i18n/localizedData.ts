@@ -14,6 +14,7 @@ import { ASPRA_PRODUCT_TRANSLATIONS } from "@/data/aspraProducts";
 import { BIOPLAST_PRODUCT_TRANSLATIONS } from "@/data/bioplastProducts";
 import { YJM_PRODUCT_TRANSLATIONS } from "@/data/yjmProducts";
 import { JIM_PRODUCT_TRANSLATIONS } from "@/data/jimProducts";
+import { SIAPLAST_PRODUCT_TRANSLATIONS } from "@/data/siaplastProducts";
 
 type TimelineCategory = TimelineMilestone["category"];
 type SubsidiaryCategory = Subsidiary["category"];
@@ -549,6 +550,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       ...BIOPLAST_PRODUCT_TRANSLATIONS.en,
       ...YJM_PRODUCT_TRANSLATIONS.en,
       ...JIM_PRODUCT_TRANSLATIONS.en,
+      ...SIAPLAST_PRODUCT_TRANSLATIONS.en,
     },
   },
 
@@ -993,6 +995,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       ...BIOPLAST_PRODUCT_TRANSLATIONS.zh,
       ...YJM_PRODUCT_TRANSLATIONS.zh,
       ...JIM_PRODUCT_TRANSLATIONS.zh,
+      ...SIAPLAST_PRODUCT_TRANSLATIONS.zh,
     },
   },
 };

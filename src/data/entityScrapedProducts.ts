@@ -106,9 +106,9 @@ export const PRODUCT_COMPANY_GROUPS: ProductCompanyGroupMeta[] = [
     rfqDivision: "Plastic Resin Trading",
     aliases: ["PT Sinergi Abadi Plastik", "Siaplast"],
     tagline: {
-      id: "Distributor biji plastik murni (100% Virgin Resin ORI) — PP, HDPE, LDPE & LLDPE dari gudang Surabaya dan Tangerang.",
-      en: "100% Virgin plastic resin distributor — PP, HDPE, LDPE & LLDPE grades stocked in Surabaya and Tangerang warehouses.",
-      zh: "100% 原生塑料颗粒分销商——泗水与坦格朗双仓现货供应 PP、HDPE、LDPE 及 LLDPE 原料。",
+      id: "10 grade biji plastik murni (100% Virgin Resin ORI) — PP, HDPE, LDPE & LLDPE dari gudang Surabaya dan Tangerang.",
+      en: "10 virgin plastic resin grades (100% Original Non-Recycled) — PP, HDPE, LDPE & LLDPE stocked in Surabaya and Tangerang.",
+      zh: "10 款 100% 原生塑料颗粒（非再生料）——PP、HDPE、LDPE 与 LLDPE，泗水及坦格朗双仓现货直供。",
     },
   },
 ];
@@ -136,60 +136,4 @@ export function resolveProductCompanyKey(
 export const SCRAPED_ENTITY_PRODUCTS: (GalleryProductItem & {
   category: GalleryProductCategory;
   companyKey: ProductCompanyKey;
-})[] = [
-  // =========================================================================
-  // 6. PT SINERGI ABADI PLASTIK / SIAPLAST (siaplast.id) — 4 lini biji plastik
-  // =========================================================================
-  {
-    id: "sia-resin-pp",
-    name: "Biji Plastik PP ORI (Polypropylene Virgin)",
-    category: "Biji Plastik (Virgin Resin)",
-    material: "PP",
-    entity: "PT Sinergi Abadi Plastik",
-    companyKey: "PT Sinergi Abadi Plastik",
-    description:
-      "Resin PP murni 100% ORI non-daur ulang (PP Homopolymer, Random Copolymer & Impact/Block Copolymer) untuk gelas, tutup botol, ember, wadah makanan, karung, dan tali rafia.",
-    image: "/images/produk-entitas/siaplast/resin-pp-ori.webp",
-    imageFit: "cover",
-    sourceUrl: "https://siaplast.id/produk/pp/",
-  },
-  {
-    id: "sia-resin-hdpe",
-    name: "Biji Plastik HDPE ORI (High Density Polyethylene)",
-    category: "Biji Plastik (Virgin Resin)",
-    material: "HDPE",
-    entity: "PT Sinergi Abadi Plastik",
-    companyKey: "PT Sinergi Abadi Plastik",
-    description:
-      "Resin HDPE virgin padat & tahan bahan kimia (grade Blow Molding, Film, dan Injection) untuk botol oli/deterjen, jerigen, galon, pipa air, palet, dan kantong HD.",
-    image: "/images/produk-entitas/siaplast/resin-hdpe-ori.webp",
-    imageFit: "cover",
-    sourceUrl: "https://siaplast.id/produk/hdpe/",
-  },
-  {
-    id: "sia-resin-ldpe",
-    name: "Biji Plastik LDPE ORI (Low Density Polyethylene)",
-    category: "Biji Plastik (Virgin Resin)",
-    material: "LDPE",
-    entity: "PT Sinergi Abadi Plastik",
-    companyKey: "PT Sinergi Abadi Plastik",
-    description:
-      "Resin LDPE virgin lentur dan bening (grade Film & Injection) ideal untuk plastik kemasan bening, shrink film, kantong lentur, lapisan karton, serta tutup lunak.",
-    image: "/images/produk-entitas/siaplast/resin-ldpe-ori.webp",
-    imageFit: "cover",
-    sourceUrl: "https://siaplast.id/produk/ldpe/",
-  },
-  {
-    id: "sia-resin-lldpe",
-    name: "Biji Plastik LLDPE ORI (Linear Low Density PE)",
-    category: "Biji Plastik (Virgin Resin)",
-    material: "LLDPE",
-    entity: "PT Sinergi Abadi Plastik",
-    companyKey: "PT Sinergi Abadi Plastik",
-    description:
-      "Resin LLDPE virgin berdaya tarik tinggi dan tahan sobek (grade Film & Injection) untuk stretch film, kantong tebal, karung film, campuran LDPE, serta tandon air.",
-    image: "/images/produk-entitas/siaplast/resin-lldpe-ori.webp",
-    imageFit: "cover",
-    sourceUrl: "https://siaplast.id/produk/lldpe/",
-  },
-];
+})[] = [];
