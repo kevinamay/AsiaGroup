@@ -4,13 +4,17 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
+  ArrowRight,
   ArrowUpRight,
   Building2,
   Check,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
+  ExternalLink,
+  Globe,
   Layers,
+  MapPin,
   MessageCircle,
   Plus,
   RotateCcw,
@@ -24,6 +28,11 @@ import {
   GalleryProductCategory,
   GalleryProductItem,
 } from "@/data/asiaGroupData";
+import {
+  PRODUCT_COMPANY_GROUPS,
+  type ProductCompanyKey,
+  resolveProductCompanyKey,
+} from "@/data/entityScrapedProducts";
 import { Locale, useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
@@ -32,22 +41,30 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 
 type CategoryFilter = "Semua" | GalleryProductCategory;
+type CompanyFilter = "Semua" | ProductCompanyKey;
 
-const MATERIAL_FILTERS = ["Semua", "PET", "HDPE", "PP", "PVC"] as const;
-const ENTITY_FILTERS = [
+const MATERIAL_FILTERS = [
   "Semua",
-  "CV Asia",
-  "PT Asia Pramulia Tbk",
-  "PT Bioplast Unggul",
+  "PET",
+  "HDPE",
+  "PP",
+  "LDPE",
+  "LLDPE",
+  "PVC",
+  "Mesin",
 ] as const;
 
 interface StudioLocaleCopy {
   eyebrowLeft: string;
   eyebrowRightSuffix: string;
   statSku: string;
-  statPolymer: string;
-  statPlants: string;
+  statCompanies: string;
+  statCategories: string;
+  companyHeading: string;
+  allCompanies: string;
   categoryHeading: string;
+  materialHeading: string;
+  machineLabel: string;
   trustTitle: string;
   trustBody: string;
   mobileFilterBtn: string;
@@ -55,52 +72,86 @@ interface StudioLocaleCopy {
   sendRfqBtn: string;
   clearRfqAria: string;
   clearSearchAria: string;
-  closeDrawerAria: string;
   descHeading: string;
   specMaterial: string;
   specEntity: string;
   specProcess: string;
   specOem: string;
+  specMachineSystem: string;
+  specMachineService: string;
+  specMachineCustom: string;
+  specResinType: string;
+  specResinApp: string;
+  specResinStock: string;
   standardsHeading: string;
   itemLabel: string;
+  focusCompanyBtn: string;
+  showAllCompaniesBtn: string;
+  officialSiteBtn: string;
+  viewOnSourceBtn: string;
+  productsUnit: string;
   gradeFood: string;
   gradeIndustrial: string;
   moqFood: string;
   moqIndustrial: string;
+  machineServiceVal: string;
+  machineCustomVal: string;
+  resinAppVal: string;
+  resinStockVal: string;
   complianceFood: string[];
   complianceRoad: string[];
   complianceIndustrial: string[];
+  complianceMachine: string[];
+  complianceResin: string[];
   rfqWaPrefix: (count: number) => string;
 }
 
 const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
   id: {
     eyebrowLeft: "Katalog B2B Resmi",
-    eyebrowRightSuffix: "SKU Terverifikasi",
+    eyebrowRightSuffix: "SKU dari 6 Perusahaan",
     statSku: "Total SKU",
-    statPolymer: "Polimer",
-    statPlants: "Pabrik Grup",
+    statCompanies: "Perusahaan",
+    statCategories: "Kategori",
+    companyHeading: "Sub-Kategori Perusahaan",
+    allCompanies: "Semua Perusahaan",
     categoryHeading: "Kategori Produk",
-    trustTitle: "Standar Produksi B2B",
+    materialHeading: "Material / Tipe",
+    machineLabel: "Mesin",
+    trustTitle: "Ekosistem Terintegrasi Asia Group",
     trustBody:
-      "Seluruh lini kemasan mendukung spesifikasi Food Grade, Halal BPJPH, HACCP, ISO 9001:2015, dan custom molding OEM.",
+      "Mencakup 3 pabrik kemasan (Food Grade, Halal BPJPH, HACCP, ISO 9001:2015), 2 entitas mesin produksi, dan distributor biji plastik 100% virgin.",
     mobileFilterBtn: "Filter Katalog",
     rfqCountSuffix: "produk di Daftar RFQ",
     sendRfqBtn: "Kirim RFQ",
     clearRfqAria: "Kosongkan daftar RFQ",
     clearSearchAria: "Hapus pencarian",
-    closeDrawerAria: "Tutup panel spesifikasi",
     descHeading: "Deskripsi Produk",
     specMaterial: "Material Polimer",
-    specEntity: "Entitas Produksi",
+    specEntity: "Perusahaan Penyedia",
     specProcess: "Proses Manufaktur",
     specOem: "Kustomisasi OEM",
-    standardsHeading: "Standar & Sertifikasi Relevan",
+    specMachineSystem: "Kategori Sistem",
+    specMachineService: "Dukungan Teknis",
+    specMachineCustom: "Konfigurasi Lini",
+    specResinType: "Jenis Biji Plastik",
+    specResinApp: "Aplikasi Mesin",
+    specResinStock: "Gudang & Keaslian",
+    standardsHeading: "Standar & Keunggulan Relevan",
     itemLabel: "Item",
+    focusCompanyBtn: "Fokus Entitas",
+    showAllCompaniesBtn: "Semua Perusahaan",
+    officialSiteBtn: "Web Resmi",
+    viewOnSourceBtn: "Lihat Halaman Sumber",
+    productsUnit: "Produk",
     gradeFood: "Virgin Food-Contact Resin",
     gradeIndustrial: "Industrial Heavy-Duty Polymer",
     moqFood: "Custom warna, gramasi & sablon/IML tersedia",
     moqIndustrial: "Tersedia spesifikasi custom warna & ketebalan dinding",
+    machineServiceVal: "Engineering, Installation & Commissioning",
+    machineCustomVal: "Kapasitas BPH & layout pabrik dapat disesuaikan",
+    resinAppVal: "Injection, Blow Molding, Extrusion & Thermoforming",
+    resinStockVal: "Gudang Surabaya & Tangerang · 100% Virgin ORI",
     complianceFood: [
       "Food Grade (BPOM & FDA)",
       "Halal BPJPH",
@@ -116,37 +167,66 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
       "Chemical Resistant",
       "ISO 9001:2015",
       "Stackable B2B Standard",
+    ],
+    complianceMachine: [
+      "Turnkey Industrial Line",
+      "PLC / Full Servo Control",
+      "After-Sales & Spare Parts",
+    ],
+    complianceResin: [
+      "100% Virgin Resin ORI",
+      "Non-Daur Ulang (Segel Pabrik)",
+      "TDS Tersedia",
+      "Armada Kirim Sendiri",
     ],
     rfqWaPrefix: (count) =>
       `Halo Tim Sales Asia Group, saya ingin meminta penawaran RFQ untuk ${count} produk berikut:`,
   },
   en: {
     eyebrowLeft: "Official B2B Catalog",
-    eyebrowRightSuffix: "Verified SKUs",
+    eyebrowRightSuffix: "SKUs across 6 Companies",
     statSku: "Total SKUs",
-    statPolymer: "Polymers",
-    statPlants: "Group Plants",
+    statCompanies: "Companies",
+    statCategories: "Categories",
+    companyHeading: "Company Sub-Categories",
+    allCompanies: "All Companies",
     categoryHeading: "Product Categories",
-    trustTitle: "B2B Manufacturing Standards",
+    materialHeading: "Material / Type",
+    machineLabel: "Machinery",
+    trustTitle: "Asia Group Integrated Ecosystem",
     trustBody:
-      "All packaging lines support Food Grade, BPJPH Halal, HACCP, ISO 9001:2015 compliance, and custom OEM molding.",
+      "Uniting 3 packaging factories (Food Grade, BPJPH Halal, HACCP, ISO 9001:2015), 2 industrial machinery providers, and 100% virgin resin distribution.",
     mobileFilterBtn: "Catalog Filters",
     rfqCountSuffix: "items in RFQ List",
     sendRfqBtn: "Send RFQ",
     clearRfqAria: "Clear RFQ list",
     clearSearchAria: "Clear search",
-    closeDrawerAria: "Close specification drawer",
     descHeading: "Product Description",
     specMaterial: "Polymer Material",
-    specEntity: "Manufacturing Entity",
+    specEntity: "Group Company",
     specProcess: "Manufacturing Process",
     specOem: "OEM Customization",
-    standardsHeading: "Relevant Standards & Certifications",
+    specMachineSystem: "System Type",
+    specMachineService: "Technical Support",
+    specMachineCustom: "Line Configuration",
+    specResinType: "Resin Polymer",
+    specResinApp: "Machine Applications",
+    specResinStock: "Warehouses & Purity",
+    standardsHeading: "Relevant Standards & Highlights",
     itemLabel: "Item",
+    focusCompanyBtn: "Focus Company",
+    showAllCompaniesBtn: "All Companies",
+    officialSiteBtn: "Official Site",
+    viewOnSourceBtn: "View Source Page",
+    productsUnit: "Items",
     gradeFood: "Virgin Food-Contact Resin",
     gradeIndustrial: "Industrial Heavy-Duty Polymer",
     moqFood: "Custom colors, neck weights & IML/printing available",
     moqIndustrial: "Custom colors & wall-thickness engineering available",
+    machineServiceVal: "Engineering, Installation & Commissioning",
+    machineCustomVal: "Custom BPH output & plant layout available",
+    resinAppVal: "Injection, Blow Molding, Extrusion & Thermoforming",
+    resinStockVal: "Surabaya & Tangerang Warehouses · 100% Virgin",
     complianceFood: [
       "Food Grade (BPOM & FDA)",
       "Halal BPJPH",
@@ -163,36 +243,65 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
       "ISO 9001:2015",
       "Stackable B2B Standard",
     ],
+    complianceMachine: [
+      "Turnkey Industrial Line",
+      "PLC / Full Servo Control",
+      "After-Sales & Spare Parts",
+    ],
+    complianceResin: [
+      "100% Original Virgin Resin",
+      "Factory Sealed (Non-Recycled)",
+      "TDS Available",
+      "In-House Delivery Fleet",
+    ],
     rfqWaPrefix: (count) =>
       `Hello Asia Group Sales Team, I would like to request an RFQ quotation for the following ${count} products:`,
   },
   zh: {
     eyebrowLeft: "官方 B2B 产品目录",
-    eyebrowRightSuffix: "项核验产品",
+    eyebrowRightSuffix: "款产品 · 6 家成员企业",
     statSku: "产品总数",
-    statPolymer: "树脂材质",
-    statPlants: "集团工厂",
+    statCompanies: "成员企业",
+    statCategories: "产品分类",
+    companyHeading: "按企业子分类筛选",
+    allCompanies: "全部企业",
     categoryHeading: "产品分类",
-    trustTitle: "B2B 制造质量标准",
+    materialHeading: "材质 / 类型",
+    machineLabel: "机械设备",
+    trustTitle: "Asia Group 一体化产业生态",
     trustBody:
-      "全系列包装支持食品级、BPJPH 清真、HACCP、ISO 9001:2015 体系认证及 OEM 定制开模。",
+      "涵盖 3 家塑料包装制造厂（食品级、清真、HACCP、ISO 9001:2015）、2 家饮料及吹瓶机械公司及 100% 原生树脂原料分销。",
     mobileFilterBtn: "筛选目录",
     rfqCountSuffix: "项已加入询价单",
     sendRfqBtn: "发送询价",
     clearRfqAria: "清空询价单",
     clearSearchAria: "清除搜索",
-    closeDrawerAria: "关闭规格抽屉",
     descHeading: "产品说明",
     specMaterial: "聚合物材质",
-    specEntity: "生产实体工厂",
+    specEntity: "所属企业",
     specProcess: "成型工艺",
     specOem: "OEM 定制服务",
-    standardsHeading: "相关认证与标准",
+    specMachineSystem: "设备系统类别",
+    specMachineService: "工程技术支持",
+    specMachineCustom: "产线配置",
+    specResinType: "树脂类型",
+    specResinApp: "适用加工工艺",
+    specResinStock: "仓储与纯度",
+    standardsHeading: "相关标准与优势",
     itemLabel: "第",
+    focusCompanyBtn: "仅看该企业",
+    showAllCompaniesBtn: "全部企业",
+    officialSiteBtn: "官方网站",
+    viewOnSourceBtn: "查看官网原页",
+    productsUnit: "款产品",
     gradeFood: "原生食品接触级树脂",
     gradeIndustrial: "重型工业级聚合物",
     moqFood: "支持定制颜色、克重及丝印/IML 模内贴标",
     moqIndustrial: "支持定制颜色与工业壁厚规格",
+    machineServiceVal: "工程支持、安装调试与交付培训",
+    machineCustomVal: "支持按工厂产能 (BPH) 定制整线方案",
+    resinAppVal: "注塑、吹塑、挤出与热成型",
+    resinStockVal: "泗水与坦格朗双仓 · 100% 原生颗粒",
     complianceFood: [
       "食品级 (BPOM & FDA)",
       "清真认证 BPJPH",
@@ -201,6 +310,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     ],
     complianceRoad: ["重型抗紫外线", "ISO 9001:2015", "TKDN 认证"],
     complianceIndustrial: ["耐化学腐蚀", "ISO 9001:2015", "B2B 堆码标准"],
+    complianceMachine: ["交钥匙工业整线", "PLC / 全伺服控制", "售后与备件支持"],
+    complianceResin: ["100% 原厂原生颗粒", "非再生料", "提供 TDS 报告", "自有车队配送"],
     rfqWaPrefix: (count) =>
       `您好 Asia Group 销售团队，我想就以下 ${count} 款产品申请 B2B 报价：`,
   },
@@ -208,6 +319,15 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
 
 function getMaterialBadgeStyle(material: string): string {
   const m = material.toUpperCase();
+  if (m.includes("MESIN")) {
+    return "bg-slate-800 text-white border-slate-700";
+  }
+  if (m.includes("LLDPE")) {
+    return "bg-violet-50 text-violet-800 border-violet-200";
+  }
+  if (m.includes("LDPE")) {
+    return "bg-teal-50 text-teal-800 border-teal-200";
+  }
   if (m.includes("PET") && m.includes("HDPE")) {
     return "bg-indigo-50 text-indigo-800 border-indigo-200";
   }
@@ -226,20 +346,66 @@ function getMaterialBadgeStyle(material: string): string {
   return "bg-slate-100 text-slate-700 border-slate-200";
 }
 
+function getCompanySkuCode(companyKey: ProductCompanyKey): string {
+  switch (companyKey) {
+    case "CV Asia & PT Asia Plastik":
+      return "AP";
+    case "PT Asia Pramulia Tbk":
+      return "ASPRA";
+    case "PT Bioplast Unggul":
+      return "BIO";
+    case "PT Yoewono Jaya Mandiri":
+      return "YJM";
+    case "PT Jaya Inovatif Masindo":
+      return "JIM";
+    case "PT Sinergi Abadi Plastik":
+      return "SIA";
+  }
+}
+
 function getProductMeta(
-  item: GalleryProductItem,
-  index: number,
+  item: GalleryProductItem & { categoryLabel?: string },
+  companyLocalIndex: number,
   copy: StudioLocaleCopy
 ) {
-  const num = String(index + 1).padStart(2, "0");
-  const catCode =
-    item.category === "Kemasan Minuman & F&B"
-      ? "BEV"
-      : item.category === "Toples & Kemasan Makanan"
-        ? "JAR"
-        : item.category === "Industri, Kimia & Logistik"
-          ? "IND"
-          : "INF";
+  const companyKey: ProductCompanyKey =
+    item.companyKey ??
+    resolveProductCompanyKey(item.entity) ??
+    "CV Asia & PT Asia Plastik";
+  const num = String(companyLocalIndex + 1).padStart(2, "0");
+  const sku = `${getCompanySkuCode(companyKey)}-${num}`;
+
+  if (item.category === "Mesin Kemasan & Minuman") {
+    return {
+      sku,
+      kind: "machine" as const,
+      compliance: copy.complianceMachine,
+      spec1Label: copy.specMachineSystem,
+      spec1Val: item.categoryLabel ?? item.category,
+      spec2Label: copy.specEntity,
+      spec2Val: item.entity,
+      spec3Label: copy.specMachineService,
+      spec3Val: copy.machineServiceVal,
+      spec4Label: copy.specMachineCustom,
+      spec4Val: copy.machineCustomVal,
+    };
+  }
+
+  if (item.category === "Biji Plastik (Virgin Resin)") {
+    return {
+      sku,
+      kind: "resin" as const,
+      compliance: copy.complianceResin,
+      spec1Label: copy.specResinType,
+      spec1Val: `${item.material} Virgin ORI`,
+      spec2Label: copy.specEntity,
+      spec2Val: item.entity,
+      spec3Label: copy.specResinApp,
+      spec3Val: copy.resinAppVal,
+      spec4Label: copy.specResinStock,
+      spec4Val: copy.resinStockVal,
+    };
+  }
 
   const isFood =
     item.category === "Kemasan Minuman & F&B" ||
@@ -250,7 +416,14 @@ function getProductMeta(
   const processLabel =
     item.id === "gal-palet-plastik" ||
     item.id === "gal-keranjang-industri" ||
-    item.id.includes("ember")
+    item.id === "ap-box-lipat" ||
+    item.id === "ap-keranjang-t25" ||
+    item.id === "bio-keranjang-ayam-pp" ||
+    item.id === "bio-wadah-makanan-3cpt" ||
+    item.id === "aspra-egg-tray-thinwall" ||
+    item.id === "aspra-tutup-fliptop" ||
+    item.id.includes("ember") ||
+    item.id.includes("pail")
       ? "Injection Molding"
       : matUpper.includes("PET")
         ? "Injection Stretch Blow Molding"
@@ -263,11 +436,19 @@ function getProductMeta(
       : copy.complianceIndustrial;
 
   return {
-    sku: `AG-${catCode}-${num}`,
+    sku,
+    kind: "packaging" as const,
     compliance,
-    gradeLabel: isFood ? copy.gradeFood : copy.gradeIndustrial,
-    processLabel,
-    moqNote: isFood ? copy.moqFood : copy.moqIndustrial,
+    spec1Label: copy.specMaterial,
+    spec1Val: `${item.material} — ${
+      isFood ? copy.gradeFood : copy.gradeIndustrial
+    }`,
+    spec2Label: copy.specEntity,
+    spec2Val: item.entity,
+    spec3Label: copy.specProcess,
+    spec3Val: processLabel,
+    spec4Label: copy.specOem,
+    spec4Val: isFood ? copy.moqFood : copy.moqIndustrial,
   };
 }
 
@@ -284,7 +465,11 @@ export function ProductsPageView() {
 
   const initialMaterial = searchParams.get("material");
   const initialEntity = searchParams.get("entitas");
+  const resolvedInitialCompany = resolveProductCompanyKey(initialEntity);
 
+  const [activeCompany, setActiveCompany] = useState<CompanyFilter>(
+    resolvedInitialCompany ?? "Semua"
+  );
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("Semua");
   const [activeMaterial, setActiveMaterial] = useState<string>(
     initialMaterial &&
@@ -294,24 +479,18 @@ export function ProductsPageView() {
       ? initialMaterial
       : "Semua"
   );
-  const [activeEntity, setActiveEntity] = useState<string>(
-    initialEntity &&
-      ENTITY_FILTERS.includes(initialEntity as (typeof ENTITY_FILTERS)[number])
-      ? initialEntity
-      : "Semua"
-  );
   const [query, setQuery] = useState("");
   const [drawerProductId, setDrawerProductId] = useState<string | null>(null);
   const [rfqIds, setRfqIds] = useState<string[]>([]);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
-  const syncUrlParams = (nextMaterial: string, nextEntity: string) => {
+  const syncUrlParams = (nextMaterial: string, nextCompany: CompanyFilter) => {
     const params = new URLSearchParams(searchParams.toString());
     if (nextMaterial === "Semua") params.delete("material");
     else params.set("material", nextMaterial);
 
-    if (nextEntity === "Semua") params.delete("entitas");
-    else params.set("entitas", nextEntity);
+    if (nextCompany === "Semua") params.delete("entitas");
+    else params.set("entitas", nextCompany);
 
     const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
@@ -319,18 +498,18 @@ export function ProductsPageView() {
 
   const handleMaterialChange = (material: string) => {
     setActiveMaterial(material);
-    syncUrlParams(material, activeEntity);
+    syncUrlParams(material, activeCompany);
   };
 
-  const handleEntityChange = (entity: string) => {
-    setActiveEntity(entity);
-    syncUrlParams(activeMaterial, entity);
+  const handleCompanyChange = (company: CompanyFilter) => {
+    setActiveCompany(company);
+    syncUrlParams(activeMaterial, company);
   };
 
   const handleResetFilters = () => {
+    setActiveCompany("Semua");
     setActiveCategory("Semua");
     setActiveMaterial("Semua");
-    setActiveEntity("Semua");
     setQuery("");
     router.replace(pathname, { scroll: false });
   };
@@ -341,19 +520,42 @@ export function ProductsPageView() {
     );
   };
 
+  const getProductCompanyKey = (p: GalleryProductItem): ProductCompanyKey =>
+    p.companyKey ??
+    resolveProductCompanyKey(p.entity) ??
+    "CV Asia & PT Asia Plastik";
+
+  // Precompute per-company local SKU indices so SKU codes stay stable regardless of active filters
+  const companySkuIndexMap = useMemo(() => {
+    const counts: Record<string, number> = {};
+    const map: Record<string, number> = {};
+    for (const prod of data.galleryProducts) {
+      const ck = getProductCompanyKey(prod);
+      const next = counts[ck] ?? 0;
+      map[prod.id] = next;
+      counts[ck] = next + 1;
+    }
+    return map;
+  }, [data.galleryProducts]);
+
   const filteredProducts = useMemo(() => {
     return data.galleryProducts.filter((p) => {
+      const ck = getProductCompanyKey(p);
+      if (activeCompany !== "Semua" && ck !== activeCompany) {
+        return false;
+      }
       if (activeCategory !== "Semua" && p.category !== activeCategory) {
         return false;
       }
-      if (
-        activeMaterial !== "Semua" &&
-        !p.material.toUpperCase().includes(activeMaterial)
-      ) {
-        return false;
-      }
-      if (activeEntity !== "Semua" && !p.entity.includes(activeEntity)) {
-        return false;
+      if (activeMaterial !== "Semua") {
+        const matUpper = p.material.toUpperCase();
+        const target = activeMaterial.toUpperCase();
+        if (target === "LDPE") {
+          // Match LDPE specifically without false-matching LLDPE
+          if (!/(^|[^L])LDPE/.test(matUpper)) return false;
+        } else if (!matUpper.includes(target)) {
+          return false;
+        }
       }
       if (query.trim()) {
         const q = query.toLowerCase();
@@ -362,6 +564,7 @@ export function ProductsPageView() {
           p.description.toLowerCase().includes(q) ||
           p.material.toLowerCase().includes(q) ||
           p.entity.toLowerCase().includes(q) ||
+          ck.toLowerCase().includes(q) ||
           p.categoryLabel.toLowerCase().includes(q)
         );
       }
@@ -369,50 +572,74 @@ export function ProductsPageView() {
     });
   }, [
     data.galleryProducts,
+    activeCompany,
     activeCategory,
     activeMaterial,
-    activeEntity,
     query,
   ]);
 
+  // Group filtered products into ordered Company Sub-Category Sections
+  const companySections = useMemo(() => {
+    return PRODUCT_COMPANY_GROUPS.map((group) => ({
+      group,
+      items: filteredProducts.filter(
+        (p) => getProductCompanyKey(p) === group.key
+      ),
+    })).filter((sec) => sec.items.length > 0);
+  }, [filteredProducts]);
+
+  // Flatten ordered display list for smooth Prev/Next navigation inside drawer
+  const orderedVisibleProducts = useMemo(
+    () => companySections.flatMap((sec) => sec.items),
+    [companySections]
+  );
+
   const drawerIndex = drawerProductId
-    ? filteredProducts.findIndex((p) => p.id === drawerProductId)
+    ? orderedVisibleProducts.findIndex((p) => p.id === drawerProductId)
     : -1;
-  const drawerProduct = drawerIndex >= 0 ? filteredProducts[drawerIndex] : null;
-  const drawerGlobalIndex = drawerProduct
-    ? data.galleryProducts.findIndex((p) => p.id === drawerProduct.id)
-    : -1;
-  const drawerMeta =
-    drawerProduct && drawerGlobalIndex >= 0
-      ? getProductMeta(drawerProduct, drawerGlobalIndex, copy)
-      : null;
+  const drawerProduct =
+    drawerIndex >= 0 ? orderedVisibleProducts[drawerIndex] : null;
+  const drawerCompanyGroup = drawerProduct
+    ? PRODUCT_COMPANY_GROUPS.find(
+        (g) => g.key === getProductCompanyKey(drawerProduct)
+      ) ?? PRODUCT_COMPANY_GROUPS[0]
+    : null;
+  const drawerMeta = drawerProduct
+    ? getProductMeta(
+        drawerProduct,
+        companySkuIndexMap[drawerProduct.id] ?? 0,
+        copy
+      )
+    : null;
 
   useEffect(() => {
-    if (!drawerProductId || filteredProducts.length === 0) return;
+    if (!drawerProductId || orderedVisibleProducts.length === 0) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setDrawerProductId(null);
       } else if (e.key === "ArrowLeft" && drawerIndex >= 0) {
         const prev =
-          filteredProducts[
-            (drawerIndex - 1 + filteredProducts.length) %
-              filteredProducts.length
+          orderedVisibleProducts[
+            (drawerIndex - 1 + orderedVisibleProducts.length) %
+              orderedVisibleProducts.length
           ];
         if (prev) setDrawerProductId(prev.id);
       } else if (e.key === "ArrowRight" && drawerIndex >= 0) {
         const next =
-          filteredProducts[(drawerIndex + 1) % filteredProducts.length];
+          orderedVisibleProducts[
+            (drawerIndex + 1) % orderedVisibleProducts.length
+          ];
         if (next) setDrawerProductId(next.id);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [drawerProductId, drawerIndex, filteredProducts]);
+  }, [drawerProductId, drawerIndex, orderedVisibleProducts]);
 
   const hasActiveFilters =
+    activeCompany !== "Semua" ||
     activeCategory !== "Semua" ||
     activeMaterial !== "Semua" ||
-    activeEntity !== "Semua" ||
     query.trim().length > 0;
 
   const activeCategoryMeta = t.categories.find((c) => c.key === activeCategory);
@@ -423,13 +650,74 @@ export function ProductsPageView() {
   const bundledWaText =
     selectedRfqProducts.length > 0
       ? `${copy.rfqWaPrefix(selectedRfqProducts.length)} ${selectedRfqProducts
-          .map((p) => `${p.name} (${p.material})`)
+          .map((p) => `${p.name} (${p.entity})`)
           .join(", ")}.`
       : "";
 
   const FilterPanel = (
     <div className="space-y-6">
-      {/* Category Filter */}
+      {/* 1. Primary Sub-Category: Company / Subsidiary */}
+      <div>
+        <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5">
+          {copy.companyHeading}
+        </div>
+        <div className="space-y-1">
+          <button
+            type="button"
+            onClick={() => handleCompanyChange("Semua")}
+            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left text-xs transition cursor-pointer ${
+              activeCompany === "Semua"
+                ? "bg-[#0F3460] text-white font-semibold shadow-xs"
+                : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+            }`}
+          >
+            <span className="truncate">{copy.allCompanies}</span>
+            <span
+              className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md ${
+                activeCompany === "Semua"
+                  ? "bg-white/15 text-white"
+                  : "bg-[#F4F0E8] text-slate-500"
+              }`}
+            >
+              {data.galleryProducts.length}
+            </span>
+          </button>
+
+          {PRODUCT_COMPANY_GROUPS.map((group) => {
+            const count = data.galleryProducts.filter(
+              (p) => getProductCompanyKey(p) === group.key
+            ).length;
+            const active = activeCompany === group.key;
+            return (
+              <button
+                key={group.key}
+                type="button"
+                onClick={() => handleCompanyChange(group.key)}
+                className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left text-xs transition cursor-pointer ${
+                  active
+                    ? "bg-[#0F3460] text-white font-semibold shadow-xs"
+                    : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
+                }`}
+              >
+                <span className="truncate">{group.shortLabel}</span>
+                <span
+                  className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                    active
+                      ? "bg-white/15 text-white"
+                      : "bg-[#F4F0E8] text-slate-500"
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="h-px bg-[#EAE4D7]" />
+
+      {/* 2. Product Category Filter */}
       <div>
         <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5">
           {copy.categoryHeading}
@@ -447,17 +735,17 @@ export function ProductsPageView() {
                 key={cat.key}
                 type="button"
                 onClick={() => setActiveCategory(cat.key)}
-                className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left text-xs transition cursor-pointer ${
+                className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
                   active
-                    ? "bg-[#0F3460] text-white font-semibold shadow-xs"
+                    ? "bg-[#EFF6FF] text-[#2563EB] font-semibold border border-[#BFDBFE]"
                     : "text-slate-600 hover:bg-[#F3EFE6] hover:text-[#0F3460]"
                 }`}
               >
                 <span className="truncate">{cat.label}</span>
                 <span
-                  className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md ${
+                  className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
                     active
-                      ? "bg-white/15 text-white"
+                      ? "bg-[#2563EB] text-white"
                       : "bg-[#F4F0E8] text-slate-500"
                   }`}
                 >
@@ -471,67 +759,32 @@ export function ProductsPageView() {
 
       <div className="h-px bg-[#EAE4D7]" />
 
-      {/* Polymer Material Filter */}
+      {/* 3. Material / Type Filter */}
       <div>
         <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5">
-          {extra.materialFilterLabel}
+          {copy.materialHeading}
         </div>
         <div className="grid grid-cols-2 gap-1.5">
           {MATERIAL_FILTERS.map((mat) => {
             const active = activeMaterial === mat;
+            const label =
+              mat === "Semua"
+                ? extra.allMaterials
+                : mat === "Mesin"
+                  ? copy.machineLabel
+                  : mat;
             return (
               <button
                 key={mat}
                 type="button"
                 onClick={() => handleMaterialChange(mat)}
-                className={`px-2.5 py-2 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                className={`px-2.5 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
                   active
                     ? "bg-[#2563EB] text-white border-[#2563EB]"
                     : "bg-white border-[#EAE4D7] text-slate-600 hover:border-[#93C5FD]"
                 }`}
               >
-                {mat === "Semua" ? extra.allMaterials : mat}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="h-px bg-[#EAE4D7]" />
-
-      {/* Manufacturing Entity Filter */}
-      <div>
-        <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5">
-          {extra.entityFilterLabel}
-        </div>
-        <div className="space-y-1.5">
-          {ENTITY_FILTERS.map((ent) => {
-            const active = activeEntity === ent;
-            return (
-              <button
-                key={ent}
-                type="button"
-                onClick={() => handleEntityChange(ent)}
-                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs border transition cursor-pointer ${
-                  active
-                    ? "bg-[#EFF6FF] border-[#93C5FD] text-[#0F3460] font-semibold"
-                    : "bg-white border-transparent text-slate-600 hover:bg-[#F3EFE6]"
-                }`}
-              >
-                <span
-                  className={`h-3.5 w-3.5 rounded-full border flex items-center justify-center shrink-0 ${
-                    active
-                      ? "border-[#2563EB] bg-[#2563EB]"
-                      : "border-slate-300 bg-white"
-                  }`}
-                >
-                  {active && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                  )}
-                </span>
-                <span className="truncate">
-                  {ent === "Semua" ? extra.allEntities : ent}
-                </span>
+                {label}
               </button>
             );
           })}
@@ -549,11 +802,11 @@ export function ProductsPageView() {
         </button>
       )}
 
-      {/* B2B Manufacturing Trust Note */}
+      {/* B2B Ecosystem Trust Note */}
       <div className="rounded-2xl bg-[#F4F7FB] border border-[#DCE6F2] p-3.5 space-y-1.5">
         <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0F3460]">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#2563EB]" />
-          {copy.trustTitle}
+          <ShieldCheck className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+          <span>{copy.trustTitle}</span>
         </div>
         <p className="text-[11px] text-slate-600 leading-relaxed">
           {copy.trustBody}
@@ -615,18 +868,18 @@ export function ProductsPageView() {
               </div>
               <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] py-1.5 px-2">
                 <div className="font-mono text-sm font-bold text-[#0F3460]">
-                  4
+                  {PRODUCT_COMPANY_GROUPS.length}
                 </div>
                 <div className="text-[10px] text-slate-500">
-                  {copy.statPolymer}
+                  {copy.statCompanies}
                 </div>
               </div>
               <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] py-1.5 px-2">
                 <div className="font-mono text-sm font-bold text-[#0F3460]">
-                  3
+                  {t.categories.length - 1}
                 </div>
                 <div className="text-[10px] text-slate-500">
-                  {copy.statPlants}
+                  {copy.statCategories}
                 </div>
               </div>
             </div>
@@ -634,8 +887,8 @@ export function ProductsPageView() {
         </section>
       </div>
 
-      {/* Main Sidebar + Catalog Workspace */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-7 pb-14 flex flex-col lg:flex-row gap-7 items-start">
+      {/* Main Sidebar + Company-Grouped Catalog Workspace */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-7 pb-16 flex flex-col lg:flex-row gap-7 items-start">
         {/* Mobile Filter Trigger */}
         <div className="w-full lg:hidden flex items-center justify-between gap-3">
           <button
@@ -658,31 +911,68 @@ export function ProductsPageView() {
         )}
 
         {/* Sticky Left Sidebar */}
-        <aside className="hidden lg:block w-68 shrink-0 sticky top-24 rounded-2xl bg-white border border-[#EAE4D7] p-5 shadow-[0_4px_20px_rgba(15,52,96,0.03)]">
+        <aside className="hidden lg:block w-72 shrink-0 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto no-scrollbar rounded-2xl bg-white border border-[#EAE4D7] p-5 shadow-[0_4px_20px_rgba(15,52,96,0.03)]">
           {FilterPanel}
         </aside>
 
         {/* Right Catalog Column */}
-        <div className="flex-1 min-w-0 w-full space-y-5">
-          {/* Clean Top Toolbar & Multi-RFQ Basket */}
+        <div className="flex-1 min-w-0 w-full space-y-6">
+          {/* Quick Horizontal Company Sub-Category Strip */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <button
+              type="button"
+              onClick={() => handleCompanyChange("Semua")}
+              className={`px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap border transition cursor-pointer ${
+                activeCompany === "Semua"
+                  ? "bg-[#0F3460] text-white border-[#0F3460] font-semibold"
+                  : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
+              }`}
+            >
+              {copy.allCompanies} ({data.galleryProducts.length})
+            </button>
+            {PRODUCT_COMPANY_GROUPS.map((group) => {
+              const count = data.galleryProducts.filter(
+                (p) => getProductCompanyKey(p) === group.key
+              ).length;
+              const active = activeCompany === group.key;
+              return (
+                <button
+                  key={group.key}
+                  type="button"
+                  onClick={() => handleCompanyChange(group.key)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap border transition cursor-pointer ${
+                    active
+                      ? "bg-[#2563EB] text-white border-[#2563EB] font-semibold shadow-xs"
+                      : "bg-white text-slate-600 border-[#EAE4D7] hover:border-[#93C5FD]"
+                  }`}
+                >
+                  {group.shortLabel} ({count})
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Clean Status Toolbar & Multi-RFQ Basket */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#EAE4D7]">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
               <span className="font-semibold text-[#0F3460]">
                 {t.showingPrefix} {filteredProducts.length} {t.showingSuffix}
               </span>
+              {activeCompany !== "Semua" && (
+                <span className="px-2 py-0.5 rounded-md bg-[#0F3460] text-white font-medium">
+                  {activeCompany}
+                </span>
+              )}
               {activeCategory !== "Semua" && activeCategoryMeta && (
                 <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB] font-medium">
                   {activeCategoryMeta.label}
                 </span>
               )}
               {activeMaterial !== "Semua" && (
-                <span className="px-2 py-0.5 rounded-md bg-[#0F3460] text-white font-mono text-[10px]">
-                  {activeMaterial}
-                </span>
-              )}
-              {activeEntity !== "Semua" && (
-                <span className="px-2 py-0.5 rounded-md bg-[#F3EFE6] text-[#0F3460] font-medium">
-                  {activeEntity}
+                <span className="px-2 py-0.5 rounded-md bg-[#F3EFE6] text-[#0F3460] font-mono text-[10px] font-semibold">
+                  {activeMaterial === "Mesin"
+                    ? copy.machineLabel
+                    : activeMaterial}
                 </span>
               )}
             </div>
@@ -713,7 +1003,7 @@ export function ProductsPageView() {
             )}
           </div>
 
-          {filteredProducts.length === 0 ? (
+          {companySections.length === 0 ? (
             <div className="rounded-2xl bg-white border border-[#EAE4D7] p-12 text-center space-y-3">
               <p className="text-sm text-slate-500">
                 {t.emptyPrefix} {query ? <>&ldquo;{query}&rdquo;</> : ""}
@@ -730,89 +1020,161 @@ export function ProductsPageView() {
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-              {filteredProducts.map((prod) => {
-                const gIdx = data.galleryProducts.findIndex(
-                  (p) => p.id === prod.id
-                );
-                const meta = getProductMeta(prod, gIdx, copy);
-                const inRfq = rfqIds.includes(prod.id);
-
-                return (
-                  <article
-                    key={prod.id}
-                    onClick={() => setDrawerProductId(prod.id)}
-                    className="group rounded-2xl bg-white border border-[#EAE4D7] hover:border-[#93C5FD] hover:shadow-[0_12px_32px_rgba(15,52,96,0.08)] transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
-                  >
-                    <div>
-                      <div className="relative aspect-[4/3] bg-[#F5F2EB] overflow-hidden border-b border-[#F0EAE0]">
-                        <img
-                          src={prod.image}
-                          alt={prod.name}
-                          loading="lazy"
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
-                        />
-                        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-                          <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#0F3460]/90 text-white backdrop-blur-xs">
-                            {meta.sku}
-                          </span>
-                          <span
-                            className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border backdrop-blur-xs ${getMaterialBadgeStyle(
-                              prod.material
-                            )}`}
-                          >
-                            {prod.material}
-                          </span>
-                        </div>
+            <div className="space-y-10">
+              {companySections.map(({ group, items }) => (
+                <section key={group.key} className="space-y-4">
+                  {/* Architectural Company Sub-Category Section Header */}
+                  <div className="rounded-2xl bg-white border border-[#EAE4D7] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-[0_2px_12px_rgba(15,52,96,0.03)]">
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="font-serif text-xl sm:text-2xl text-[#0F3460] leading-tight">
+                          {group.key}
+                        </h2>
+                        <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB]">
+                          {items.length} {copy.productsUnit}
+                        </span>
                       </div>
-
-                      <div className="p-4 space-y-2">
-                        <div className="text-[10px] font-semibold uppercase tracking-wider text-[#2563EB]">
-                          {prod.categoryLabel}
-                        </div>
-                        <h3 className="font-serif text-[17px] leading-snug text-[#0F3460] group-hover:text-[#2563EB] transition">
-                          {prod.name}
-                        </h3>
-                        <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
-                          {prod.description}
-                        </p>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        {group.tagline[locale]}
+                      </p>
+                      <div className="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+                        <MapPin className="h-3 w-3 shrink-0" />
+                        <span>{group.location}</span>
                       </div>
                     </div>
 
-                    <div className="px-4 py-3 border-t border-[#F2ECE1] bg-[#FCFBF8] flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 truncate">
-                        <Building2 className="h-3 w-3 text-slate-400 shrink-0" />
-                        <span className="truncate">{prod.entity}</span>
-                      </span>
-
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleRfq(prod.id);
-                        }}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer shrink-0 ${
-                          inRfq
-                            ? "bg-[#0F3460] text-white border-[#0F3460]"
-                            : "bg-white text-[#0F3460] border-[#DCE6F2] hover:border-[#2563EB]"
-                        }`}
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <a
+                        href={group.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE6F2] bg-[#FBF9F5] hover:bg-[#EFF6FF] hover:border-[#93C5FD] text-[#0F3460] px-3 py-1.5 text-[11px] font-semibold transition"
                       >
-                        {inRfq ? (
-                          <>
-                            <Check className="h-3 w-3" />
-                            <span>RFQ</span>
-                          </>
-                        ) : (
-                          <>
-                            <Plus className="h-3 w-3" />
-                            <span>RFQ</span>
-                          </>
-                        )}
-                      </button>
+                        <Globe className="h-3.5 w-3.5 text-[#2563EB]" />
+                        <span>{group.websiteLabel}</span>
+                        <ExternalLink className="h-3 w-3 text-slate-400" />
+                      </a>
+
+                      {activeCompany === "Semua" ? (
+                        <button
+                          type="button"
+                          onClick={() => handleCompanyChange(group.key)}
+                          className="inline-flex items-center gap-1 rounded-xl bg-[#0F3460] hover:bg-[#2563EB] text-white px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer"
+                        >
+                          <span>{copy.focusCompanyBtn}</span>
+                          <ArrowRight className="h-3 w-3" />
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleCompanyChange("Semua")}
+                          className="inline-flex items-center gap-1 rounded-xl border border-[#EAE4D7] bg-white hover:bg-[#FBF9F5] text-slate-600 px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer"
+                        >
+                          <span>{copy.showAllCompaniesBtn}</span>
+                        </button>
+                      )}
                     </div>
-                  </article>
-                );
-              })}
+                  </div>
+
+                  {/* 3-Column Variant A Studio Cards */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                    {items.map((prod) => {
+                      const meta = getProductMeta(
+                        prod,
+                        companySkuIndexMap[prod.id] ?? 0,
+                        copy
+                      );
+                      const inRfq = rfqIds.includes(prod.id);
+                      const isContain = prod.imageFit === "contain";
+
+                      return (
+                        <article
+                          key={prod.id}
+                          onClick={() => setDrawerProductId(prod.id)}
+                          className="group rounded-2xl bg-white border border-[#EAE4D7] hover:border-[#93C5FD] hover:shadow-[0_12px_32px_rgba(15,52,96,0.08)] transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
+                        >
+                          <div>
+                            <div
+                              className={`relative aspect-[4/3] overflow-hidden border-b border-[#F0EAE0] flex items-center justify-center ${
+                                isContain ? "bg-white p-3.5" : "bg-[#F5F2EB]"
+                              }`}
+                            >
+                              <img
+                                src={prod.image}
+                                alt={prod.name}
+                                loading="lazy"
+                                className={
+                                  isContain
+                                    ? "max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500"
+                                    : "w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+                                }
+                              />
+                              <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+                                <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#0F3460]/90 text-white backdrop-blur-xs">
+                                  {meta.sku}
+                                </span>
+                                <span
+                                  className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border backdrop-blur-xs ${getMaterialBadgeStyle(
+                                    prod.material
+                                  )}`}
+                                >
+                                  {prod.material === "Mesin"
+                                    ? copy.machineLabel
+                                    : prod.material}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="p-4 space-y-2">
+                              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#2563EB]">
+                                {prod.categoryLabel}
+                              </div>
+                              <h3 className="font-serif text-[17px] leading-snug text-[#0F3460] group-hover:text-[#2563EB] transition">
+                                {prod.name}
+                              </h3>
+                              <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                                {prod.description}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="px-4 py-3 border-t border-[#F2ECE1] bg-[#FCFBF8] flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 truncate">
+                              <Building2 className="h-3 w-3 text-slate-400 shrink-0" />
+                              <span className="truncate">{prod.entity}</span>
+                            </span>
+
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleRfq(prod.id);
+                              }}
+                              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer shrink-0 ${
+                                inRfq
+                                  ? "bg-[#0F3460] text-white border-[#0F3460]"
+                                  : "bg-white text-[#0F3460] border-[#DCE6F2] hover:border-[#2563EB]"
+                              }`}
+                            >
+                              {inRfq ? (
+                                <>
+                                  <Check className="h-3 w-3" />
+                                  <span>RFQ</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Plus className="h-3 w-3" />
+                                  <span>RFQ</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+              ))}
             </div>
           )}
         </div>
@@ -821,7 +1183,7 @@ export function ProductsPageView() {
       <SiteFooter />
 
       {/* Right Slide-Over Spec Drawer */}
-      {drawerProduct && drawerMeta && (
+      {drawerProduct && drawerMeta && drawerCompanyGroup && (
         <div
           role="dialog"
           aria-modal="true"
@@ -838,7 +1200,11 @@ export function ProductsPageView() {
                 <div className="flex items-center gap-2 font-mono text-[11px] text-[#2563EB]">
                   <span>{drawerMeta.sku}</span>
                   <span>·</span>
-                  <span>{drawerProduct.material}</span>
+                  <span>
+                    {drawerProduct.material === "Mesin"
+                      ? copy.machineLabel
+                      : drawerProduct.material}
+                  </span>
                 </div>
                 <h2 className="font-serif text-xl text-[#0F3460] mt-0.5 truncate">
                   {drawerProduct.name}
@@ -855,11 +1221,11 @@ export function ProductsPageView() {
             </div>
 
             <div className="flex-1 overflow-y-auto p-6 space-y-6">
-              <div className="rounded-2xl bg-[#F5F2EB] border border-[#EAE4D7] p-4 flex items-center justify-center min-h-[280px]">
+              <div className="rounded-2xl bg-[#F5F2EB] border border-[#EAE4D7] p-4 flex items-center justify-center min-h-[260px]">
                 <img
                   src={drawerProduct.image}
                   alt={drawerProduct.name}
-                  className="max-h-[340px] w-auto max-w-full object-contain rounded-xl shadow-xs bg-white"
+                  className="max-h-[320px] w-auto max-w-full object-contain rounded-xl shadow-xs bg-white p-1"
                 />
               </div>
 
@@ -875,34 +1241,34 @@ export function ProductsPageView() {
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
                   <div className="text-[10px] font-mono uppercase text-slate-400">
-                    {copy.specMaterial}
+                    {drawerMeta.spec1Label}
                   </div>
                   <div className="font-semibold text-[#0F3460] mt-1">
-                    {drawerProduct.material} — {drawerMeta.gradeLabel}
+                    {drawerMeta.spec1Val}
                   </div>
                 </div>
                 <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
                   <div className="text-[10px] font-mono uppercase text-slate-400">
-                    {copy.specEntity}
+                    {drawerMeta.spec2Label}
                   </div>
                   <div className="font-semibold text-[#0F3460] mt-1">
-                    {drawerProduct.entity}
+                    {drawerMeta.spec2Val}
                   </div>
                 </div>
                 <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
                   <div className="text-[10px] font-mono uppercase text-slate-400">
-                    {copy.specProcess}
+                    {drawerMeta.spec3Label}
                   </div>
                   <div className="font-semibold text-[#0F3460] mt-1">
-                    {drawerMeta.processLabel}
+                    {drawerMeta.spec3Val}
                   </div>
                 </div>
                 <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
                   <div className="text-[10px] font-mono uppercase text-slate-400">
-                    {copy.specOem}
+                    {drawerMeta.spec4Label}
                   </div>
                   <div className="font-semibold text-[#0F3460] mt-1">
-                    {drawerMeta.moqNote}
+                    {drawerMeta.spec4Val}
                   </div>
                 </div>
               </div>
@@ -923,21 +1289,37 @@ export function ProductsPageView() {
                   ))}
                 </div>
               </div>
+
+              {drawerProduct.sourceUrl && (
+                <a
+                  href={drawerProduct.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline"
+                >
+                  <Globe className="h-3.5 w-3.5" />
+                  <span>
+                    {copy.viewOnSourceBtn} ({drawerCompanyGroup.websiteLabel})
+                  </span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
             </div>
 
             <div className="p-5 border-t border-[#EAE4D7] bg-[#FBF9F5] space-y-3">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-mono text-slate-500">
-                  {copy.itemLabel} {drawerIndex + 1} / {filteredProducts.length}
+                  {copy.itemLabel} {drawerIndex + 1} /{" "}
+                  {orderedVisibleProducts.length}
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => {
                       const prev =
-                        filteredProducts[
-                          (drawerIndex - 1 + filteredProducts.length) %
-                            filteredProducts.length
+                        orderedVisibleProducts[
+                          (drawerIndex - 1 + orderedVisibleProducts.length) %
+                            orderedVisibleProducts.length
                         ];
                       if (prev) setDrawerProductId(prev.id);
                     }}
@@ -950,8 +1332,8 @@ export function ProductsPageView() {
                     type="button"
                     onClick={() => {
                       const next =
-                        filteredProducts[
-                          (drawerIndex + 1) % filteredProducts.length
+                        orderedVisibleProducts[
+                          (drawerIndex + 1) % orderedVisibleProducts.length
                         ];
                       if (next) setDrawerProductId(next.id);
                     }}
@@ -967,7 +1349,9 @@ export function ProductsPageView() {
                 <Link
                   href={`/hubungi-kami?produk=${encodeURIComponent(
                     drawerProduct.name
-                  )}&divisi=${encodeURIComponent("Plastic Manufacture")}`}
+                  )}&divisi=${encodeURIComponent(
+                    drawerCompanyGroup.rfqDivision
+                  )}`}
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2.5 text-xs font-semibold transition"
                 >
                   <span>{extra.requestQuoteBtn}</span>

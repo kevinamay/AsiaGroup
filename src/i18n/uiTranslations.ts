@@ -484,8 +484,8 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       badgeSuffix: "Item",
       h1: "Portofolio Produk Asia Group",
       subtitle:
-        "Dokumentasi resmi kemasan minuman & F&B, toples bumbu dan makanan, wadah kimia & logistik industri, hingga perlengkapan keselamatan jalan.",
-      searchPlaceholder: "Cari produk (galon, toples bumbu, palet)...",
+        "Katalog resmi 6 entitas Asia Group: kemasan F&B, toples makanan, wadah industri & logistik, keselamatan jalan, mesin produksi minuman/PET, hingga biji plastik virgin.",
+      searchPlaceholder: "Cari produk (galon, jerigen, mesin blow, PP)...",
       showingPrefix: "Menampilkan",
       showingSuffix: "item",
       emptyPrefix: "Tidak ada produk yang cocok dengan pencarian",
@@ -498,7 +498,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
           key: "Semua",
           label: "Semua Kategori",
           description:
-            "Seluruh portofolio kemasan, industri, dan keselamatan jalan",
+            "Seluruh portofolio kemasan, logistik industri, mesin minuman & PET, serta biji plastik virgin dari 6 perusahaan Asia Group",
         },
         {
           key: "Kemasan Minuman & F&B",
@@ -521,7 +521,20 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         {
           key: "Infrastruktur & Keselamatan Jalan",
           label: "Infrastruktur & Keselamatan Jalan",
-          description: "Road barrier (traffic block) dan traffic cone.",
+          description:
+            "Road barrier (traffic block), traffic cone, serta pelampung perikanan dan kelautan.",
+        },
+        {
+          key: "Mesin Kemasan & Minuman",
+          label: "Mesin Kemasan & Minuman",
+          description:
+            "Lini mesin pengemasan minuman (sterilizer, combiblock, monobloc, palletizer) dan mesin PET blow-molding / injection molding.",
+        },
+        {
+          key: "Biji Plastik (Virgin Resin)",
+          label: "Biji Plastik (Virgin Resin)",
+          description:
+            "Biji plastik murni 100% ORI non-daur ulang (PP, HDPE, LDPE, LLDPE) untuk injection, blow molding, extrusion & thermoforming.",
         },
       ],
     },
@@ -868,8 +881,8 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       badgeSuffix: "Items",
       h1: "Asia Group Product Portfolio",
       subtitle:
-        "Official showcase of beverage & F&B packaging, food & spice jars, industrial & chemical containers, heavy-duty logistics pallets, and road safety equipment.",
-      searchPlaceholder: "Search products (gallon, spice jar, pallet)...",
+        "Official catalog across 6 Asia Group companies: F&B packaging, food jars, industrial & chemical containers, road safety, beverage & PET machinery, and virgin plastic resins.",
+      searchPlaceholder: "Search products (gallon, jerrycan, blow molding, PP)...",
       showingPrefix: "Showing",
       showingSuffix: "items",
       emptyPrefix: "No products matched your search for",
@@ -882,7 +895,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
           key: "Semua",
           label: "All Categories",
           description:
-            "Complete portfolio of packaging, industrial logistics, and road safety products",
+            "Complete portfolio of packaging, industrial logistics, beverage & PET machinery, and virgin plastic resins across 6 Asia Group companies",
         },
         {
           key: "Kemasan Minuman & F&B",
@@ -905,7 +918,20 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         {
           key: "Infrastruktur & Keselamatan Jalan",
           label: "Infrastructure & Road Safety",
-          description: "Interlocking road barriers and reflective traffic cones.",
+          description:
+            "Interlocking road barriers, reflective traffic cones, and marine aquaculture floats.",
+        },
+        {
+          key: "Mesin Kemasan & Minuman",
+          label: "Packaging & Beverage Machinery",
+          description:
+            "Turnkey beverage filling lines (sterilizers, combiblock, 3-in-1 monoblocs, palletizers) and PET blow/injection molding machines.",
+        },
+        {
+          key: "Biji Plastik (Virgin Resin)",
+          label: "Plastic Resins (Virgin Pellets)",
+          description:
+            "100% original virgin plastic resins (PP, HDPE, LDPE, LLDPE) for injection, blow molding, extrusion & thermoforming.",
         },
       ],
     },
@@ -1256,8 +1282,8 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       badgeSuffix: "款产品",
       h1: "Asia Group 产品与包装矩阵",
       subtitle:
-        "官方展示食品与饮料包装、调味品与食品罐、化工及工业物流容器、重型塑料托盘及道路交通安全设施。",
-      searchPlaceholder: "搜索产品（如：水桶、调味罐、托盘）...",
+        "汇集 Asia Group 旗下六家企业的官方产品目录：食品与饮料包装、调味品罐、工业化工与物流容器、交通安全设施、饮料与 PET 吹瓶机械及原生塑料树脂粒子。",
+      searchPlaceholder: "搜索产品（如：水桶、塑料桶、吹瓶机、PP）...",
       showingPrefix: "当前显示",
       showingSuffix: "款产品",
       emptyPrefix: "未找到匹配以下关键词的产品：",
@@ -1269,7 +1295,8 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         {
           key: "Semua",
           label: "全部分类",
-          description: "涵盖包装容器、工业物流与道路安全设施的完整产品组合",
+          description:
+            "涵盖六家成员企业的包装容器、工业物流、饮料与 PET 机械设备及原生塑料树脂完整组合",
         },
         {
           key: "Kemasan Minuman & F&B",
@@ -1292,7 +1319,19 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
         {
           key: "Infrastruktur & Keselamatan Jalan",
           label: "基建与道路安全",
-          description: "互锁式水马隔离墩与反光交通锥。",
+          description: "互锁式水马隔离墩、反光交通锥及海洋渔业浮球。",
+        },
+        {
+          key: "Mesin Kemasan & Minuman",
+          label: "饮料与包装机械",
+          description:
+            "全自动饮料灌装整线（杀菌、吹灌旋一体机、三合一灌装线、码垛机）以及 PET 吹瓶与注塑设备。",
+        },
+        {
+          key: "Biji Plastik (Virgin Resin)",
+          label: "原生塑料颗粒树脂",
+          description:
+            "100% 原厂原生塑料粒子（PP、HDPE、LDPE、LLDPE），适用于注塑、吹塑、挤出与热成型工艺。",
         },
       ],
     },

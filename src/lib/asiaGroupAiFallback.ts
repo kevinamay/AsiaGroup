@@ -72,7 +72,7 @@ export function buildGroundedContextSummary(locale: Locale): string {
     "",
     `CUSTOMERS (${data.customerLogos.length}+ B2B Partners, 500+ resin B2B clients): ${data.customerLogos.map((c) => c.name).slice(0, 20).join(", ")}, and more.`,
     "",
-    "28 GALLERY PRODUCTS:",
+    `${data.galleryProducts.length} GALLERY PRODUCTS (ACROSS 6 GROUP COMPANIES):`,
     productsText,
     "",
     "CSR INITIATIVES:",
@@ -327,7 +327,7 @@ export function generateGroundedFallbackReply(
 
     if (locale === "en") {
       return {
-        reply: `Asia Group offers ${data.galleryProducts.length} documented products across 4 main categories (Beverage & F&B Packaging, Food & Spice Jars, Industrial/Chemical & Logistics, and Road Safety), manufactured in PET, HDPE, PP, and PVC, with both catalog and custom mould options (via PT Asia Pramulia Tbk & PT Bioplast Unggul).\n\nRelevant products:\n${listLines}`,
+        reply: `Asia Group offers ${data.galleryProducts.length} verified products across 6 group companies and 6 categories (Beverage & F&B Packaging, Food & Spice Jars, Industrial/Chemical & Logistics, Road Safety, Packaging & Beverage Machinery, and 100% Virgin Plastic Resins).\n\nRelevant products:\n${listLines}`,
         links: [
           {
             label: detectedMaterial
@@ -347,7 +347,7 @@ export function generateGroundedFallbackReply(
     }
     if (locale === "zh") {
       return {
-        reply: `Asia Group 在产品图库中展示共 ${data.galleryProducts.length} 款代表性产品，涵盖饮料与餐饮包装、食品调味品罐、工业化工与物流容器、以及道路安全设施四大类（材质包括 PET、HDPE、PP、PVC），并支持标准目录品及定制模具开发。\n\n相关产品示例：\n${listLines}`,
+        reply: `Asia Group 在产品目录中共展示 ${data.galleryProducts.length} 款来自集团 6 家企业的核验产品，涵盖饮料与餐饮包装、食品调味品罐、工业化工与物流、道路安全设施、饮料与吹瓶机械以及 100% 原生塑料颗粒树脂六大类。\n\n相关产品示例：\n${listLines}`,
         links: [
           {
             label: detectedMaterial
@@ -366,12 +366,12 @@ export function generateGroundedFallbackReply(
       };
     }
     return {
-      reply: `Asia Group memiliki ${data.galleryProducts.length} dokumentasi produk di Galeri Produk dalam 4 kategori utama (Kemasan Minuman & F&B, Toples & Kemasan Makanan, Industri/Kimia & Logistik, serta Keselamatan Jalan) berbahan PET, HDPE, PP, maupun PVC, dengan opsi standar maupun custom mould (melalui PT Asia Pramulia Tbk & PT Bioplast Unggul).\n\nContoh produk relevan:\n${listLines}`,
+      reply: `Asia Group memiliki ${data.galleryProducts.length} produk resmi dari 6 perusahaan grup dalam 6 kategori utama (Kemasan Minuman & F&B, Toples & Kemasan Makanan, Industri/Kimia & Logistik, Keselamatan Jalan, Mesin Kemasan & Minuman, serta Biji Plastik Virgin Resin).\n\nContoh produk relevan:\n${listLines}`,
       links: [
         {
           label: detectedMaterial
             ? `Lihat Produk Material ${detectedMaterial}`
-            : "Buka Galeri 28 Produk",
+            : `Buka Galeri ${data.galleryProducts.length} Produk`,
           href: filterHref,
         },
         { label: "Ajukan Penawaran Produk", href: "/hubungi-kami" },

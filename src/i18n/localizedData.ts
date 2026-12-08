@@ -155,6 +155,8 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       "Toples & Kemasan Makanan": "Food & Spice Jars",
       "Industri, Kimia & Logistik": "Industrial, Chemical & Logistics",
       "Infrastruktur & Keselamatan Jalan": "Infrastructure & Road Safety",
+      "Mesin Kemasan & Minuman": "Packaging & Beverage Machinery",
+      "Biji Plastik (Virgin Resin)": "Plastic Resins (Virgin Pellets)",
     },
     customerSectors: {
       "F&B & Konsumsi": "F&B & Consumer",
@@ -741,6 +743,8 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       "Toples & Kemasan Makanan": "食品与调味品罐",
       "Industri, Kimia & Logistik": "工业、化工与物流",
       "Infrastruktur & Keselamatan Jalan": "基建与道路安全",
+      "Mesin Kemasan & Minuman": "饮料与包装机械",
+      "Biji Plastik (Virgin Resin)": "原生塑料颗粒树脂",
     },
     customerSectors: {
       "F&B & Konsumsi": "食品饮料与日消",

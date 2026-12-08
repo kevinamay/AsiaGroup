@@ -5,7 +5,7 @@ import { ProductsPageView } from "@/components/site/ProductsPageView";
 export const metadata: Metadata = {
   title: "Galeri Produk | Asia Group",
   description:
-    "Dokumentasi galeri produk Asia Group: Kemasan Minuman & F&B, Toples & Kemasan Makanan, Industri, Kimia & Logistik, serta Infrastruktur & Keselamatan Jalan.",
+    "Katalog resmi 71 produk dari 6 perusahaan Asia Group: Kemasan Minuman & F&B, Toples Makanan, Industri & Logistik, Keselamatan Jalan, Mesin Kemasan & Minuman, serta Biji Plastik (Virgin Resin).",
 };
 
 export default function ProdukPage() {
