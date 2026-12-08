@@ -92,9 +92,9 @@ export const PRODUCT_COMPANY_GROUPS: ProductCompanyGroupMeta[] = [
     rfqDivision: "Trading & Machinery",
     aliases: ["PT Jaya Inovatif Masindo", "JIM"],
     tagline: {
-      id: "Spesialis mesin PET blow-molding full servo, full electric hemat energi (0,7L–20L), preform injection & extrusion blow molding.",
-      en: "PET blow-molding & injection machinery specialist — full-servo high-speed, full-electric 0.7L–20L, preform & extrusion lines.",
-      zh: "PET 吹瓶与注塑机械专家——全伺服高速机、全电动节能吹瓶机 (0.7L–20L)、瓶胚注塑与挤出吹塑系统。",
+      id: "38 model mesin blow-molding & injeksi — Eco Servo, Turbo Full Servo, BS Series, MS Galon, Max Full Electric (0,7L–20L), Preform & MP55/70/80D.",
+      en: "38 PET blow-molding & injection models — Eco Servo, Turbo Full Servo, BS Series, MS Gallon, Max Full Electric (0.7L–20L), Preform & Extrusion MP55/70/80D.",
+      zh: "38 款 PET 吹瓶与注塑机型——ECO 经济伺服、TURBO 全伺服高速、BS 大瓶、MS 半自动广口、MAX 全电动节能 (0.7L–20L)、瓶胚注塑及 MP 挤出吹塑。",
     },
   },
   {
@@ -137,114 +137,6 @@ export const SCRAPED_ENTITY_PRODUCTS: (GalleryProductItem & {
   category: GalleryProductCategory;
   companyKey: ProductCompanyKey;
 })[] = [
-  // =========================================================================
-  // 5. PT JAYA INOVATIF MASINDO (jayainovatifmasindo.com) — 8 lini mesin resmi
-  // =========================================================================
-  {
-    id: "jim-eco-series",
-    name: "Eco Series Automatic Servo Models",
-    category: "Mesin Kemasan & Minuman",
-    material: "Mesin",
-    entity: "PT Jaya Inovatif Masindo",
-    companyKey: "PT Jaya Inovatif Masindo",
-    description:
-      "Mesin PET blow-molding servo otomatis (ECO2–ECO6, 2–6 cavity, 1.800–7.000 BPH untuk botol <2 L) dengan pemanas infrared hemat energi 30–50%.",
-    image: "/images/produk-entitas/jim/eco-series-servo.webp",
-    imageFit: "contain",
-    sourceUrl: "https://www.jayainovatifmasindo.com/mesin1.html",
-  },
-  {
-    id: "jim-turbo-series",
-    name: "Turbo Series Full Servo High-Speed Models",
-    category: "Mesin Kemasan & Minuman",
-    material: "Mesin",
-    entity: "PT Jaya Inovatif Masindo",
-    companyKey: "PT Jaya Inovatif Masindo",
-    description:
-      "Mesin blow-molding full servo sistem PTO (TURBO2–TURBO9, 2–9 cavity) berpresisi tinggi dan senyap dengan output hingga 13.000 BPH.",
-    image: "/images/produk-entitas/jim/turbo-series-high-speed.webp",
-    imageFit: "contain",
-    sourceUrl: "https://www.jayainovatifmasindo.com/mesin2.html",
-  },
-  {
-    id: "jim-bs-series",
-    name: "BS Series Large Bottle Servo Automatic Models",
-    category: "Mesin Kemasan & Minuman",
-    material: "Mesin",
-    entity: "PT Jaya Inovatif Masindo",
-    companyKey: "PT Jaya Inovatif Masindo",
-    description:
-      "Mesin servo otomatis khusus botol besar 5 L – 20 L (BS2-5L hingga BS2-20L, 400–1.500 BPH) berstruktur pitch-changing & opsi air recycle hemat listrik.",
-    image: "/images/produk-entitas/jim/bs-series-large-bottle.webp",
-    imageFit: "contain",
-    sourceUrl: "https://www.jayainovatifmasindo.com/mesin3.html",
-  },
-  {
-    id: "jim-ms-galon",
-    name: "MS Galon Semi-Automatic Blow Molding Series",
-    category: "Mesin Kemasan & Minuman",
-    material: "Mesin",
-    entity: "PT Jaya Inovatif Masindo",
-    companyKey: "PT Jaya Inovatif Masindo",
-    description:
-      "Rangkaian mesin blow-molding fleksibel (MS-3L hingga MS-20L) untuk produksi botol lebar dan galon 1,5 L – 20 L dengan neck 18–120 mm.",
-    image: "/images/produk-entitas/jim/ms-galon-series.webp",
-    imageFit: "contain",
-    sourceUrl: "https://www.jayainovatifmasindo.com/mesin4.html",
-  },
-  {
-    id: "jim-max-5-20l",
-    name: "Max Series Full Electric Energy Saving (5–20L)",
-    category: "Mesin Kemasan & Minuman",
-    material: "Mesin",
-    entity: "PT Jaya Inovatif Masindo",
-    companyKey: "PT Jaya Inovatif Masindo",
-    description:
-      "Mesin blow-molding full elektrik hemat energi (MAX2-5L hingga MAX6-5L, 2–6 cavity) dengan kapasitas produksi 2.200–6.000 BPH.",
-    image: "/images/produk-entitas/jim/max-series-5-20l.webp",
-    imageFit: "contain",
-    sourceUrl: "https://www.jayainovatifmasindo.com/mesin5.html",
-  },
-  {
-    id: "jim-max-under-2-5l",
-    name: "Max Series Full Electric Saving (<2,5L)",
-    category: "Mesin Kemasan & Minuman",
-    material: "Mesin",
-    entity: "PT Jaya Inovatif Masindo",
-    companyKey: "PT Jaya Inovatif Masindo",
-    description:
-      "Seri full elektrik kecepatan ultra-tinggi untuk botol 0,7 L, 1,5 L, dan 2,5 L (4–12 cavity) dengan output teoretis hingga 24.000 BPH.",
-    image: "/images/produk-entitas/jim/max-series-under-2-5l.webp",
-    imageFit: "contain",
-    sourceUrl: "https://www.jayainovatifmasindo.com/mesin7.html",
-  },
-  {
-    id: "jim-injection-molding",
-    name: "PET Preform Injection Molding System",
-    category: "Mesin Kemasan & Minuman",
-    material: "Mesin",
-    entity: "PT Jaya Inovatif Masindo",
-    companyKey: "PT Jaya Inovatif Masindo",
-    description:
-      "Sistem mesin injection molding khusus preform PET berkecepatan tinggi (clamping +60%, ejector +50%) dengan unit Electromelt hemat energi >15%.",
-    image: "/images/produk-entitas/jim/injection-molding-system.webp",
-    imageFit: "contain",
-    sourceUrl: "https://www.jayainovatifmasindo.com/mesin6.html",
-  },
-  {
-    id: "jim-mp55-70-80d",
-    name: "MP55 / MP70 / MP80D Extrusion Blow Molding",
-    category: "Mesin Kemasan & Minuman",
-    material: "Mesin",
-    entity: "PT Jaya Inovatif Masindo",
-    companyKey: "PT Jaya Inovatif Masindo",
-    description:
-      "Mesin extrusion blow molding struktur direct locking 3–4 tie bar dengan 1 hingga 6 die head untuk wadah 0,02 L – 10 L yang stabil dan mudah dirawat.",
-    image: "/images/produk-entitas/jim/mp55-70-80d-extrusion.webp",
-    imageFit: "contain",
-    sourceUrl: "https://www.jayainovatifmasindo.com/mesin8.html",
-  },
-
   // =========================================================================
   // 6. PT SINERGI ABADI PLASTIK / SIAPLAST (siaplast.id) — 4 lini biji plastik
   // =========================================================================

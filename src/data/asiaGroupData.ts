@@ -2,6 +2,7 @@ import { ASIA_PLASTIK_PRODUCTS } from "./asiaPlastikProducts";
 import { ASPRA_PRODUCTS } from "./aspraProducts";
 import { BIOPLAST_PRODUCTS } from "./bioplastProducts";
 import { YJM_PRODUCTS } from "./yjmProducts";
+import { JIM_PRODUCTS } from "./jimProducts";
 import {
   SCRAPED_ENTITY_PRODUCTS,
   type ProductCompanyKey,
@@ -1378,7 +1379,10 @@ export const ASIA_GROUP_DATA = {
     // 3. PT Yoewono Jaya Mandiri (YJM) — 37 Mesin Resmi dari 6 Sub-Kategori
     ...YJM_PRODUCTS,
 
-    // 4. PT Jaya Inovatif Masindo & PT Sinergi Abadi Plastik
+    // 4. PT Jaya Inovatif Masindo (JIM) — 38 Model Mesin dari 8 Seri/Sub-Kategori Resmi
+    ...JIM_PRODUCTS,
+
+    // 5. PT Sinergi Abadi Plastik (Siaplast) — 4 Resin Virgin
     ...SCRAPED_ENTITY_PRODUCTS,
   ] as GalleryProductItem[],
 
