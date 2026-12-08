@@ -168,8 +168,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allAspraCategories: "Semua (180)",
     bioCategoryHeading: "Bioplast Unggul (4)",
     allBioCategories: "Semua (134)",
-    yjmCategoryHeading: "Yoewono Jaya Mandiri (7)",
-    allYjmCategories: "Semua (44)",
+    yjmCategoryHeading: "Yoewono Jaya Mandiri (6)",
+    allYjmCategories: "Semua (37)",
     categoryHeading: "Kategori Produk",
     materialHeading: "Material / Tipe",
     machineLabel: "Mesin",
@@ -256,8 +256,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allAspraCategories: "All (180)",
     bioCategoryHeading: "Bioplast Unggul (4)",
     allBioCategories: "All (134)",
-    yjmCategoryHeading: "Yoewono Jaya Mandiri (7)",
-    allYjmCategories: "All (44)",
+    yjmCategoryHeading: "Yoewono Jaya Mandiri (6)",
+    allYjmCategories: "All (37)",
     categoryHeading: "Product Categories",
     materialHeading: "Material / Type",
     machineLabel: "Machinery",
@@ -344,8 +344,8 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     allAspraCategories: "全部 (180)",
     bioCategoryHeading: "Bioplast (4)",
     allBioCategories: "全部 (134)",
-    yjmCategoryHeading: "Yoewono YJM 机械 (7)",
-    allYjmCategories: "全部 (44)",
+    yjmCategoryHeading: "Yoewono YJM 机械 (6)",
+    allYjmCategories: "全部 (37)",
     categoryHeading: "产品分类",
     materialHeading: "材质 / 类型",
     machineLabel: "机械设备",
@@ -1452,7 +1452,7 @@ export function ProductsPageView() {
 
       <div className="h-px bg-[#EAE4D7]" />
 
-      {/* 2D. Specific Sub-Categories of PT Yoewono Jaya Mandiri (7 Sub-Categories / 44 Items) */}
+      {/* 2D. Specific Sub-Categories of PT Yoewono Jaya Mandiri (6 Sub-Categories / 37 Items) */}
       <div>
         <button
           type="button"

@@ -7,8 +7,7 @@ export type YjmCategoryId =
   | "yjm-monobloc-beverage"
   | "yjm-canning-mixer"
   | "yjm-unscrambler-labeling-shrink"
-  | "yjm-end-of-line-conveyor"
-  | "yjm-turnkey-lines";
+  | "yjm-end-of-line-conveyor";
 
 export interface YjmCategoryMeta {
   id: YjmCategoryId;
@@ -100,20 +99,6 @@ export const YJM_CATEGORIES: YjmCategoryMeta[] = [
       id: "Drop-type carton packer, low-position & robot palletizer ZPMD-05, online stretch wrapper, konveyor botol isi & air conveyor PET",
       en: "Drop-type carton packer, low-position & ZPMD-05 robot palletizers, online pallet wrapper, bottle & PET air conveyors",
       zh: "落差式纸箱包装机、低位码垛机、ZPMD-05机器人码垛机、在线缠绕机、实瓶输送链及PET空瓶风道",
-    },
-  },
-  {
-    id: "yjm-turnkey-lines",
-    count: 7,
-    name: {
-      id: "Lini Produksi Lengkap (Turnkey)",
-      en: "Complete Turnkey Production Lines",
-      zh: "七大整线灌装生产解决方案",
-    },
-    subtitle: {
-      id: "7 konfigurasi lini produksi menyeluruh: air minum botol kecil, air galon, minuman berkarbonasi, hot-fill jus/pulp, botol kaca, minyak goreng & kaleng",
-      en: "7 turnkey plant configurations: small water bottles, barreled water, carbonated drinks, hot-fill juice/pulp, glass bottles, edible oil & cans",
-      zh: "7种成套交钥匙生产线方案：小瓶饮用水、桶装水、含气饮料、果汁热灌装、玻璃瓶、食用油及易拉罐产线",
     },
   },
 ];
@@ -775,129 +760,6 @@ export const YJM_PRODUCTS: (GalleryProductItem & {
     imageFit: "contain",
     sourceUrl: "https://yjmmachine.com/projects",
   },
-
-  // =========================================================================
-  // 7. Lini Produksi Lengkap / Turnkey (7 SKU)
-  // =========================================================================
-  {
-    id: "yjm-line-small-bottle-water",
-    name: "Small Bottle Drinking Water Filling Production Line",
-    category: "Mesin Kemasan & Minuman",
-    subCategoryId: "yjm-turnkey-lines",
-    subCategoryLabel: "Lini Produksi Lengkap (Turnkey)",
-    material: "Mesin",
-    entity: "PT Yoewono Jaya Mandiri",
-    companyKey: "PT Yoewono Jaya Mandiri",
-    dimensions: "Botol PET Kecil (200–1.500 ml) · Water Treatment → Palletizer",
-    weight: "Solusi Turnkey Lengkap Lini Air Minum Kemasan",
-    description:
-      "Konfigurasi lini produksi turnkey lengkap untuk air minum kemasan botol PET kecil (330 ml, 600 ml, 1.500 ml) dari pengolahan air, blow-molding/combiblock, pelabelan OPP/sleeve, ink-jet coding hingga shrink packaging.",
-    image: "/images/produk-entitas/yjm/line-small-bottle-water.webp",
-    imageFit: "contain",
-    sourceUrl: "https://yjmmachine.com/projects",
-  },
-  {
-    id: "yjm-line-barreled-water",
-    name: "Barreled Drinking Water Filling Production Line",
-    category: "Mesin Kemasan & Minuman",
-    subCategoryId: "yjm-turnkey-lines",
-    subCategoryLabel: "Lini Produksi Lengkap (Turnkey)",
-    material: "Mesin",
-    entity: "PT Yoewono Jaya Mandiri",
-    companyKey: "PT Yoewono Jaya Mandiri",
-    dimensions: "Kemasan Galon 3 & 5 Galon (QGF Turnkey Line)",
-    weight: "Decapper → Washer → Filler → Capper → Bagger & Palletizer",
-    description:
-      "Lini produksi air minum galon turnkey menyeluruh yang memadukan mesin pelepas tutup, sikat pencuci luar-dalam, QGF washer-filler-capper, pengecekan cahaya, penyusut segel leher, automatic bagging, dan palletizer galon.",
-    image: "/images/produk-entitas/yjm/line-barreled-water.webp",
-    imageFit: "contain",
-    sourceUrl: "https://yjmmachine.com/projects",
-  },
-  {
-    id: "yjm-line-carbonated-beverage",
-    name: "Carbonated Beverage Filling Production Line",
-    category: "Mesin Kemasan & Minuman",
-    subCategoryId: "yjm-turnkey-lines",
-    subCategoryLabel: "Lini Produksi Lengkap (Turnkey)",
-    material: "Mesin",
-    entity: "PT Yoewono Jaya Mandiri",
-    companyKey: "PT Yoewono Jaya Mandiri",
-    dimensions: "Sistem Sirup → Carbonator Drinks Mixer → Isobaric 3-in-1",
-    weight: "Counter-Pressure 0–4°C · Lini CSD Lengkap",
-    description:
-      "Paket lini produksi minuman berkarbonasi (CSD) dan soda dari pelarutan gula, pendingin air, drinks mixer deoksidasi vakum-CO₂, mesin isi isobaric bertekanan balik hingga pengemasan shrink/karton.",
-    image: "/images/produk-entitas/yjm/line-carbonated-beverage.webp",
-    imageFit: "contain",
-    sourceUrl: "https://yjmmachine.com/projects",
-  },
-  {
-    id: "yjm-line-juice-hot-filling",
-    name: "Juice / Pulp Hot Filling Production Line",
-    category: "Mesin Kemasan & Minuman",
-    subCategoryId: "yjm-turnkey-lines",
-    subCategoryLabel: "Lini Produksi Lengkap (Turnkey)",
-    material: "Mesin",
-    entity: "PT Yoewono Jaya Mandiri",
-    companyKey: "PT Yoewono Jaya Mandiri",
-    dimensions: "Ekstraksi → UHT → Hot-Fill 85–90°C → Inverse & Cooling Tunnel",
-    weight: "Khusus Teh, Jus Buah & Minuman Berbulir Botol PET",
-    description:
-      "Solusi lini produksi hot-filling lengkap untuk teh, jus buah, dan minuman berbulir — mulai dari tangki ekstraksi & pelarutan gula, sterilisasi UHT, monobloc hot-fill, pembalik botol, spray cooling tunnel hingga end-of-line.",
-    image: "/images/produk-entitas/yjm/line-juice-hot-filling.webp",
-    imageFit: "contain",
-    sourceUrl: "https://yjmmachine.com/projects",
-  },
-  {
-    id: "yjm-line-glass-bottle",
-    name: "Glass Bottle Filling Production Line",
-    category: "Mesin Kemasan & Minuman",
-    subCategoryId: "yjm-turnkey-lines",
-    subCategoryLabel: "Lini Produksi Lengkap (Turnkey)",
-    material: "Mesin",
-    entity: "PT Yoewono Jaya Mandiri",
-    companyKey: "PT Yoewono Jaya Mandiri",
-    dimensions: "Botol Kaca 100–1.000 ml · Crown / Aluminium / Twist-Off Cap",
-    weight: "Terintegrasi Paste Labeling & Carton Drop Packer",
-    description:
-      "Lini produksi lengkap kemasan botol kaca untuk kopi siap saji, minuman kesehatan, sari buah, bir, dan minuman ringan — dilengkapi monobloc botol kaca, cooling tunnel, pelabelan pasta/OPP, serta pengemas karton.",
-    image: "/images/produk-entitas/yjm/line-glass-bottle.webp",
-    imageFit: "contain",
-    sourceUrl: "https://yjmmachine.com/projects",
-  },
-  {
-    id: "yjm-line-edible-oil",
-    name: "Edible Oil Filling Production Line",
-    category: "Mesin Kemasan & Minuman",
-    subCategoryId: "yjm-turnkey-lines",
-    subCategoryLabel: "Lini Produksi Lengkap (Turnkey)",
-    material: "Mesin",
-    entity: "PT Yoewono Jaya Mandiri",
-    companyKey: "PT Yoewono Jaya Mandiri",
-    dimensions: "Botol & Jerigen Minyak Goreng 500 ml – 5 Liter",
-    weight: "Presisi Flow-Meter / Piston + Auto Capping & Carton Packing",
-    description:
-      "Lini pengisian minyak goreng otomatis lengkap dari peniupan/unscrambling botol atau jerigen, pengisian volume presisi anti-tetes, penutupan rapat, pelabelan stiker dua sisi, coding, hingga carton packer & palletizing.",
-    image: "/images/produk-entitas/yjm/line-edible-oil.webp",
-    imageFit: "contain",
-    sourceUrl: "https://yjmmachine.com/projects",
-  },
-  {
-    id: "yjm-line-pop-top-can",
-    name: "Pop-Top Can Filling Production Line",
-    category: "Mesin Kemasan & Minuman",
-    subCategoryId: "yjm-turnkey-lines",
-    subCategoryLabel: "Lini Produksi Lengkap (Turnkey)",
-    material: "Mesin",
-    entity: "PT Yoewono Jaya Mandiri",
-    companyKey: "PT Yoewono Jaya Mandiri",
-    dimensions: "Kaleng 200 / 202 / 206 / 209 · 9.000–30.000 Cans/Hour",
-    weight: "Opsi Non-Karbonasi (85–90°C) & Karbonasi (0–4°C)",
-    description:
-      "Lini produksi kaleng pop-top aluminium menyeluruh dari depalletizer kaleng kosong, pembilasan, filling-seaming monobloc, pemanasan/pendinginan terowongan, pengering udara, coding hingga multipak shrink wrapper ZP-350A.",
-    image: "/images/produk-entitas/yjm/line-pop-top-can.webp",
-    imageFit: "contain",
-    sourceUrl: "https://yjmmachine.com/projects",
-  },
 ];
 
 export interface YjmProductOverlay {
@@ -1209,62 +1071,6 @@ export const YJM_PRODUCT_TRANSLATIONS: {
       description:
         "Turnkey pneumatic neck-ring air conveyor transporting empty PET bottles cleanly from blow molders to fillers across turns and elevations with 2.2–3 kW PLC-regulated fans (2,500 m³/h) preventing jams or scuffs.",
     },
-    "yjm-line-small-bottle-water": {
-      name: "Small Bottle Drinking Water Filling Production Line",
-      subCategoryLabel: "Complete Turnkey Production Lines",
-      dimensions: "Small PET Bottles (200–1,500 ml) · Turnkey Complete Line",
-      weight: "Water Treatment → Blow/Combiblock → Labeler → Shrink/Packer",
-      description:
-        "End-to-end turnkey bottling plant for purified or mineral drinking water in small PET bottles, covering RO water treatment, Combiblock blow-fill-cap, OPP/sleeve labeling, date coding, and shrink wrapping.",
-    },
-    "yjm-line-barreled-water": {
-      name: "Barreled Drinking Water Filling Production Line",
-      subCategoryLabel: "Complete Turnkey Production Lines",
-      dimensions: "3 & 5 Gallon Barrels (QGF Turnkey Line)",
-      weight: "Decapper → Washer → Filler → Capper → Bagger & Palletizer",
-      description:
-        "Complete QGF turnkey barrel water line from automatic decapping and internal/external scrubbing to high-speed washing-filling-capping, light inspection, shrink neck sealing, bagging, and palletizing.",
-    },
-    "yjm-line-carbonated-beverage": {
-      name: "Carbonated Beverage Filling Production Line",
-      subCategoryLabel: "Complete Turnkey Production Lines",
-      dimensions: "Sugar Dissolver → Vacuum Carbonator → Isobaric 3-in-1",
-      weight: "Counter-Pressure 0–4°C · Full CSD Plant Setup",
-      description:
-        "Integrated turnkey carbonated soft drink plant line comprising syrup preparation, water chillers, vacuum deoxidation drinks mixer, counter-pressure 3-in-1 monobloc, and automated case/shrink packing.",
-    },
-    "yjm-line-juice-hot-filling": {
-      name: "Juice / Pulp Hot Filling Production Line",
-      subCategoryLabel: "Complete Turnkey Production Lines",
-      dimensions: "Extraction → UHT → Hot-Fill 85–90°C → Inverse & Cooling",
-      weight: "Designed for PET Bottle Tea, Fruit Juice & Pulp Drinks",
-      description:
-        "Turnkey PET hot-fill beverage line integrating tea extraction & sugar blending, tubular/plate UHT sterilization, 85–90°C hot-filling monobloc, inverse cap sterilizer, spray cooling tunnel, and sleeve labeler.",
-    },
-    "yjm-line-glass-bottle": {
-      name: "Glass Bottle Filling Production Line",
-      subCategoryLabel: "Complete Turnkey Production Lines",
-      dimensions: "Glass Bottles 100–1,000 ml · Crown / ROPP / Lug Caps",
-      weight: "Integrated with Paste Labeling & Drop-Type Carton Packer",
-      description:
-        "Complete glass-bottle beverage line engineered for RTD coffee, protein drinks, fruit juices, beer, and sparkling soda, featuring multi-cap monoblocs, cooling tunnels, wet-glue labelers, and carton packers.",
-    },
-    "yjm-line-edible-oil": {
-      name: "Edible Oil Filling Production Line",
-      subCategoryLabel: "Complete Turnkey Production Lines",
-      dimensions: "PET Bottles & Jerrycans 500 ml – 5 Liters",
-      weight: "Flow-Meter / Piston Anti-Drip Filling & Carton Packing",
-      description:
-        "Turnkey edible cooking oil packaging line integrating bottle unscrambling, anti-drip precision volumetric/weighing filling, servo capping, front-and-back sticker labeling, laser coding, and carton palletizing.",
-    },
-    "yjm-line-pop-top-can": {
-      name: "Pop-Top Can Filling Production Line",
-      subCategoryLabel: "Complete Turnkey Production Lines",
-      dimensions: "Cans 200 / 202 / 206 / 209 · 9,000–30,000 Cans/Hour",
-      weight: "Supports Hot-Fill Non-Carbonated & Cold Carbonated Lines",
-      description:
-        "Turnkey aluminum pop-top can packaging line including empty can depalletizer, rinser, filler-seamer monobloc, warming/cooling tunnel, air knife dryer, coding, and ZP-350A shrink/tray wrapping.",
-    },
   },
   zh: {
     "yjm-extraction-system": {
@@ -1562,62 +1368,6 @@ export const YJM_PRODUCT_TRANSLATIONS: {
       weight: "风机功率 2.2–3 kW · PLC 变频恒压节能风控",
       description:
         "依托聚风开孔与 PLC 变频器稳定控制风压的 PET 空瓶风送线（2.2–3 kW，2,500 m³/h），支持气动切换大中小瓶径护栏且灵活转弯爬坡。",
-    },
-    "yjm-line-small-bottle-water": {
-      name: "小瓶饮用水灌装生产线（整线方案）",
-      subCategoryLabel: "七大整线灌装生产解决方案",
-      dimensions: "小瓶 PET（200–1,500 ml）饮用水全套交钥匙产线",
-      weight: "水处理 → 吹瓶/吹灌旋 → 贴标 → 激光打码 → 热缩膜包",
-      description:
-        "为瓶装纯净水与矿泉水厂提供的一站式整厂产线方案，涵盖原水反渗透处理、吹灌旋一体机、OPP 贴标、打码及热收缩/纸箱包装与码垛。",
-    },
-    "yjm-line-barreled-water": {
-      name: "桶装纯净水灌装生产线（整线方案）",
-      subCategoryLabel: "七大整线灌装生产解决方案",
-      dimensions: "3 加仑 / 5 加仑大桶水全自动 QGF 交钥匙工程",
-      weight: "自动拔盖 → 外洗 → 洗灌封 → 灯检 → 套袋 → 自动码垛",
-      description:
-        "覆盖 3/5 加仑回用桶装水的完整交钥匙生产线，从自动拔盖机、内外刷洗机、QGF 灌装压盖机到热缩桶口标、全自动套袋及 5 加仑码垛机。",
-    },
-    "yjm-line-carbonated-beverage": {
-      name: "含气碳酸饮料灌装生产线（整线方案）",
-      subCategoryLabel: "七大整线灌装生产解决方案",
-      dimensions: "融糖调配 → 制冷混气 → 等压灌装 → 膜包装箱整线",
-      weight: "0–4°C 背压防沫控制 · 高稳定碳酸饮料整线",
-      description:
-        "针对汽水、可乐与气泡苏打饮料打造的整厂工程，包含溶糖系统、饮料混合脱氧碳化机、等压三合一灌装机、温瓶风干及高速膜包/装箱。",
-    },
-    "yjm-line-juice-hot-filling": {
-      name: "果汁 / 果肉热灌装生产线（整线方案）",
-      subCategoryLabel: "七大整线灌装生产解决方案",
-      dimensions: "萃取融糖 → UHT → 85–90°C 热灌 → 倒瓶与冷却隧道",
-      weight: "适用于果茶、浓果汁与果粒饮品的 PET 整线工程",
-      description:
-        "完整涵盖茶叶萃取、UHT 杀菌机、85–90°C 热灌装或果肉灌装机、倒瓶杀菌机、PLJ 喷淋冷却隧道、吹干套标机及后端包装码垛系统。",
-    },
-    "yjm-line-glass-bottle": {
-      name: "玻璃瓶饮料灌装生产线（整线方案）",
-      subCategoryLabel: "七大整线灌装生产解决方案",
-      dimensions: "100–1,000 ml 玻璃瓶 · 皇冠盖 / 铝防盗盖 / 旋盖配置",
-      weight: "配套湿胶浆糊贴标机及落差式纸箱装箱系统",
-      description:
-        "适用于玻璃瓶装现磨咖啡、果酒、果汁、蛋白饮料及啤酒的全自动生产线，集玻璃瓶洗灌封、冷却杀菌、浆糊贴标及自动纸箱封装于一体。",
-    },
-    "yjm-line-edible-oil": {
-      name: "食用油定量灌装生产线（整线方案）",
-      subCategoryLabel: "七大整线灌装生产解决方案",
-      dimensions: "适用 500 ml – 5 L PET 油瓶及 HDPE 手提桶",
-      weight: "流量计/活塞防滴漏灌装 + 双面贴标与纸箱打包",
-      description:
-        "针对食用调和油与菜籽油设计的交钥匙灌装线，集成理瓶、多头防滴漏精准定量灌装、自动旋压盖、不干胶双面贴标、喷码及落差装箱机。",
-    },
-    "yjm-line-pop-top-can": {
-      name: "易拉罐饮品灌装生产线（整线方案）",
-      subCategoryLabel: "七大整线灌装生产解决方案",
-      dimensions: "适用 200 / 202 / 206 / 209 罐型 · 9,000–30,000 罐/时",
-      weight: "兼顾常温含气冷灌与热灌装不含气茶果饮全套产线",
-      description:
-        "全套铝制及马口铁易拉罐灌装生产工程，包含卸垛洗罐、高速灌装卷封一体机、喷淋冷却/温罐隧道、风刀吹干、激光打码及高速裹包膜包机。",
     },
   },
 };

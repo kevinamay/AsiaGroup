@@ -1375,7 +1375,7 @@ export const ASIA_GROUP_DATA = {
     // 2. PT Bioplast Unggul — 134 Produk Lengkap dari 4 Kategori & 18 Sub-Kategori Resmi
     ...BIOPLAST_PRODUCTS,
 
-    // 3. PT Yoewono Jaya Mandiri (YJM) — 44 Mesin & Lini Produksi dari 7 Sub-Kategori Resmi
+    // 3. PT Yoewono Jaya Mandiri (YJM) — 37 Mesin Resmi dari 6 Sub-Kategori
     ...YJM_PRODUCTS,
 
     // 4. PT Jaya Inovatif Masindo & PT Sinergi Abadi Plastik

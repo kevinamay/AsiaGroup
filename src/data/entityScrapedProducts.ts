@@ -78,9 +78,9 @@ export const PRODUCT_COMPANY_GROUPS: ProductCompanyGroupMeta[] = [
     rfqDivision: "Trading & Machinery",
     aliases: ["PT Yoewono Jaya Mandiri", "YJM"],
     tagline: {
-      id: "44 mesin produksi & lini pengemasan minuman terintegrasi — sterilisasi, combiblock, monobloc 3-in-1, labeling, shrink wrapper hingga robot palletizer.",
-      en: "44 turnkey beverage processing & packaging machines — sterilization, combiblock, 3-in-1 monoblocs, labeling, shrink wrappers & robot palletizers.",
-      zh: "44 套饮料加工与包装整线机械——杀菌系统、吹灌旋一体机、三合一灌装线、贴标热缩包装及机器人码垛系统。",
+      id: "37 mesin produksi & pengemasan minuman terintegrasi — sterilisasi, combiblock, monobloc 3-in-1, labeling, shrink wrapper hingga robot palletizer.",
+      en: "37 beverage processing & packaging machines — sterilization, combiblock, 3-in-1 monoblocs, labeling, shrink wrappers & robot palletizers.",
+      zh: "37 套饮料加工与包装机械——杀菌系统、吹灌旋一体机、三合一灌装线、贴标热缩包装及机器人码垛系统。",
     },
   },
   {
