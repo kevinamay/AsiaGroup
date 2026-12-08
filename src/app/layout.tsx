@@ -8,7 +8,6 @@ import {
 import "./globals.css";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { FloatingActionDock } from "@/components/site/FloatingActionDock";
-import { ScrollProgressBar } from "@/components/site/ScrollProgressBar";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -48,7 +47,6 @@ export default function RootLayout({
     >
       <body className="min-h-full font-sans bg-[#FBF9F5] text-[#0F3460] selection:bg-[#0F3460] selection:text-white">
         <LanguageProvider>
-          <ScrollProgressBar />
           {children}
           <FloatingActionDock />
         </LanguageProvider>
