@@ -2489,20 +2489,20 @@ export function ProductsPageView() {
 
       <SiteFooter />
 
-      {/* Right Slide-Over Spec Drawer */}
+      {/* Centered Product Detail Pop-Up Modal */}
       {drawerProduct && drawerMeta && drawerCompanyGroup && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={drawerProduct.name}
           onClick={() => setDrawerProductId(null)}
-          className="fixed inset-0 z-50 bg-[#0F3460]/55 backdrop-blur-xs flex justify-end"
+          className="fixed inset-0 z-50 bg-[#0F3460]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-white h-full shadow-2xl flex flex-col border-l border-[#EAE4D7]"
+            className="w-full max-w-4xl max-h-[90vh] bg-white rounded-3xl shadow-2xl flex flex-col border border-[#DCE6F2] overflow-hidden"
           >
-            <div className="px-6 py-4 border-b border-[#EAE4D7] bg-[#FBF9F5] flex items-center justify-between gap-4">
+            <div className="px-5 sm:px-6 py-4 border-b border-[#EAE4D7] bg-[#FBF9F5] flex items-center justify-between gap-4 shrink-0">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 font-mono text-[11px] text-[#2563EB]">
                   <span>{drawerMeta.sku}</span>
@@ -2513,7 +2513,7 @@ export function ProductsPageView() {
                       : drawerProduct.material}
                   </span>
                 </div>
-                <h2 className="font-serif text-xl text-[#0F3460] mt-0.5 truncate">
+                <h2 className="font-serif text-lg sm:text-2xl text-[#0F3460] mt-0.5 truncate">
                   {drawerProduct.name}
                 </h2>
               </div>
@@ -2521,147 +2521,151 @@ export function ProductsPageView() {
                 type="button"
                 onClick={() => setDrawerProductId(null)}
                 aria-label={`${t.closeAriaPrefix} ${drawerProduct.name}`}
-                className="p-2 rounded-xl border border-[#EAE4D7] bg-white hover:bg-[#EFF6FF] text-[#0F3460] cursor-pointer shrink-0"
+                className="p-2 rounded-full border border-[#DCE6F2] bg-white hover:bg-[#EFF6FF] text-[#0F3460] transition cursor-pointer shrink-0"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-6">
-              <div className="rounded-2xl bg-[#F5F2EB] border border-[#EAE4D7] p-4 flex items-center justify-center min-h-[260px]">
-                <img
-                  src={drawerProduct.image}
-                  alt={drawerProduct.name}
-                  className="max-h-[320px] w-auto max-w-full object-contain rounded-xl shadow-xs bg-white p-1"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-slate-400">
-                  {copy.descHeading}
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div className="lg:col-span-5 lg:sticky lg:top-0 rounded-2xl bg-[#F5F2EB] border border-[#EAE4D7] p-4 flex items-center justify-center min-h-[240px] sm:min-h-[300px]">
+                  <img
+                    src={drawerProduct.image}
+                    alt={drawerProduct.name}
+                    className="max-h-[320px] w-auto max-w-full object-contain rounded-xl shadow-xs bg-white p-1"
+                  />
                 </div>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  {drawerProduct.description}
-                </p>
-              </div>
 
-              {(drawerProduct.dimensions ||
-                drawerProduct.weight ||
-                drawerProduct.staticLoad) && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                  {drawerProduct.dimensions && (
-                    <div className="rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] p-3">
-                      <div className="text-[10px] font-mono uppercase text-[#2563EB]">
-                        {drawerProduct.material === "Mesin"
-                          ? copy.specMachineSpec1
-                          : drawerProduct.category ===
-                              "Biji Plastik (Virgin Resin)"
-                            ? copy.specResinApp
-                            : copy.specDimensions}
-                      </div>
-                      <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
-                        {drawerProduct.dimensions}
-                      </div>
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-mono uppercase tracking-widest text-slate-400">
+                      {copy.descHeading}
+                    </div>
+                    <p className="text-sm text-slate-700 leading-relaxed">
+                      {drawerProduct.description}
+                    </p>
+                  </div>
+
+                  {(drawerProduct.dimensions ||
+                    drawerProduct.weight ||
+                    drawerProduct.staticLoad) && (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                      {drawerProduct.dimensions && (
+                        <div className="rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] p-3">
+                          <div className="text-[10px] font-mono uppercase text-[#2563EB]">
+                            {drawerProduct.material === "Mesin"
+                              ? copy.specMachineSpec1
+                              : drawerProduct.category ===
+                                  "Biji Plastik (Virgin Resin)"
+                                ? copy.specResinApp
+                                : copy.specDimensions}
+                          </div>
+                          <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
+                            {drawerProduct.dimensions}
+                          </div>
+                        </div>
+                      )}
+                      {drawerProduct.weight && (
+                        <div className="rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] p-3">
+                          <div className="text-[10px] font-mono uppercase text-[#2563EB]">
+                            {drawerProduct.material === "Mesin"
+                              ? copy.specMachineSpec2
+                              : drawerProduct.category ===
+                                  "Biji Plastik (Virgin Resin)"
+                                ? copy.specResinGrade
+                                : copy.specWeight}
+                          </div>
+                          <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
+                            {drawerProduct.weight}
+                          </div>
+                        </div>
+                      )}
+                      {drawerProduct.staticLoad && (
+                        <div className="rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] p-3">
+                          <div className="text-[10px] font-mono uppercase text-[#2563EB]">
+                            {copy.specStaticLoad}
+                          </div>
+                          <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
+                            {drawerProduct.staticLoad}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
-                  {drawerProduct.weight && (
-                    <div className="rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] p-3">
-                      <div className="text-[10px] font-mono uppercase text-[#2563EB]">
-                        {drawerProduct.material === "Mesin"
-                          ? copy.specMachineSpec2
-                          : drawerProduct.category ===
-                              "Biji Plastik (Virgin Resin)"
-                            ? copy.specResinGrade
-                            : copy.specWeight}
+
+                  <div className="grid grid-cols-2 gap-3 text-xs">
+                    <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
+                      <div className="text-[10px] font-mono uppercase text-slate-400">
+                        {drawerMeta.spec1Label}
                       </div>
-                      <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
-                        {drawerProduct.weight}
+                      <div className="font-semibold text-[#0F3460] mt-1">
+                        {drawerMeta.spec1Val}
                       </div>
                     </div>
-                  )}
-                  {drawerProduct.staticLoad && (
-                    <div className="rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] p-3">
-                      <div className="text-[10px] font-mono uppercase text-[#2563EB]">
-                        {copy.specStaticLoad}
+                    <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
+                      <div className="text-[10px] font-mono uppercase text-slate-400">
+                        {drawerMeta.spec2Label}
                       </div>
-                      <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px]">
-                        {drawerProduct.staticLoad}
+                      <div className="font-semibold text-[#0F3460] mt-1">
+                        {drawerMeta.spec2Val}
                       </div>
                     </div>
-                  )}
-                </div>
-              )}
+                    <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
+                      <div className="text-[10px] font-mono uppercase text-slate-400">
+                        {drawerMeta.spec3Label}
+                      </div>
+                      <div className="font-semibold text-[#0F3460] mt-1">
+                        {drawerMeta.spec3Val}
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
+                      <div className="text-[10px] font-mono uppercase text-slate-400">
+                        {drawerMeta.spec4Label}
+                      </div>
+                      <div className="font-semibold text-[#0F3460] mt-1">
+                        {drawerMeta.spec4Val}
+                      </div>
+                    </div>
+                  </div>
 
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
-                  <div className="text-[10px] font-mono uppercase text-slate-400">
-                    {drawerMeta.spec1Label}
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-mono uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
+                      <Layers className="h-3.5 w-3.5 text-[#2563EB]" />
+                      {copy.standardsHeading}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {drawerMeta.compliance.map((badge) => (
+                        <span
+                          key={badge}
+                          className="px-2.5 py-1 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] text-[#0F3460] text-[11px] font-medium"
+                        >
+                          {badge}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="font-semibold text-[#0F3460] mt-1">
-                    {drawerMeta.spec1Val}
-                  </div>
-                </div>
-                <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
-                  <div className="text-[10px] font-mono uppercase text-slate-400">
-                    {drawerMeta.spec2Label}
-                  </div>
-                  <div className="font-semibold text-[#0F3460] mt-1">
-                    {drawerMeta.spec2Val}
-                  </div>
-                </div>
-                <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
-                  <div className="text-[10px] font-mono uppercase text-slate-400">
-                    {drawerMeta.spec3Label}
-                  </div>
-                  <div className="font-semibold text-[#0F3460] mt-1">
-                    {drawerMeta.spec3Val}
-                  </div>
-                </div>
-                <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
-                  <div className="text-[10px] font-mono uppercase text-slate-400">
-                    {drawerMeta.spec4Label}
-                  </div>
-                  <div className="font-semibold text-[#0F3460] mt-1">
-                    {drawerMeta.spec4Val}
-                  </div>
-                </div>
-              </div>
 
-              <div className="space-y-2">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
-                  <Layers className="h-3.5 w-3.5 text-[#2563EB]" />
-                  {copy.standardsHeading}
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {drawerMeta.compliance.map((badge) => (
-                    <span
-                      key={badge}
-                      className="px-2.5 py-1 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] text-[#0F3460] text-[11px] font-medium"
+                  {drawerProduct.sourceUrl && (
+                    <a
+                      href={drawerProduct.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline"
                     >
-                      {badge}
-                    </span>
-                  ))}
+                      <Globe className="h-3.5 w-3.5" />
+                      <span>
+                        {copy.viewOnSourceBtn} ({drawerCompanyGroup.websiteLabel})
+                      </span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
               </div>
-
-              {drawerProduct.sourceUrl && (
-                <a
-                  href={drawerProduct.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline"
-                >
-                  <Globe className="h-3.5 w-3.5" />
-                  <span>
-                    {copy.viewOnSourceBtn} ({drawerCompanyGroup.websiteLabel})
-                  </span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              )}
             </div>
 
-            <div className="p-5 border-t border-[#EAE4D7] bg-[#FBF9F5] space-y-3">
-              <div className="flex items-center justify-between text-xs">
+            <div className="px-5 sm:px-6 py-4 border-t border-[#EAE4D7] bg-[#FBF9F5] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
+              <div className="flex items-center justify-between sm:justify-start gap-3 text-xs">
                 <span className="font-mono text-slate-500">
                   {copy.itemLabel} {drawerIndex + 1} /{" "}
                   {orderedVisibleProducts.length}
@@ -2699,7 +2703,7 @@ export function ProductsPageView() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5">
                 <Link
                   href={`/hubungi-kami?produk=${encodeURIComponent(
                     drawerProduct.name
