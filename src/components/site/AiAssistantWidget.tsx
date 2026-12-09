@@ -36,14 +36,14 @@ interface WidgetTexts {
 
 const AI_WIDGET_TEXTS: Record<Locale, WidgetTexts> = {
   id: {
-    triggerLabel: "Tanya AI Asia Group",
-    title: "Asisten AI Asia Group",
+    triggerLabel: "Tanya Cia · AI Asia Group",
+    title: "Cia · Asisten AI Asia Group",
     subtitle: "Tanya produk, sertifikasi, pabrik, atau penawaran B2B",
     welcome:
-      "Halo! Ada yang ingin Anda tanyakan tentang produk kemasan plastik, 7 anak perusahaan, sertifikasi, lokasi pabrik, atau penawaran B2B Asia Group?",
-    placeholder: "Tulis pertanyaan Anda...",
+      "Halo! Saya Cia, Asisten AI Asia Group. Ada yang ingin Anda tanyakan tentang produk kemasan plastik, 7 anak perusahaan, sertifikasi, lokasi pabrik, atau penawaran B2B?",
+    placeholder: "Tulis pertanyaan untuk Cia...",
     resetAria: "Ulangi percakapan",
-    closeAria: "Tutup Asisten AI",
+    closeAria: "Tutup Cia",
     sendAria: "Kirim pertanyaan",
     disclaimer: "Jawaban merujuk pada data resmi perusahaan Asia Group.",
     errorReply:
@@ -56,14 +56,14 @@ const AI_WIDGET_TEXTS: Record<Locale, WidgetTexts> = {
     ],
   },
   en: {
-    triggerLabel: "Ask Asia Group AI",
-    title: "Asia Group AI Assistant",
+    triggerLabel: "Ask Cia · Asia Group AI",
+    title: "Cia · Asia Group AI Assistant",
     subtitle: "Ask about products, certifications, plants, or B2B quotes",
     welcome:
-      "Hello! Ask me anything about Asia Group's plastic packaging portfolio, 7 subsidiaries, ISO/HACCP/Halal/Food Grade/TKDN certifications, factory hubs, or B2B quotes.",
-    placeholder: "Ask a question...",
+      "Hello! I'm Cia, Asia Group's AI Assistant. Ask me anything about our plastic packaging portfolio, 7 subsidiaries, ISO/HACCP/Halal/Food Grade/TKDN certifications, factory hubs, or B2B quotes.",
+    placeholder: "Ask Cia a question...",
     resetAria: "Reset conversation",
-    closeAria: "Close AI Assistant",
+    closeAria: "Close Cia",
     sendAria: "Send message",
     disclaimer: "Answers are grounded in official Asia Group records.",
     errorReply:
@@ -76,14 +76,14 @@ const AI_WIDGET_TEXTS: Record<Locale, WidgetTexts> = {
     ],
   },
   zh: {
-    triggerLabel: "咨询 AI 助手",
-    title: "Asia Group 智能助手",
+    triggerLabel: "咨询 Cia · AI 助手",
+    title: "Cia · Asia Group 智能助手",
     subtitle: "咨询产品包装、认证资质、厂区分布或商务询价",
     welcome:
-      "您好！欢迎向我咨询 Asia Group 的塑料包装产品、7 家成员企业、权威质量认证、印尼厂区与出口市场或 B2B 询盘流程。",
-    placeholder: "请输入您的问题...",
+      "您好！我是 Cia，Asia Group 智能助手。欢迎向我咨询集团的塑料包装产品、7 家成员企业、权威质量认证、印尼厂区与出口市场或 B2B 询盘流程。",
+    placeholder: "向 Cia 提问...",
     resetAria: "重置对话",
-    closeAria: "关闭 AI 助手",
+    closeAria: "关闭 Cia",
     sendAria: "发送消息",
     disclaimer: "回复内容基于 Asia Group 官方公开资料生成。",
     errorReply: "抱歉，网络连接暂时中断，请重试发送您的问题。",

@@ -143,7 +143,7 @@ export function generateGroundedFallbackReply(
     return localizedReply(locale, {
       id: {
         reply:
-          "Halo! Saya Asisten AI Asia Group. Saya siap membantu Anda menanyakan seputar produk kemasan plastik (PET, HDPE, PP), 7 anak perusahaan, sertifikasi resmi (ISO 9001:2015, HACCP, Halal, Food Grade, TKDN), lokasi pabrik, maupun cara pengajuan penawaran B2B.",
+          "Halo! Saya Cia, Asisten AI Asia Group. Saya siap membantu Anda menanyakan seputar produk kemasan plastik (PET, HDPE, PP), 7 anak perusahaan, sertifikasi resmi (ISO 9001:2015, HACCP, Halal, Food Grade, TKDN), lokasi pabrik, maupun cara pengajuan penawaran B2B.",
         links: [
           { label: "Jelajahi Lini Bisnis", href: "/lini-bisnis" },
           { label: "Galeri Produk", href: "/produk" },
@@ -151,7 +151,7 @@ export function generateGroundedFallbackReply(
       },
       en: {
         reply:
-          "Hello! I am the Asia Group AI Assistant. I can help you explore our plastic packaging products (PET, HDPE, PP), our 7 subsidiaries, ISO/HACCP/Halal/Food Grade/TKDN certifications, factory locations, export markets, and B2B quotation requests.",
+          "Hello! I'm Cia, the Asia Group AI Assistant. I can help you explore our plastic packaging products (PET, HDPE, PP), our 7 subsidiaries, ISO/HACCP/Halal/Food Grade/TKDN certifications, factory locations, export markets, and B2B quotation requests.",
         links: [
           { label: "Explore Business Pillars", href: "/lini-bisnis" },
           { label: "Product Gallery", href: "/produk" },
@@ -159,7 +159,7 @@ export function generateGroundedFallbackReply(
       },
       zh: {
         reply:
-          "您好！我是 Asia Group 智能助手。我可以为您介绍集团的塑料包装产品（PET、HDPE、PP）、旗下 7 家成员企业、ISO/HACCP/Halal/食品级/TKDN 认证、4 座印尼厂区、7 个出口市场以及 B2B 询价方式。",
+          "您好！我是 Cia，Asia Group 智能助手。我可以为您介绍集团的塑料包装产品（PET、HDPE、PP）、旗下 7 家成员企业、ISO/HACCP/Halal/食品级/TKDN 认证、4 座印尼厂区、7 个出口市场以及 B2B 询价方式。",
         links: [
           { label: "探索业务板块", href: "/lini-bisnis" },
           { label: "浏览产品图库", href: "/produk" },
