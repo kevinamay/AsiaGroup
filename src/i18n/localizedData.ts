@@ -1154,7 +1154,9 @@ const LOCALIZED_DATA_CACHE: Partial<Record<Locale, LocalizedAsiaGroupData>> = {}
 
 export function getLocalizedAsiaGroupData(locale: Locale): LocalizedAsiaGroupData {
   const cached = LOCALIZED_DATA_CACHE[locale];
-  if (cached) return cached;
+  if (cached && cached.customerLogos === ASIA_GROUP_DATA.customerLogos) {
+    return cached;
+  }
   const built = buildLocalizedAsiaGroupData(locale);
   LOCALIZED_DATA_CACHE[locale] = built;
   return built;
