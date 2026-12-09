@@ -282,18 +282,21 @@ export function BusinessLinesView() {
   );
   const deckRef = useRef<HTMLDivElement | null>(null);
 
-  // Sync URL hash (e.g. /lini-bisnis#pt-asia-pramulia) to active spotlight
+  // Sync URL hash (e.g. /lini-bisnis#pt-asia-pramulia) to active spotlight on mount & hashchange
   useEffect(() => {
+    const validIds = new Set(
+      getLocalizedAsiaGroupData("id").subsidiaries.map((s) => s.id)
+    );
     const syncFromHash = () => {
       const hash = window.location.hash.replace(/^#/, "");
-      if (hash && data.subsidiaries.some((s) => s.id === hash)) {
+      if (hash && validIds.has(hash)) {
         setSelectedId(hash);
       }
     };
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
     return () => window.removeEventListener("hashchange", syncFromHash);
-  }, [data.subsidiaries]);
+  }, []);
 
   const activeSub =
     visibleSubsidiaries.find((s) => s.id === selectedId) ??
@@ -312,6 +315,10 @@ export function BusinessLinesView() {
 
   const handleSelectEntity = (id: string) => {
     setSelectedId(id);
+    if (typeof window !== "undefined") {
+      const nextUrl = `${window.location.pathname}${window.location.search}#${id}`;
+      window.history.replaceState(null, "", nextUrl);
+    }
   };
 
   const scrollDeck = (direction: "left" | "right") => {

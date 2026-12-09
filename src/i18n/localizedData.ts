@@ -1000,7 +1000,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
   },
 };
 
-export function getLocalizedAsiaGroupData(locale: Locale) {
+function buildLocalizedAsiaGroupData(locale: Locale) {
   if (locale === "id") {
     return {
       brand: ASIA_GROUP_DATA.brand,
@@ -1111,4 +1111,16 @@ export function getLocalizedAsiaGroupData(locale: Locale) {
     ),
     customerLogos: ASIA_GROUP_DATA.customerLogos,
   };
+}
+
+export type LocalizedAsiaGroupData = ReturnType<typeof buildLocalizedAsiaGroupData>;
+
+const LOCALIZED_DATA_CACHE: Partial<Record<Locale, LocalizedAsiaGroupData>> = {};
+
+export function getLocalizedAsiaGroupData(locale: Locale): LocalizedAsiaGroupData {
+  const cached = LOCALIZED_DATA_CACHE[locale];
+  if (cached) return cached;
+  const built = buildLocalizedAsiaGroupData(locale);
+  LOCALIZED_DATA_CACHE[locale] = built;
+  return built;
 }
