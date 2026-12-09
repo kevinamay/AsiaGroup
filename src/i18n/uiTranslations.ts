@@ -71,17 +71,10 @@ export interface UiTranslations {
   };
   home: {
     heroBadge: string;
-    heroDescPrefix: string;
-    heroDescMid1: string;
-    heroDescTech1: string;
-    heroDescAnd: string;
-    heroDescTech2: string;
-    heroDescSuffix: string;
     explorePillarsBtn: string;
     productGalleryBtn: string;
     stats: {
       originLabel: string;
-      expValue: string;
       expLabel: string;
       entitiesSuffix: string;
       entitiesSub: string;
@@ -150,15 +143,11 @@ export interface UiTranslations {
     ctaBtn: string;
   };
   products: {
-    badgePrefix: string;
-    badgeSuffix: string;
     h1: string;
-    subtitle: string;
     searchPlaceholder: string;
     showingPrefix: string;
     showingSuffix: string;
     emptyPrefix: string;
-    producedBy: string;
     prevBtn: string;
     nextBtn: string;
     closeAriaPrefix: string;
@@ -173,7 +162,6 @@ export interface UiTranslations {
     badgeMid: string;
     badgeSuffix: string;
     h1: string;
-    subtitle: string;
     certsTag: string;
     certsHeading: string;
     certsHint: string;
@@ -195,12 +183,6 @@ export interface UiTranslations {
   certShowcase: {
     viewFull: string;
     zoomIn: string;
-    holderIssuerLabel: string;
-    validityLabel: string;
-    initialPrefix: string;
-    issuedPrefix: string;
-    untilPrefix: string;
-    locationLabel: string;
     issuedBy: string;
     prevBtn: string;
     nextBtn: string;
@@ -233,9 +215,7 @@ export interface UiTranslations {
     officialTag: string;
     phoneLabel: string;
     faxLabel: string;
-    mapTitle: string;
     openMaps: string;
-    mapAria: string;
     formTag: string;
     formHeading: string;
     submittedTitle: string;
@@ -369,18 +349,10 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
     },
     home: {
       heroBadge: "Est. 1962 · Surabaya · Indonesia & Global Export",
-      heroDescPrefix: "Berawal sebagai usaha keluarga di Sidodadi tahun",
-      heroDescMid1: ", Asia Group mengintegrasikan lebih dari 40 tahun keahlian",
-      heroDescTech1: "injection moulding",
-      heroDescAnd: "dan",
-      heroDescTech2: "blow moulding",
-      heroDescSuffix:
-        ", daur ulang plastik, dan perdagangan industri untuk Indonesia serta 7 negara ekspor.",
       explorePillarsBtn: "Jelajahi 3 Pilar Bisnis",
       productGalleryBtn: "Galeri Produk",
       stats: {
         originLabel: "Asal Sidodadi",
-        expValue: "40+ Thn",
         expLabel: "Manufaktur Presisi",
         entitiesSuffix: "Entitas",
         entitiesSub: "3 Pilar Bisnis",
@@ -480,16 +452,11 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       ctaBtn: "Buka Galeri Produk",
     },
     products: {
-      badgePrefix: "Galeri Produk ·",
-      badgeSuffix: "Item",
       h1: "Portofolio Produk Asia Group",
-      subtitle:
-        "Katalog resmi 6 entitas Asia Group: kemasan F&B, toples makanan, wadah industri & logistik, keselamatan jalan, mesin produksi minuman/PET, hingga biji plastik virgin.",
       searchPlaceholder: "Cari produk (galon, jerigen, mesin blow, PP)...",
       showingPrefix: "Menampilkan",
       showingSuffix: "item",
       emptyPrefix: "Tidak ada produk yang cocok dengan pencarian",
-      producedBy: "Diproduksi oleh:",
       prevBtn: "Sebelumnya",
       nextBtn: "Berikutnya",
       closeAriaPrefix: "Tutup foto produk",
@@ -543,8 +510,6 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       badgeMid: "Standar ·",
       badgeSuffix: "+ Mitra",
       h1: "Sertifikasi Resmi & Mitra Pelanggan",
-      subtitle:
-        "Standar kepatuhan mutu, keamanan pangan, kehalalan, dan TKDN yang terverifikasi untuk mendukung perusahaan terkemuka di Indonesia dan pasar ekspor.",
       certsTag: "General Certification",
       certsHeading: "Daftar Sertifikasi Resmi",
       certsHint: "Klik gambar dokumen untuk pratinjau resolusi penuh",
@@ -570,12 +535,6 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
     certShowcase: {
       viewFull: "Lihat Penuh",
       zoomIn: "Perbesar",
-      holderIssuerLabel: "Pemegang & Penerbit",
-      validityLabel: "Masa Berlaku",
-      initialPrefix: "Awal:",
-      issuedPrefix: "Terbit:",
-      untilPrefix: "Hingga:",
-      locationLabel: "Lokasi Tercakup",
       issuedBy: "Diterbitkan oleh:",
       prevBtn: "Sebelumnya",
       nextBtn: "Berikutnya",
@@ -613,9 +572,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       officialTag: "Informasi Kontak Resmi",
       phoneLabel: "Telepon:",
       faxLabel: "Faks:",
-      mapTitle: "Jalan Rungkut Industri III/52, Surabaya",
       openMaps: "Buka Maps",
-      mapAria: "Peta Lokasi Asia Group - Jalan Rungkut Industri III/52, Surabaya",
       formTag: "Formulir Inquiry B2B",
       formHeading: "Kirim Permintaan Penawaran atau Konsultasi",
       submittedTitle: "Ringkasan Inquiry Siap Dikirim",
@@ -765,18 +722,10 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
     },
     home: {
       heroBadge: "Est. 1962 · Surabaya · Indonesia & Global Export",
-      heroDescPrefix: "Beginning as a family business in Sidodadi in",
-      heroDescMid1: ", Asia Group integrates over 40 years of expertise in",
-      heroDescTech1: "injection moulding",
-      heroDescAnd: "and",
-      heroDescTech2: "blow moulding",
-      heroDescSuffix:
-        ", plastic recycling, and industrial trading serving Indonesia and 7 export countries.",
       explorePillarsBtn: "Explore 3 Business Pillars",
       productGalleryBtn: "Product Gallery",
       stats: {
         originLabel: "Sidodadi Origin",
-        expValue: "40+ Yrs",
         expLabel: "Precision Manufacturing",
         entitiesSuffix: "Entities",
         entitiesSub: "3 Business Pillars",
@@ -877,16 +826,11 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       ctaBtn: "Open Product Gallery",
     },
     products: {
-      badgePrefix: "Product Gallery ·",
-      badgeSuffix: "Items",
       h1: "Asia Group Product Portfolio",
-      subtitle:
-        "Official catalog across 6 Asia Group companies: F&B packaging, food jars, industrial & chemical containers, road safety, beverage & PET machinery, and virgin plastic resins.",
       searchPlaceholder: "Search products (gallon, jerrycan, blow molding, PP)...",
       showingPrefix: "Showing",
       showingSuffix: "items",
       emptyPrefix: "No products matched your search for",
-      producedBy: "Manufactured by:",
       prevBtn: "Previous",
       nextBtn: "Next",
       closeAriaPrefix: "Close product image",
@@ -940,8 +884,6 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       badgeMid: "Standards ·",
       badgeSuffix: "+ Partners",
       h1: "Official Certifications & Valued Customers",
-      subtitle:
-        "Verified quality management, food safety, halal compliance, and domestic component (TKDN) certifications supporting leading corporations in Indonesia and export markets.",
       certsTag: "General Certification",
       certsHeading: "Official Certifications",
       certsHint: "Click any certificate preview to inspect in full resolution",
@@ -973,12 +915,6 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
     certShowcase: {
       viewFull: "View Full Size",
       zoomIn: "Enlarge",
-      holderIssuerLabel: "Holder & Issuer",
-      validityLabel: "Validity",
-      initialPrefix: "Initial:",
-      issuedPrefix: "Issued:",
-      untilPrefix: "Valid until:",
-      locationLabel: "Covered Locations",
       issuedBy: "Issued by:",
       prevBtn: "Previous",
       nextBtn: "Next",
@@ -1016,10 +952,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       officialTag: "Official Contact Details",
       phoneLabel: "Phone:",
       faxLabel: "Fax:",
-      mapTitle: "Jalan Rungkut Industri III/52, Surabaya",
       openMaps: "Open Maps",
-      mapAria:
-        "Asia Group Location Map - Jalan Rungkut Industri III/52, Surabaya",
       formTag: "B2B Inquiry Form",
       formHeading: "Request a Quotation or Consultation",
       submittedTitle: "Inquiry Summary Ready to Send",
@@ -1169,18 +1102,10 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
     },
     home: {
       heroBadge: "始于 1962 · 印度尼西亚泗水 · 服务全球出口市场",
-      heroDescPrefix: "1962 年创立于泗水 Sidodadi 的家族企业，Asia Group 积淀逾 40 年",
-      heroDescMid1: "深厚经验，将精密",
-      heroDescTech1: "注塑成型 (Injection Moulding)",
-      heroDescAnd: "与",
-      heroDescTech2: "吹塑成型 (Blow Moulding)",
-      heroDescSuffix:
-        "、塑料循环再生及工业贸易融为一体，服务印尼本土及 7 个海外出口市场。",
       explorePillarsBtn: "探索三大业务支柱",
       productGalleryBtn: "产品图库",
       stats: {
         originLabel: "Sidodadi 起源",
-        expValue: "40+ 年",
         expLabel: "精密塑料制造",
         entitiesSuffix: "家企业",
         entitiesSub: "三大业务支柱",
@@ -1278,16 +1203,11 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       ctaBtn: "打开产品图库",
     },
     products: {
-      badgePrefix: "产品图库 ·",
-      badgeSuffix: "款产品",
       h1: "Asia Group 产品与包装矩阵",
-      subtitle:
-        "汇集 Asia Group 旗下六家企业的官方产品目录：食品与饮料包装、调味品罐、工业化工与物流容器、交通安全设施、饮料与 PET 吹瓶机械及原生塑料树脂粒子。",
       searchPlaceholder: "搜索产品（如：水桶、塑料桶、吹瓶机、PP）...",
       showingPrefix: "当前显示",
       showingSuffix: "款产品",
       emptyPrefix: "未找到匹配以下关键词的产品：",
-      producedBy: "生产企业：",
       prevBtn: "上一个",
       nextBtn: "下一个",
       closeAriaPrefix: "关闭产品大图",
@@ -1340,8 +1260,6 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       badgeMid: "项权威认证 ·",
       badgeSuffix: "+ 合作伙伴",
       h1: "官方资质认证与核心客户",
-      subtitle:
-        "通过经核验的质量管理、食品安全、清真认证与印尼本土化率 (TKDN) 标准，持续赋能印尼及海外出口领军品牌。",
       certsTag: "权威资质",
       certsHeading: "官方认证证书清单",
       certsHint: "点击任意证书缩略图可查看高清原件",
@@ -1367,12 +1285,6 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
     certShowcase: {
       viewFull: "查看大图",
       zoomIn: "放大",
-      holderIssuerLabel: "持证企业与颁发机构",
-      validityLabel: "认证有效期",
-      initialPrefix: "首次取证：",
-      issuedPrefix: "签发日期：",
-      untilPrefix: "有效期至：",
-      locationLabel: "覆盖厂区地址",
       issuedBy: "颁发机构：",
       prevBtn: "上一张",
       nextBtn: "下一张",
@@ -1408,9 +1320,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       officialTag: "官方联络信息",
       phoneLabel: "电话：",
       faxLabel: "传真：",
-      mapTitle: "Jalan Rungkut Industri III/52, Surabaya",
       openMaps: "在地图中打开",
-      mapAria: "Asia Group 位置地图 - 泗水 Rungkut 工业区 III/52 号",
       formTag: "B2B 商务询盘表单",
       formHeading: "提交报价咨询或合作需求",
       submittedTitle: "询盘摘要已准备就绪",

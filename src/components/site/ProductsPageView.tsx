@@ -141,9 +141,6 @@ interface StudioLocaleCopy {
   specStaticLoad: string;
   standardsHeading: string;
   itemLabel: string;
-  focusCompanyBtn: string;
-  showAllCompaniesBtn: string;
-  officialSiteBtn: string;
   viewOnSourceBtn: string;
   productsUnit: string;
   gradeFood: string;
@@ -210,9 +207,6 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     specMachineSpec2: "Kapasitas & Daya",
     specStaticLoad: "Beban Statis",
     itemLabel: "Item",
-    focusCompanyBtn: "Fokus Entitas",
-    showAllCompaniesBtn: "Semua Perusahaan",
-    officialSiteBtn: "Web Resmi",
     viewOnSourceBtn: "Lihat Halaman Sumber",
     productsUnit: "Produk",
     gradeFood: "Virgin Food-Contact Resin",
@@ -299,9 +293,6 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     specMachineSpec2: "Output & Power",
     specStaticLoad: "Static Load",
     itemLabel: "Item",
-    focusCompanyBtn: "Focus Company",
-    showAllCompaniesBtn: "All Companies",
-    officialSiteBtn: "Official Site",
     viewOnSourceBtn: "View Source Page",
     productsUnit: "Items",
     gradeFood: "Virgin Food-Contact Resin",
@@ -388,9 +379,6 @@ const STUDIO_COPY: Record<Locale, StudioLocaleCopy> = {
     specMachineSpec2: "产能与功率",
     specStaticLoad: "静载承重",
     itemLabel: "第",
-    focusCompanyBtn: "仅看该企业",
-    showAllCompaniesBtn: "全部企业",
-    officialSiteBtn: "官方网站",
     viewOnSourceBtn: "查看官网原页",
     productsUnit: "款产品",
     gradeFood: "原生食品接触级树脂",

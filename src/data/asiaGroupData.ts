@@ -4,10 +4,7 @@ import { BIOPLAST_PRODUCTS } from "./bioplastProducts";
 import { YJM_PRODUCTS } from "./yjmProducts";
 import { JIM_PRODUCTS } from "./jimProducts";
 import { SIAPLAST_PRODUCTS } from "./siaplastProducts";
-import {
-  SCRAPED_ENTITY_PRODUCTS,
-  type ProductCompanyKey,
-} from "./entityScrapedProducts";
+import { type ProductCompanyKey } from "./entityScrapedProducts";
 
 export interface TimelineMilestone {
   year: string;
@@ -78,21 +75,6 @@ export interface CustomerLogoItem {
   name: string;
   image: string;
   sector: CustomerLogoSector;
-}
-
-export interface ProductItem {
-  id: string;
-  name: string;
-  category:
-  | "Galon & Minuman"
-  | "Jerigen & Pail"
-  | "Logistik & Industri"
-  | "Keselamatan Jalan"
-  | "Toples Makanan & Bumbu";
-  material: string;
-  entity: string;
-  description: string;
-  image: string;
 }
 
 export type GalleryProductCategory =
@@ -259,34 +241,6 @@ export const ASIA_GROUP_DATA = {
       category: "Perusahaan Dagang",
     },
   ] as TimelineMilestone[],
-
-  businessCategories: [
-    {
-      name: "Manufaktur Plastik" as const,
-      coverPhoto: "/images/web/pillar-manufacture.jpg",
-      summary:
-        "Fasilitas injection moulding dan blow moulding presisi di Jawa Timur dan Jawa Barat yang melayani pelaku UMKM hingga merek multinasional FMCG, kimia, dan kosmetik.",
-      entities: ["CV Asia", "PT Asia Pramulia Tbk", "PT Bioplast Unggul"],
-    },
-    {
-      name: "Daur Ulang" as const,
-      coverPhoto: "/images/web/pillar-recycling.jpg",
-      summary:
-        "Pusat daur ulang plastik sirkular seluas 15 hektare di Gunung Gangsir, Pasuruan yang mengolah limbah plastik pascakonsumsi dan industri menjadi bahan baku siap pakai.",
-      entities: ["PT Asia Plastik"],
-    },
-    {
-      name: "Perusahaan Dagang" as const,
-      coverPhoto: "/images/web/pillar-trading.jpg",
-      summary:
-        "Pasokan terintegrasi untuk resin plastik, mesin PET blow-molding, serta solusi rekayasa geosintetik sipil ke seluruh Indonesia.",
-      entities: [
-        "PT Yoewono Jaya Mandiri",
-        "PT Jaya Inovatif Masindo",
-        "PT Sinergi Abadi Plastik",
-      ],
-    },
-  ],
 
   subsidiaries: [
     {
@@ -1124,249 +1078,6 @@ export const ASIA_GROUP_DATA = {
     },
   ] as CertificationItem[],
 
-  products: [
-    {
-      id: "pet-gallon",
-      name: "Galon Air PET",
-      category: "Galon & Minuman",
-      material: "PET",
-      entity: "CV Asia & PT Asia Pramulia Tbk",
-      description:
-        "Galon air mineral food-grade yang didukung ekspansi pabrik baru Gunung Gangsir 2024.",
-      image: "/images/crops/prod-gallon.jpg",
-    },
-    {
-      id: "pet-can-peach",
-      name: "Kaleng & Botol Minuman PET",
-      category: "Galon & Minuman",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      description:
-        "Kaleng dan botol PET sebening kristal untuk teh siap minum, jus, dan cold brew.",
-      image: "/images/crops/prod-pet-can-peach.jpg",
-    },
-    {
-      id: "pet-can-latte",
-      name: "Kaleng PET Kopi & Latte Siap Minum",
-      category: "Galon & Minuman",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      description:
-        "Kaleng minuman PET transparan dengan tutup seam-top khusus untuk kafe dan merek F&B.",
-      image: "/images/crops/prod-pet-can-latte.jpg",
-    },
-    {
-      id: "pet-americano",
-      name: "Seri Botol Minuman PET Wide-Body",
-      category: "Galon & Minuman",
-      material: "PET",
-      entity: "PT Bioplast Unggul",
-      description:
-        "Botol bening kokoh yang dirancang untuk rantai dingin dan display ritel minuman.",
-      image: "/images/crops/prod-pet-americano.jpg",
-    },
-    {
-      id: "pet-coffee-bottles",
-      name: "Botol PET Kopi Spesialti & Sirup",
-      category: "Galon & Minuman",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      description:
-        "Botol berdesain kustom untuk kopi spesialti, sirup karamel, dan konsentrat minuman.",
-      image: "/images/crops/prod-pet-coffee-bottles.jpg",
-    },
-    {
-      id: "pet-doger",
-      name: "Botol Minuman Tradisional & Dessert",
-      category: "Galon & Minuman",
-      material: "PET",
-      entity: "CV Asia",
-      description:
-        "Botol PET bersegel aman (tamper-evident) untuk susu, minuman buah, dan minuman ritel.",
-      image: "/images/crops/prod-pet-doger.jpg",
-    },
-    {
-      id: "soymilk-bottle",
-      name: "Botol Minuman Kotak HDPE & PET",
-      category: "Galon & Minuman",
-      material: "HDPE / PET",
-      entity: "PT Bioplast Unggul",
-      description:
-        "Botol ergonomis ringkas untuk susu kedelai, produk olahan susu, dan minuman kesehatan.",
-      image: "/images/crops/prod-soymilk-bottle.jpg",
-    },
-    {
-      id: "cooking-oil",
-      name: "Botol PET Minyak Goreng",
-      category: "Galon & Minuman",
-      material: "PET",
-      entity: "CV Asia",
-      description:
-        "Botol PET bergerigi dengan kejernihan tinggi untuk minyak goreng dan bahan pokok rumah tangga.",
-      image: "/images/crops/prod-cooking-oil.jpg",
-    },
-    {
-      id: "jerrycan-oil",
-      name: "Jerigen Minyak Goreng Food-Grade",
-      category: "Jerigen & Pail",
-      material: "HDPE",
-      entity: "CV Asia",
-      description:
-        "Jerigen HDPE translusen tugas berat untuk minyak goreng curah dan dapur industri F&B.",
-      image: "/images/crops/prod-jerrycan-oil.jpg",
-    },
-    {
-      id: "jerrycan-blue",
-      name: "Jerigen Kimia Industri",
-      category: "Jerigen & Pail",
-      material: "HDPE",
-      entity: "CV Asia",
-      description:
-        "Jerigen HDPE biru tahan bahan kimia dan dapat ditumpuk untuk cairan industri & agrokimia.",
-      image: "/images/crops/prod-jerrycan-blue.jpg",
-    },
-    {
-      id: "hdpe-jerrycans",
-      name: "Seri Jerigen HDPE Beragam Ukuran",
-      category: "Jerigen & Pail",
-      material: "HDPE",
-      entity: "CV Asia",
-      description:
-        "Jerigen HDPE standar mulai 1 L hingga 20 L+ dengan tutup merah bersegel aman.",
-      image: "/images/crops/prod-hdpe-jerrycans.jpg",
-    },
-    {
-      id: "paint-pail",
-      name: "Pail Plastik Cat Tembok",
-      category: "Jerigen & Pail",
-      material: "PP / HDPE",
-      entity: "CV Asia",
-      description:
-        "Pail plastik dengan tutup snap-lid diperkuat dan gagang untuk pelapis arsitektural dan cat.",
-      image: "/images/crops/prod-paint-pail.jpg",
-    },
-    {
-      id: "wall-paint-twin",
-      name: "Seri Pail Industri & Pelapis",
-      category: "Jerigen & Pail",
-      material: "PP",
-      entity: "PT Asia Pramulia Tbk",
-      description:
-        "Pail industri multi-kapasitas yang siap untuk branding IML/label serta penumpukan stabil.",
-      image: "/images/crops/prod-wall-paint-twin.jpg",
-    },
-    {
-      id: "blue-pail",
-      name: "Pail Industri Biru Tugas Berat",
-      category: "Jerigen & Pail",
-      material: "HDPE / PP",
-      entity: "CV Asia",
-      description:
-        "Pail biru tua tahan benturan untuk pelumas, bahan kimia, dan bahan pangan curah.",
-      image: "/images/crops/prod-blue-pail.jpg",
-    },
-    {
-      id: "pallet",
-      name: "Palet Plastik Tugas Berat",
-      category: "Logistik & Industri",
-      material: "HDPE / PP",
-      entity: "CV Asia",
-      description:
-        "Palet plastik injection-moulded siap forklift untuk pergudangan dan logistik ekspor.",
-      image: "/images/crops/prod-pallet.jpg",
-    },
-    {
-      id: "crab-basket",
-      name: "Keranjang Industri, Kepiting & Kerang",
-      category: "Logistik & Industri",
-      material: "HDPE",
-      entity: "CV Asia",
-      description:
-        "Krat berventilasi yang dapat ditumpuk untuk perikanan, pertanian, dan transportasi rantai dingin.",
-      image: "/images/crops/prod-crab-basket.jpg",
-    },
-    {
-      id: "road-barrier",
-      name: "Pembatas Jalan Interlocking",
-      category: "Keselamatan Jalan",
-      material: "HDPE",
-      entity: "CV Asia",
-      description:
-        "Pembatas jalan blow-moulded saling mengunci berdaya lihat tinggi untuk jalan raya dan proyek.",
-      image: "/images/crops/prod-road-barrier.jpg",
-    },
-    {
-      id: "traffic-cone",
-      name: "Kerucut Lalu Lintas Reflektif",
-      category: "Keselamatan Jalan",
-      material: "HDPE / PVC",
-      entity: "CV Asia",
-      description:
-        "Kerucut keselamatan dengan pemberat dasar dan kerah reflektif visibilitas tinggi.",
-      image: "/images/crops/prod-traffic-cone.jpg",
-    },
-    {
-      id: "spice-jars",
-      name: "Toples Bumbu & Tabur Rempah",
-      category: "Toples Makanan & Bumbu",
-      material: "PET / PP",
-      entity: "CV Asia",
-      description:
-        "Toples bumbu food-grade dengan tutup flip-top shaker untuk garam, merica, dan penyedap.",
-      image: "/images/crops/prod-spice-jars.jpg",
-    },
-    {
-      id: "clear-jars",
-      name: "Toples Rempah Organik & Makanan Kering",
-      category: "Toples Makanan & Bumbu",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      description:
-        "Toples PET bermulut lebar sebening kristal untuk rempah kering, kacang-kacangan, dan bumbu utuh.",
-      image: "/images/crops/prod-clear-jars.jpg",
-    },
-    {
-      id: "pet-jar-garlic",
-      name: "Toples Bumbu Dapur Mulut Lebar",
-      category: "Toples Makanan & Bumbu",
-      material: "PET",
-      entity: "PT Bioplast Unggul",
-      description:
-        "Toples PET kedap udara dengan tutup ulir bergerigi menjaga bumbu bubuk tetap segar dan kering.",
-      image: "/images/crops/prod-pet-jar-garlic.jpg",
-    },
-    {
-      id: "pet-cookies",
-      name: "Toples PET Kue Kering & Konfeksioneri",
-      category: "Toples Makanan & Bumbu",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      description:
-        "Toples PET sejernih kaca untuk biskuit, kue kering musiman, dan camilan.",
-      image: "/images/crops/prod-pet-cookies.jpg",
-    },
-    {
-      id: "pet-cylinder-jars",
-      name: "Toples Silinder PET Modular",
-      category: "Toples Makanan & Bumbu",
-      material: "PET",
-      entity: "PT Bioplast Unggul",
-      description:
-        "Toples silinder bertingkat dengan tutup ulir metalik untuk camilan dan bahan makanan kering.",
-      image: "/images/crops/prod-pet-cylinder-jars.jpg",
-    },
-    {
-      id: "spaghetti-jars",
-      name: "Toples Tinggi Pasta & Bahan Kering",
-      category: "Toples Makanan & Bumbu",
-      material: "PET",
-      entity: "PT Asia Pramulia Tbk",
-      description:
-        "Wadah PET tinggi food-contact yang ideal untuk pasta, biji kopi, dan biji-bijian.",
-      image: "/images/crops/prod-spaghetti-jars.jpg",
-    },
-  ] as ProductItem[],
-
   galleryProducts: [
     // 0. CV Asia & PT Asia Plastik — 81 Produk Lengkap dari 15 Kategori Resmi
     ...ASIA_PLASTIK_PRODUCTS,
@@ -1385,9 +1096,6 @@ export const ASIA_GROUP_DATA = {
 
     // 5. PT Sinergi Abadi Plastik (Siaplast) — 10 Grade Resin Virgin dari 4 Sub-Kategori Resmi
     ...SIAPLAST_PRODUCTS,
-
-    // 6. Legacy scraped fallback
-    ...SCRAPED_ENTITY_PRODUCTS,
   ] as GalleryProductItem[],
 
   contact: {

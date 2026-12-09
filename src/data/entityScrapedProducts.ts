@@ -1,8 +1,3 @@
-import type {
-  GalleryProductCategory,
-  GalleryProductItem,
-} from "./asiaGroupData";
-
 export type ProductCompanyKey =
   | "CV Asia & PT Asia Plastik"
   | "PT Asia Pramulia Tbk"
@@ -137,8 +132,3 @@ export function resolveProductCompanyKey(
   }
   return null;
 }
-
-export const SCRAPED_ENTITY_PRODUCTS: (GalleryProductItem & {
-  category: GalleryProductCategory;
-  companyKey: ProductCompanyKey;
-})[] = [];

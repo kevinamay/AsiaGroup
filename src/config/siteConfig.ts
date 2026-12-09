@@ -32,7 +32,6 @@ export interface PlantLocationConfig {
   focus: Record<Locale, string>;
   mapsEmbedUrl: string;
   mapsExternalUrl: string;
-  mapCoords: { x: number; y: number };
 }
 
 export const PLANT_LOCATIONS: PlantLocationConfig[] = [
@@ -60,7 +59,6 @@ export const PLANT_LOCATIONS: PlantLocationConfig[] = [
       "https://maps.google.com/maps?q=Jalan+Rungkut+Industri+III%2F52,+Surabaya,+Jawa+Timur+60293,+Indonesia&t=&z=16&ie=UTF8&iwloc=&output=embed",
     mapsExternalUrl:
       "https://www.google.com/maps/search/?api=1&query=Jalan+Rungkut+Industri+III%2F52,+Surabaya,+Jawa+Timur+60293,+Indonesia",
-    mapCoords: { x: 266, y: 186 },
   },
   {
     id: "sidoarjo",
@@ -86,7 +84,6 @@ export const PLANT_LOCATIONS: PlantLocationConfig[] = [
       "https://maps.google.com/maps?q=PT+Asia+Pramulia+Sidoarjo+Jawa+Timur,+Indonesia&t=&z=14&ie=UTF8&iwloc=&output=embed",
     mapsExternalUrl:
       "https://www.google.com/maps/search/?api=1&query=Sidoarjo,+Jawa+Timur,+Indonesia",
-    mapCoords: { x: 268, y: 196 },
   },
   {
     id: "pasuruan",
@@ -112,7 +109,6 @@ export const PLANT_LOCATIONS: PlantLocationConfig[] = [
       "https://maps.google.com/maps?q=Gunung+Gangsir,+Beji,+Pasuruan,+Jawa+Timur,+Indonesia&t=&z=14&ie=UTF8&iwloc=&output=embed",
     mapsExternalUrl:
       "https://www.google.com/maps/search/?api=1&query=Gunung+Gangsir,+Pasuruan,+Jawa+Timur,+Indonesia",
-    mapCoords: { x: 280, y: 199 },
   },
   {
     id: "tangerang",
@@ -138,6 +134,5 @@ export const PLANT_LOCATIONS: PlantLocationConfig[] = [
       "https://maps.google.com/maps?q=Pasar+Kemis,+Tangerang,+Banten,+Indonesia&t=&z=13&ie=UTF8&iwloc=&output=embed",
     mapsExternalUrl:
       "https://www.google.com/maps/search/?api=1&query=Pasar+Kemis,+Tangerang,+Indonesia",
-    mapCoords: { x: 185, y: 176 },
   },
 ];

@@ -23,9 +23,6 @@ export interface ExtraFeatureTexts {
     modeExports: string;
     indonesiaHubLabel: string;
     exportHubLabel: string;
-    viewOnMaps: string;
-    viewEntities: string;
-    requestExportQuote: string;
     exportMarkets: {
       id: string;
       name: string;
@@ -54,29 +51,15 @@ export interface ExtraFeatureTexts {
     }[];
   };
   productsExtra: {
-    materialFilterLabel: string;
     allMaterials: string;
-    entityFilterLabel: string;
-    allEntities: string;
     requestQuoteBtn: string;
     whatsappBtn: string;
-    waPrefillPrefix: string;
     clearFilters: string;
   };
   businessExtra: {
     viewEntityProducts: string;
   };
   credibilityExtra: {
-    statusLabel: string;
-    activeStatus: string;
-    renewalStatus: string;
-    aspraTag: string;
-    aspraHeading: string;
-    aspraBadge: string;
-    aspraSummary: string;
-    aspraMetrics: { label: string; value: string }[];
-    aspraLinkEntities: string;
-    aspraLinkCsr: string;
     downloadProfileBtn: string;
   };
   contactExtra: {
@@ -148,9 +131,6 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
       modeExports: "7 Negara Ekspor",
       indonesiaHubLabel: "Pusat Operasi & Pabrik Indonesia",
       exportHubLabel: "Jangkauan Pasar Ekspor",
-      viewOnMaps: "Buka Peta & Kontak Lokasi",
-      viewEntities: "Lihat Detail Entitas",
-      requestExportQuote: "Ajukan Inquiry Ekspor",
       exportMarkets: [
         {
           id: "malaysia",
@@ -262,36 +242,15 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
       ],
     },
     productsExtra: {
-      materialFilterLabel: "Material:",
       allMaterials: "Semua Material",
-      entityFilterLabel: "Entitas:",
-      allEntities: "Semua Entitas",
       requestQuoteBtn: "Minta Penawaran",
       whatsappBtn: "Tanya via WhatsApp",
-      waPrefillPrefix:
-        "Halo Tim Sales Asia Group, saya tertarik dan ingin meminta penawaran untuk produk:",
       clearFilters: "Reset Filter",
     },
     businessExtra: {
       viewEntityProducts: "Lihat Produk Entitas Ini",
     },
     credibilityExtra: {
-      statusLabel: "Status Kepatuhan",
-      activeStatus: "Aktif & Terverifikasi",
-      renewalStatus: "Terverifikasi · Pembaruan Berkala",
-      aspraTag: "Perusahaan Terbuka (Emiten Publik)",
-      aspraHeading: "PT Asia Pramulia Tbk (ASPRA): Tata Kelola & Ekspansi",
-      aspraBadge: "Didirikan 1991 · Sidoarjo & Gunung Gangsir",
-      aspraSummary:
-        "Sebagai entitas terbuka (Tbk) dalam ekosistem Asia Group, PT Asia Pramulia Tbk (ASPRA) menggabungkan standar tata kelola korporat modern, sertifikasi keamanan pangan HACCP, ekspansi pabrik galon PET Gunung Gangsir (2024), serta program keberlanjutan pesisir dan sosial di Jawa Timur.",
-      aspraMetrics: [
-        { label: "Tahun Berdiri", value: "1991 (ex PT Naralex)" },
-        { label: "Standar Keamanan Pangan", value: "HACCP Certified" },
-        { label: "Ekspansi Terbaru", value: "Pabrik Galon PET (2024)" },
-        { label: "Fokus CSR", value: "Kenjeran, Wonorejo & Sosial" },
-      ],
-      aspraLinkEntities: "Profil Lengkap ASPRA",
-      aspraLinkCsr: "Lihat Program CSR ASPRA",
       downloadProfileBtn: "Unduh / Cetak Company Profile (PDF)",
     },
     contactExtra: {
@@ -372,9 +331,6 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
       modeExports: "7 Export Markets",
       indonesiaHubLabel: "Indonesian Plants & Operations",
       exportHubLabel: "Global Export Footprint",
-      viewOnMaps: "Open Location & Map",
-      viewEntities: "View Subsidiary Details",
-      requestExportQuote: "Request Export Quote",
       exportMarkets: [
         {
           id: "malaysia",
@@ -486,36 +442,15 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
       ],
     },
     productsExtra: {
-      materialFilterLabel: "Material:",
       allMaterials: "All Materials",
-      entityFilterLabel: "Subsidiary:",
-      allEntities: "All Entities",
       requestQuoteBtn: "Request Quote",
       whatsappBtn: "Inquire via WhatsApp",
-      waPrefillPrefix:
-        "Hello Asia Group Sales Team, I would like to request a quotation for:",
       clearFilters: "Reset Filters",
     },
     businessExtra: {
       viewEntityProducts: "View Products by This Entity",
     },
     credibilityExtra: {
-      statusLabel: "Compliance Status",
-      activeStatus: "Active & Verified",
-      renewalStatus: "Verified · Periodic Renewal",
-      aspraTag: "Publicly Listed Entity",
-      aspraHeading: "PT Asia Pramulia Tbk (ASPRA): Governance & Growth",
-      aspraBadge: "Founded 1991 · Sidoarjo & Gunung Gangsir",
-      aspraSummary:
-        "As the publicly listed subsidiary (Tbk) within Asia Group, PT Asia Pramulia Tbk (ASPRA) combines modern corporate governance, HACCP food-safety certification, its 2024 Gunung Gangsir PET water gallon plant expansion, and active environmental/social CSR initiatives across East Java.",
-      aspraMetrics: [
-        { label: "Established", value: "1991 (ex PT Naralex)" },
-        { label: "Food Safety", value: "HACCP Certified" },
-        { label: "Latest Expansion", value: "PET Gallon Plant (2024)" },
-        { label: "CSR Focus", value: "Kenjeran, Wonorejo & Care" },
-      ],
-      aspraLinkEntities: "Full ASPRA Profile",
-      aspraLinkCsr: "View ASPRA CSR Programs",
       downloadProfileBtn: "Download / Print Company Profile (PDF)",
     },
     contactExtra: {
@@ -595,9 +530,6 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
       modeExports: "7 个出口市场",
       indonesiaHubLabel: "印度尼西亚工厂与运营中心",
       exportHubLabel: "海外出口市场分布",
-      viewOnMaps: "查看位置地图与联络方式",
-      viewEntities: "查看成员企业详情",
-      requestExportQuote: "提交出口采购询盘",
       exportMarkets: [
         {
           id: "malaysia",
@@ -703,35 +635,15 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
       ],
     },
     productsExtra: {
-      materialFilterLabel: "材质筛选：",
       allMaterials: "全部材质",
-      entityFilterLabel: "生产企业：",
-      allEntities: "全部企业",
       requestQuoteBtn: "申请报价",
       whatsappBtn: "WhatsApp 询价",
-      waPrefillPrefix: "您好 Asia Group 销售团队，我想咨询并获取以下产品的报价：",
       clearFilters: "重置筛选",
     },
     businessExtra: {
       viewEntityProducts: "查看该企业生产的产品",
     },
     credibilityExtra: {
-      statusLabel: "合规状态",
-      activeStatus: "有效且已认证",
-      renewalStatus: "已认证 · 定期续期更新",
-      aspraTag: "印度尼西亚上市企业 (Tbk)",
-      aspraHeading: "PT Asia Pramulia Tbk (ASPRA): 公司治理与产能扩展",
-      aspraBadge: "创立于 1991 · 诗都阿佐与 Gunung Gangsir",
-      aspraSummary:
-        "作为 Asia Group 旗下公众上市成员企业（Tbk），PT Asia Pramulia Tbk (ASPRA) 将现代上市治理标准、HACCP 食品安全认证、2024 年 Gunung Gangsir PET 水桶新厂投产以及东爪哇环保公益 CSR 实践融为一体。",
-      aspraMetrics: [
-        { label: "创立年份", value: "1991（前身 PT Naralex）" },
-        { label: "食品安全", value: "HACCP 认证工厂" },
-        { label: "最新扩产", value: "PET 饮水大桶新厂 (2024)" },
-        { label: "CSR 重点", value: "Kenjeran 净滩与红树林保护" },
-      ],
-      aspraLinkEntities: "查看 ASPRA 完整简介",
-      aspraLinkCsr: "查看 ASPRA CSR 公益项目",
       downloadProfileBtn: "下载 / 打印集团宣传册 (PDF)",
     },
     contactExtra: {
