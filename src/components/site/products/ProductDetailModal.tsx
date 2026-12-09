@@ -1,5 +1,6 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -75,17 +76,19 @@ export function ProductDetailModal({
     Boolean(product.dimensions) &&
     (product.dimensions?.length ?? 0) <= 34;
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={product.name}
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-[#0F3460]/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6"
+      className="fixed inset-0 z-50 bg-transparent flex items-center justify-center p-2.5 sm:p-6"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl max-h-[92dvh] sm:max-h-[90dvh] bg-white rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col border border-[#DCE6F2] overflow-hidden"
+        className="w-full max-w-4xl max-h-[92dvh] sm:max-h-[90dvh] bg-white rounded-2xl sm:rounded-3xl shadow-[0_24px_70px_rgba(15,52,96,0.22)] flex flex-col border border-[#DCE6F2] overflow-hidden"
       >
         <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#EAE4D7] bg-[#FBF9F5] flex items-center justify-between gap-3 sm:gap-4 shrink-0">
           <div className="min-w-0">
@@ -339,6 +342,7 @@ export function ProductDetailModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

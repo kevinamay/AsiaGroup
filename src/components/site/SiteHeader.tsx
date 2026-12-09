@@ -238,7 +238,7 @@ export function SiteHeader() {
             <div
               aria-hidden="true"
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 -z-10 bg-[#0F3460]/20 backdrop-blur-[1px] lg:hidden"
+              className="fixed inset-0 -z-10 bg-transparent lg:hidden"
             />
             <nav
               aria-label={t.mobileNavAria}

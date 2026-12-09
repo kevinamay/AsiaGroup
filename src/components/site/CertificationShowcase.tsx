@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import {
   CheckCircle2,
   ChevronLeft,
@@ -183,18 +184,20 @@ export function CertificationShowcase({
         </div>
       )}
 
-      {lightboxCert && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxCert.name}
-          onClick={() => setLightboxCertId(null)}
-          className="fixed inset-0 z-50 bg-[#0F3460]/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6"
-        >
+      {lightboxCert &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative bg-white max-w-4xl w-full max-h-[92dvh] flex flex-col rounded-2xl sm:rounded-3xl border border-[#DCE6F2] shadow-2xl overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxCert.name}
+            onClick={() => setLightboxCertId(null)}
+            className="fixed inset-0 z-50 bg-transparent flex items-center justify-center p-2.5 sm:p-6"
           >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative bg-white max-w-4xl w-full max-h-[92dvh] flex flex-col rounded-2xl sm:rounded-3xl border border-[#DCE6F2] shadow-[0_24px_70px_rgba(15,52,96,0.22)] overflow-hidden"
+            >
             <div className="flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#EAE4D7] bg-[#FBF9F5]">
               <div className="min-w-0">
                 <div className="text-xs font-medium text-[#2563EB]">
@@ -264,9 +267,10 @@ export function CertificationShowcase({
                 </button>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
