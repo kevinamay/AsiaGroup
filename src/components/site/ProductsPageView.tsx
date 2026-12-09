@@ -2159,9 +2159,6 @@ export function ProductsPageView() {
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-[44px] text-[#0F3460] tracking-tight leading-[1.1]">
               {t.h1}
             </h1>
-            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-              {t.subtitle}
-            </p>
           </div>
 
           <div className="w-full lg:w-96 space-y-3">
