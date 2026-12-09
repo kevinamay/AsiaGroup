@@ -744,6 +744,48 @@ export function ProductsPageView() {
   const [drawerProductId, setDrawerProductId] = useState<string | null>(null);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
+  const searchParamsKey = searchParams.toString();
+  const [prevSearchParamsKey, setPrevSearchParamsKey] =
+    useState(searchParamsKey);
+  if (searchParamsKey !== prevSearchParamsKey) {
+    setPrevSearchParamsKey(searchParamsKey);
+    const nextMaterial =
+      initialMaterial &&
+      MATERIAL_FILTERS.includes(
+        initialMaterial as (typeof MATERIAL_FILTERS)[number]
+      )
+        ? initialMaterial
+        : "Semua";
+    const nextCompany: CompanyFilter = validInitialApCat
+      ? "CV Asia & PT Asia Plastik"
+      : validInitialAspraCat
+        ? "PT Asia Pramulia Tbk"
+        : validInitialBioCat
+          ? "PT Bioplast Unggul"
+          : validInitialYjmCat
+            ? "PT Yoewono Jaya Mandiri"
+            : validInitialJimCat
+              ? "PT Jaya Inovatif Masindo"
+              : validInitialSiaCat
+                ? "PT Sinergi Abadi Plastik"
+                : (resolvedInitialCompany ?? "Semua");
+
+    setActiveMaterial(nextMaterial);
+    setActiveCompany(nextCompany);
+    setActiveApCategory(validInitialApCat ?? "Semua");
+    setActiveAspraCategory(validInitialAspraCat ?? "Semua");
+    setActiveBioCategory(validInitialBioCat ?? "Semua");
+    setActiveYjmCategory(validInitialYjmCat ?? "Semua");
+    setActiveJimCategory(validInitialJimCat ?? "Semua");
+    setActiveSiaCategory(validInitialSiaCat ?? "Semua");
+    if (validInitialApCat) setApMenuOpen(true);
+    if (validInitialAspraCat) setAspraMenuOpen(true);
+    if (validInitialBioCat) setBioMenuOpen(true);
+    if (validInitialYjmCat) setYjmMenuOpen(true);
+    if (validInitialJimCat) setJimMenuOpen(true);
+    if (validInitialSiaCat) setSiaMenuOpen(true);
+  }
+
   const syncUrlParams = (
     nextMaterial: string,
     nextCompany: CompanyFilter,
@@ -2059,8 +2101,18 @@ export function ProductsPageView() {
         className="h-full"
       >
         <article
+          role="button"
+          tabIndex={0}
+          aria-label={prod.name}
           onClick={() => setDrawerProductId(prod.id)}
-          className="h-full group rounded-2xl bg-white border border-[#EAE4D7] hover:border-[#93C5FD] hover:shadow-[0_12px_32px_rgba(15,52,96,0.08)] transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
+          onKeyDown={(e) => {
+            if (e.target !== e.currentTarget) return;
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setDrawerProductId(prod.id);
+            }
+          }}
+          className="h-full group rounded-2xl bg-white border border-[#EAE4D7] hover:border-[#93C5FD] hover:shadow-[0_12px_32px_rgba(15,52,96,0.08)] focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2 transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
         >
         <div>
           <div

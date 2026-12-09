@@ -1,19 +1,25 @@
 import type { Locale } from "@/i18n/LanguageContext";
 
-const RAW_WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "6281234567890";
+const RAW_WHATSAPP_NUMBER = (
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? ""
+).trim();
+const SANITIZED_WHATSAPP_NUMBER = RAW_WHATSAPP_NUMBER.replace(/[^\d]/g, "");
 
 export const SITE_CONFIG = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.asiagroup.com",
-  whatsappNumber: RAW_WHATSAPP_NUMBER.replace(/[^\d]/g, ""),
+  whatsappNumber: SANITIZED_WHATSAPP_NUMBER,
+  hasConfiguredWhatsApp: SANITIZED_WHATSAPP_NUMBER.length >= 8,
   whatsappDisplay:
-    process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY ?? "+62 812-3456-7890 (Sales B2B)",
+    process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY ?? "+62 31 8415211 (Sales B2B)",
   officialEmail: "cvasia88@gmail.com",
 };
 
 export function buildWhatsAppUrl(message: string): string {
   const encoded = encodeURIComponent(message);
-  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encoded}`;
+  if (SITE_CONFIG.whatsappNumber) {
+    return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encoded}`;
+  }
+  return `https://wa.me/?text=${encoded}`;
 }
 
 export interface PlantLocationConfig {

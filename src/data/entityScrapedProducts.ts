@@ -11,13 +11,18 @@ export type ProductCompanyKey =
   | "PT Jaya Inovatif Masindo"
   | "PT Sinergi Abadi Plastik";
 
+export type InquiryRfqDivision =
+  | "Plastic Manufacture"
+  | "Recycling"
+  | "Trading";
+
 export interface ProductCompanyGroupMeta {
   key: ProductCompanyKey;
   shortLabel: string;
   website: string;
   websiteLabel: string;
   location: string;
-  rfqDivision: string;
+  rfqDivision: InquiryRfqDivision;
   aliases: string[];
   tagline: {
     id: string;
@@ -75,7 +80,7 @@ export const PRODUCT_COMPANY_GROUPS: ProductCompanyGroupMeta[] = [
     website: "https://yjmmachine.com/projects",
     websiteLabel: "yjmmachine.com",
     location: "Surabaya, Jawa Timur",
-    rfqDivision: "Trading & Machinery",
+    rfqDivision: "Trading",
     aliases: ["PT Yoewono Jaya Mandiri", "YJM"],
     tagline: {
       id: "37 mesin produksi & pengemasan minuman terintegrasi — sterilisasi, combiblock, monobloc 3-in-1, labeling, shrink wrapper hingga robot palletizer.",
@@ -89,7 +94,7 @@ export const PRODUCT_COMPANY_GROUPS: ProductCompanyGroupMeta[] = [
     website: "https://www.jayainovatifmasindo.com/products.html",
     websiteLabel: "jayainovatifmasindo.com",
     location: "Surabaya, Jawa Timur",
-    rfqDivision: "Trading & Machinery",
+    rfqDivision: "Trading",
     aliases: ["PT Jaya Inovatif Masindo", "JIM"],
     tagline: {
       id: "38 model mesin blow-molding & injeksi — Eco Servo, Turbo Full Servo, BS Series, MS Galon, Max Full Electric (0,7L–20L), Preform & MP55/70/80D.",
@@ -103,7 +108,7 @@ export const PRODUCT_COMPANY_GROUPS: ProductCompanyGroupMeta[] = [
     website: "https://siaplast.id/produk/",
     websiteLabel: "siaplast.id",
     location: "Surabaya & Tangerang",
-    rfqDivision: "Plastic Resin Trading",
+    rfqDivision: "Trading",
     aliases: ["PT Sinergi Abadi Plastik", "Siaplast"],
     tagline: {
       id: "10 grade biji plastik murni (100% Virgin Resin ORI) — PP, HDPE, LDPE & LLDPE dari gudang Surabaya dan Tangerang.",

@@ -239,7 +239,7 @@ const ENTITY_OFFICIAL_WEBSITES: Record<string, { url: string; label: string }> =
       label: "asiaplastik.com",
     },
     "pt-asia-pramulia": {
-      url: "http://asiapramulia.com/id/",
+      url: "https://asiapramulia.com/id/",
       label: "asiapramulia.com",
     },
     "pt-bioplast-unggul": {

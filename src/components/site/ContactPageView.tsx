@@ -38,7 +38,25 @@ const DIVISION_ICONS: Record<InquiryDivision, typeof Factory> = {
 };
 
 function parseInitialDivision(raw: string | null): InquiryDivision {
-  if (raw === "Recycling" || raw === "Trading") return raw;
+  if (!raw) return "Plastic Manufacture";
+  const normalized = raw.trim().toLowerCase();
+  if (
+    normalized === "recycling" ||
+    normalized.includes("recycl") ||
+    normalized.includes("daur")
+  ) {
+    return "Recycling";
+  }
+  if (
+    normalized === "trading" ||
+    normalized.includes("trading") ||
+    normalized.includes("machin") ||
+    normalized.includes("mesin") ||
+    normalized.includes("resin") ||
+    normalized.includes("dagang")
+  ) {
+    return "Trading";
+  }
   return "Plastic Manufacture";
 }
 
@@ -49,6 +67,7 @@ export function ContactPageView() {
   const data = getLocalizedAsiaGroupData(locale);
 
   const searchParams = useSearchParams();
+  const searchParamsKey = searchParams.toString();
   const initialProduct = searchParams.get("produk") ?? "";
   const initialDivision = parseInitialDivision(searchParams.get("divisi"));
   const initialLocationParam = searchParams.get("lokasi");
@@ -71,6 +90,32 @@ export function ContactPageView() {
   const [referenceId, setReferenceId] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const [prevSearchParamsKey, setPrevSearchParamsKey] =
+    useState(searchParamsKey);
+  if (searchParamsKey !== prevSearchParamsKey) {
+    setPrevSearchParamsKey(searchParamsKey);
+    const nextProduct = searchParams.get("produk") ?? "";
+    const nextDivisionParam = searchParams.get("divisi");
+    const nextLocationParam = searchParams.get("lokasi");
+
+    if (
+      nextLocationParam &&
+      PLANT_LOCATIONS.some((p) => p.id === nextLocationParam)
+    ) {
+      setSelectedLocationId(nextLocationParam);
+    }
+    if (nextDivisionParam !== null) {
+      setDivision(parseInitialDivision(nextDivisionParam));
+    }
+    if (nextProduct) {
+      setProductInterest(nextProduct);
+      if (!message.trim() || message.endsWith(": ")) {
+        setMessage(`${nextProduct}: `);
+      }
+      setSubmitted(false);
+    }
+  }
 
   const activeLocation =
     PLANT_LOCATIONS.find((loc) => loc.id === selectedLocationId) ??
