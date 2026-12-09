@@ -2554,48 +2554,31 @@ export function ProductsPageView() {
                       const isMachineOrResin =
                         drawerProduct.material === "Mesin" ||
                         drawerProduct.category === "Biji Plastik (Virgin Resin)";
-                      const hasDim = Boolean(drawerProduct.dimensions);
-                      const hasWeight = Boolean(drawerProduct.weight);
-                      const hasLoad = Boolean(drawerProduct.staticLoad);
-                      const dimSpan =
-                        hasWeight && hasLoad
-                          ? "col-span-2 sm:col-span-6"
-                          : hasWeight || hasLoad
-                            ? isMachineOrResin
-                              ? "col-span-2 sm:col-span-7"
-                              : "col-span-2 sm:col-span-8"
-                            : "col-span-2 sm:col-span-12";
-                      const weightSpan =
-                        hasDim && hasLoad
-                          ? "col-span-1 sm:col-span-3"
-                          : hasDim
-                            ? isMachineOrResin
-                              ? "col-span-2 sm:col-span-5"
-                              : "col-span-2 sm:col-span-4"
-                            : hasLoad
-                              ? "col-span-1 sm:col-span-6"
-                              : "col-span-2 sm:col-span-12";
-                      const loadSpan =
-                        hasDim && hasWeight
-                          ? "col-span-1 sm:col-span-3"
-                          : hasDim
-                            ? "col-span-2 sm:col-span-4"
-                            : hasWeight
-                              ? "col-span-1 sm:col-span-6"
-                              : "col-span-2 sm:col-span-12";
                       const keepUnitInline = (val: string) =>
                         val.replace(
                           /\s+(MM|mm|CM|cm|KG|kg|GR|gr|ML|ml|L)\b/g,
                           "\u00A0$1"
                         );
+                      const keepDimSingleLine =
+                        !isMachineOrResin &&
+                        Boolean(drawerProduct.dimensions) &&
+                        (drawerProduct.dimensions?.length ?? 0) <= 34;
 
                       return (
-                        <div className="grid grid-cols-2 sm:grid-cols-12 gap-2.5 text-xs">
+                        <div
+                          className={
+                            isMachineOrResin
+                              ? "grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"
+                              : "flex flex-wrap sm:flex-nowrap items-stretch gap-2.5 text-xs"
+                          }
+                        >
                           {drawerProduct.dimensions && (
                             <div
-                              className={`${dimSpan} rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] px-3 py-2.5`}
+                              className={`${
+                                isMachineOrResin ? "" : "flex-1 min-w-0"
+                              } rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] px-3 py-2.5`}
                             >
-                              <div className="text-[10px] font-mono uppercase text-[#2563EB]">
+                              <div className="text-[10px] font-mono uppercase text-[#2563EB] whitespace-nowrap">
                                 {drawerProduct.material === "Mesin"
                                   ? copy.specMachineSpec1
                                   : drawerProduct.category ===
@@ -2604,11 +2587,13 @@ export function ProductsPageView() {
                                     : copy.specDimensions}
                               </div>
                               <div
+                                style={
+                                  keepDimSingleLine
+                                    ? { whiteSpace: "nowrap" }
+                                    : undefined
+                                }
                                 className={`font-semibold text-[#0F3460] mt-1 font-mono text-[11px] ${
-                                  !isMachineOrResin &&
-                                  drawerProduct.dimensions.length <= 28
-                                    ? "whitespace-nowrap"
-                                    : ""
+                                  keepDimSingleLine ? "whitespace-nowrap" : ""
                                 }`}
                               >
                                 {keepUnitInline(drawerProduct.dimensions)}
@@ -2617,9 +2602,11 @@ export function ProductsPageView() {
                           )}
                           {drawerProduct.weight && (
                             <div
-                              className={`${weightSpan} rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] px-3 py-2.5`}
+                              className={`${
+                                isMachineOrResin ? "" : "shrink-0"
+                              } rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] px-3 py-2.5`}
                             >
-                              <div className="text-[10px] font-mono uppercase text-[#2563EB]">
+                              <div className="text-[10px] font-mono uppercase text-[#2563EB] whitespace-nowrap">
                                 {drawerProduct.material === "Mesin"
                                   ? copy.specMachineSpec2
                                   : drawerProduct.category ===
@@ -2628,11 +2615,13 @@ export function ProductsPageView() {
                                     : copy.specWeight}
                               </div>
                               <div
+                                style={
+                                  !isMachineOrResin
+                                    ? { whiteSpace: "nowrap" }
+                                    : undefined
+                                }
                                 className={`font-semibold text-[#0F3460] mt-1 font-mono text-[11px] ${
-                                  !isMachineOrResin &&
-                                  drawerProduct.weight.length <= 18
-                                    ? "whitespace-nowrap"
-                                    : ""
+                                  !isMachineOrResin ? "whitespace-nowrap" : ""
                                 }`}
                               >
                                 {keepUnitInline(drawerProduct.weight)}
@@ -2641,12 +2630,17 @@ export function ProductsPageView() {
                           )}
                           {drawerProduct.staticLoad && (
                             <div
-                              className={`${loadSpan} rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] px-3 py-2.5`}
+                              className={`${
+                                isMachineOrResin ? "" : "shrink-0"
+                              } rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] px-3 py-2.5`}
                             >
-                              <div className="text-[10px] font-mono uppercase text-[#2563EB]">
+                              <div className="text-[10px] font-mono uppercase text-[#2563EB] whitespace-nowrap">
                                 {copy.specStaticLoad}
                               </div>
-                              <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px] whitespace-nowrap">
+                              <div
+                                style={{ whiteSpace: "nowrap" }}
+                                className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px] whitespace-nowrap"
+                              >
                                 {keepUnitInline(drawerProduct.staticLoad)}
                               </div>
                             </div>
