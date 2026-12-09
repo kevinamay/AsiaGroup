@@ -7,7 +7,6 @@ export interface EntityGallerySlide {
   position?: "center" | "top";
 }
 
-// Shared 5-photo facility, machinery & team asset set for CV Asia and PT Asia Plastik
 const ASIA_PLASTIK_SHARED_GALLERY: EntityGallerySlide[] = [
   {
     src: "/images/web/entities/asia-plastik-1.webp",

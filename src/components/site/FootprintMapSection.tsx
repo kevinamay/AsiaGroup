@@ -11,10 +11,7 @@ import { pickLocale } from "@/i18n/pickLocale";
 
 type LonLat = [number, number];
 
-// Minimal halftone dot polygons for the Java & Bali industrial corridor (Plants tab),
-// rendered in the exact same slate tone (#435669, opacity-80) as /images/assets/world-map.webp
 const JAVA_CORRIDOR_POLYGONS: LonLat[][] = [
-  // Southern Sumatra Tip
   [
     [104.2, -4.4],
     [105.95, -5.85],
@@ -22,7 +19,6 @@ const JAVA_CORRIDOR_POLYGONS: LonLat[][] = [
     [104.5, -5.85],
     [104.2, -5.2],
   ],
-  // Java Island
   [
     [105.3, -6.35],
     [106.15, -5.95],
@@ -44,14 +40,12 @@ const JAVA_CORRIDOR_POLYGONS: LonLat[][] = [
     [106.2, -7.15],
     [105.4, -6.8],
   ],
-  // Madura Island
   [
     [112.75, -7.02],
     [114.05, -6.92],
     [114.12, -7.22],
     [112.78, -7.2],
   ],
-  // Bali Island
   [
     [114.5, -8.1],
     [115.65, -8.35],
@@ -108,7 +102,6 @@ function buildJavaDots(): [number, number][] {
 
 const JAVA_DOTS = buildJavaDots();
 
-// Percentage positions aligned directly to public/images/assets/world-map.webp (1200x896, 4:3)
 const WORLD_EXPORT_COORDS: Record<string, { top: string; left: string }> = {
   "afrika-selatan": { top: "68%", left: "54%" },
   india: { top: "49%", left: "68%" },
@@ -200,7 +193,6 @@ export function FootprintMapSection() {
   return (
     <ScrollReveal variant="fade-up">
       <section className="rounded-3xl bg-white border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-4 sm:p-6 lg:p-7 space-y-4 sm:space-y-5">
-      {/* Header + Mode Switcher */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-4 border-b border-[#F0EAE0]">
         <div className="max-w-2xl">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
@@ -242,9 +234,6 @@ export function FootprintMapSection() {
         </div>
       </div>
 
-      {/* ========================================================================= */}
-      {/* LOCATION SELECTOR PILLS ABOVE MAP + PROPORTIONAL INTERACTIVE MAP          */}
-      {/* ========================================================================= */}
       <div className="w-full flex flex-col items-center gap-4">
         {mode === "exports" ? (
           <div className="max-w-3xl w-full flex flex-wrap items-center justify-center gap-1.5">
@@ -304,7 +293,6 @@ export function FootprintMapSection() {
 
         <div className="max-w-3xl w-full">
           <div className="relative w-full bg-slate-50 rounded-[1.75rem] border border-slate-100 shadow-inner flex items-center justify-center px-3 pt-7 pb-9 sm:px-6 sm:pt-4 sm:pb-9 overflow-hidden group">
-            {/* Subtle Ambient Radial Glow */}
             <div className="absolute inset-0 bg-radial from-blue-500/5 via-transparent to-transparent pointer-events-none" />
 
             {mode === "exports" ? (
@@ -318,7 +306,6 @@ export function FootprintMapSection() {
                   priority
                 />
 
-                {/* Pulsating Location Pins */}
                 {globalPins.map((loc) => (
                   <button
                     key={loc.id}
@@ -330,7 +317,6 @@ export function FootprintMapSection() {
                       loc.isActive ? "z-30" : "z-20"
                     }`}
                   >
-                    {/* Ping Waves */}
                     <div className="relative flex items-center justify-center">
                       <span
                         className={`absolute inline-flex rounded-full opacity-75 animate-ping ${
@@ -339,7 +325,6 @@ export function FootprintMapSection() {
                             : "h-5 w-5 bg-indigo-400"
                         }`}
                       />
-                      {/* Solid Center Dot */}
                       <span
                         className={`relative inline-flex rounded-full border-2 border-white shadow-md ${
                           loc.isActive
@@ -349,7 +334,6 @@ export function FootprintMapSection() {
                       />
                     </div>
 
-                    {/* Active Tooltip / HQ Label */}
                     {loc.isActive ? (
                       <div
                         className={`absolute bottom-full mb-2.5 left-1/2 ${
@@ -447,7 +431,6 @@ export function FootprintMapSection() {
               </div>
             )}
 
-            {/* Bottom Subtle Corner Badge (Exact match to reference) */}
             <div className="absolute bottom-2.5 left-4 right-4 sm:left-5 sm:right-5 flex items-center justify-between text-[11px] text-slate-400 select-none pointer-events-none">
               <span className="flex items-center gap-1.5">
                 <Navigation className="w-3 h-3 text-blue-500" />

@@ -157,7 +157,7 @@ export function ContactPageView() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Ignore clipboard failures
+      return;
     }
   };
 
@@ -232,7 +232,6 @@ export function ContactPageView() {
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-          {/* Informasi Kontak & Peta Multi-Lokasi */}
           <ScrollReveal variant="fade-right" className="lg:col-span-5 space-y-6">
             <div className="bg-white rounded-3xl border border-[#EAE4D7] p-5 sm:p-7 shadow-[0_6px_28px_rgba(15,52,96,0.04)] space-y-4 text-sm text-slate-600">
               <div>
@@ -290,7 +289,6 @@ export function ContactPageView() {
               </div>
             </div>
 
-            {/* 4-Location Interactive Google Maps Switcher */}
             <div className="group bg-white rounded-3xl border border-[#EAE4D7] overflow-hidden shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
               <div className="px-5 pt-4 pb-3 bg-[#FBF9F5] border-b border-[#EAE4D7] space-y-2.5">
                 <div className="text-[11px] font-semibold text-[#2563EB]">
@@ -339,7 +337,6 @@ export function ContactPageView() {
             </div>
           </ScrollReveal>
 
-          {/* Formulir Inquiry B2B Dual Channel */}
           <ScrollReveal variant="fade-left" className="lg:col-span-7 bg-white rounded-3xl border border-[#EAE4D7] p-5 sm:p-7 lg:p-10 shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
             <div className="pb-5 border-b border-[#F0EAE0] mb-6">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">

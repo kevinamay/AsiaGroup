@@ -69,7 +69,6 @@ export function CredibilityPageView() {
       </div>
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-12 sm:space-y-16">
-        {/* Bagian 1: 5 Sertifikasi Resmi */}
         <ScrollReveal variant="fade-up">
           <section className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
@@ -88,7 +87,6 @@ export function CredibilityPageView() {
           </section>
         </ScrollReveal>
 
-        {/* Bagian 2: Grid 40 Logo Pelanggan */}
         <ScrollReveal variant="fade-up">
           <section
             id="pelanggan"
@@ -180,7 +178,6 @@ export function CredibilityPageView() {
           </section>
         </ScrollReveal>
 
-        {/* Tautan ke Halaman CSR */}
         <ScrollReveal variant="fade-up">
           <section className="rounded-3xl bg-[#EFF6FF]/70 border border-[#DCE6F2] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>

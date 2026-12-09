@@ -49,7 +49,6 @@ export function AboutPageView() {
       </div>
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12 sm:space-y-16">
-        {/* Sejarah + Foto Sidodadi 1962 */}
         <ScrollReveal variant="fade-up">
           <section className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             <div className="lg:col-span-5 space-y-5">
@@ -102,7 +101,6 @@ export function AboutPageView() {
           </section>
         </ScrollReveal>
 
-        {/* Profil Pendiri, Visi & Misi */}
         <ScrollReveal variant="fade-up">
           <section className="rounded-3xl bg-gradient-to-br from-[#0F3460] to-[#1E4B85] text-white p-6 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center shadow-lg">
             <div className="md:col-span-4">
@@ -146,7 +144,6 @@ export function AboutPageView() {
           </section>
         </ScrollReveal>
 
-        {/* Linimasa Bisnis 1982-2024 */}
         <section className="space-y-8">
           <ScrollReveal variant="fade-up" className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -176,7 +173,6 @@ export function AboutPageView() {
             </div>
           </ScrollReveal>
 
-          {/* Year Quick-Jump Capsules */}
           <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible">
             {visibleMilestones.map((m) => (
               <a
@@ -194,7 +190,6 @@ export function AboutPageView() {
             ))}
           </div>
 
-          {/* Vertical Connected Point-by-Point Timeline */}
           <div className="relative pl-9 sm:pl-14">
             <div
               aria-hidden="true"

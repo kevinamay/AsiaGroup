@@ -24,7 +24,6 @@ export function HomePageView() {
 
   return (
     <div className="min-h-screen bg-[#FBF9F5] text-[#0F3460] flex flex-col">
-      {/* Top Soft Ice-Blue Gradient Wash wrapping Header & Centered Hero */}
       <div className="bg-gradient-to-b from-[#EFF6FF] via-[#F5F9FF] to-[#FBF9F5]">
         <SiteHeader />
 
@@ -67,7 +66,6 @@ export function HomePageView() {
             </div>
           </div>
 
-          {/* Wide Rounded Showcase + Floating Frosted Stats Card */}
           <ScrollReveal variant="zoom-in" className="mt-9 sm:mt-12 relative lg:pb-12">
             <HeroFacilityCarousel />
 
@@ -117,7 +115,6 @@ export function HomePageView() {
       </div>
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-20">
-        {/* Ringkasan Perusahaan & Jangkauan */}
         <ScrollReveal variant="fade-up">
           <section className="rounded-3xl bg-white border border-[#EAE4D7] p-6 sm:p-8 lg:p-10 shadow-[0_6px_28px_rgba(15,52,96,0.04)] grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div className="lg:col-span-5 space-y-3">
@@ -161,7 +158,6 @@ export function HomePageView() {
           </section>
         </ScrollReveal>
 
-        {/* Tiga Pilar Bisnis */}
         <section className="space-y-8">
           <ScrollReveal variant="fade-up" className="text-center space-y-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
@@ -226,7 +222,6 @@ export function HomePageView() {
           </div>
         </section>
 
-        {/* Pelanggan & 5 Sertifikasi */}
         <ScrollReveal variant="fade-up">
           <section className="rounded-3xl bg-white border border-[#EAE4D7] p-5 sm:p-8 lg:p-10 space-y-8 sm:space-y-10 shadow-[0_6px_28px_rgba(15,52,96,0.04)]">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#F0EAE0]">
@@ -254,10 +249,8 @@ export function HomePageView() {
           </section>
         </ScrollReveal>
 
-        {/* Peta Interaktif 4 Pabrik & 7 Negara Ekspor */}
         <FootprintMapSection />
 
-        {/* Panduan Material & FAQ B2B */}
         <MaterialFaqSection />
       </main>
 

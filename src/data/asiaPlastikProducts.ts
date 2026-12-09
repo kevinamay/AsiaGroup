@@ -40,11 +40,6 @@ export interface AsiaPlastikProductLocalization {
   subCategoryLabel?: string;
 }
 
-/**
- * 15 Kategori Resmi CV Asia & PT Asia Plastik
- * Sumber: https://asiaplastik.com/home
- * Total: 81 SKU lengkap (tanpa ada produk yang terlewat).
- */
 export const ASIA_PLASTIK_CATEGORIES: AsiaPlastikCategoryMeta[] = [
   {
     "id": "pallet-industri",

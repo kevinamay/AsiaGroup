@@ -196,7 +196,6 @@ export function AiAssistantPanel({
         isOpen ? "flex" : "hidden"
       } w-[calc(100vw-1.75rem)] sm:w-96 max-w-md rounded-3xl bg-white border border-[#DCE6F2] shadow-2xl overflow-hidden flex-col max-h-[68dvh] sm:max-h-[70dvh]`}
     >
-      {/* Header */}
       <div className="bg-gradient-to-r from-[#0F3460] via-[#174680] to-[#2563EB] text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">
         <div className="flex items-start gap-2.5 min-w-0">
           <span className="h-8 w-8 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0 mt-0.5">
@@ -236,9 +235,7 @@ export function AiAssistantPanel({
         </div>
       </div>
 
-      {/* Chat Message Stream */}
       <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FBF9F5]">
-        {/* Initial Greeting */}
         <div className="flex items-start gap-2.5">
           <span className="h-7 w-7 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
             <Bot className="h-3.5 w-3.5" />
@@ -302,7 +299,6 @@ export function AiAssistantPanel({
           </div>
         )}
 
-        {/* Quick Prompt Chips */}
         {!isLoading && activeSuggestions.length > 0 && (
           <div className="pt-1 flex flex-wrap gap-1.5">
             {activeSuggestions.map((prompt) => (
@@ -321,7 +317,6 @@ export function AiAssistantPanel({
         <div ref={scrollEndRef} />
       </div>
 
-      {/* Input Bar */}
       <form
         onSubmit={(e) => {
           e.preventDefault();

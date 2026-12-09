@@ -102,7 +102,7 @@ function getLocaleSnapshot(): Locale {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (isValidLocale(saved)) return saved;
   } catch {
-    // Ignore storage access restrictions
+    return "id";
   }
   return "id";
 }
@@ -151,7 +151,7 @@ export function LanguageProvider({
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // Ignore storage access restrictions
+      return;
     }
     listeners.forEach((listener) => listener());
   }, []);

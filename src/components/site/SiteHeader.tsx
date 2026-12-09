@@ -74,7 +74,6 @@ export function SiteHeader() {
       <header className="fixed top-0 inset-x-0 md:sticky md:top-0 z-30 w-full px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none print:hidden">
         <div className="max-w-6xl mx-auto pointer-events-auto">
         <div className="rounded-full bg-white/90 backdrop-blur-md border border-[#DCE6F2] shadow-[0_8px_32px_rgba(15,52,96,0.08)] px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
-          {/* Left Brand Logo */}
           <Link
             href="/"
             className="flex items-center shrink-0 hover:opacity-90 transition"
@@ -86,7 +85,6 @@ export function SiteHeader() {
             />
           </Link>
 
-          {/* Desktop Center Navigation */}
           <nav
             aria-label={t.navAria}
             className="hidden lg:flex items-center gap-0.5"
@@ -146,7 +144,6 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* Right Language Dropdown, CTA & Mobile Trigger */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div ref={langMenuRef} className="relative">
               <button
@@ -232,7 +229,6 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
         {mobileMenuOpen && (
           <>
             <div

@@ -44,7 +44,6 @@ function EntityPhotoCarousel({
 }: EntityPhotoCarouselProps) {
   const count = slides.length;
   const hasLoop = count > 1;
-  // Extended track: [clone of last, ...slides, clone of first] for seamless infinite forward/backward wrap
   const trackSlides = hasLoop
     ? [slides[count - 1], ...slides, slides[0]]
     : slides;
@@ -55,7 +54,6 @@ function EntityPhotoCarousel({
   }>({ trackIdx: hasLoop ? 1 : 0, animate: true });
   const [isPaused, setIsPaused] = useState(false);
 
-  // Automatic seamless forward loop (1 -> 2 -> 3 -> 4 -> 5 -> 1...) every 3.5s
   useEffect(() => {
     if (!hasLoop || isPaused) return;
     const timer = window.setInterval(() => {
@@ -130,7 +128,6 @@ function EntityPhotoCarousel({
       {...swipeHandlers}
     >
       <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#EFF6FF] border border-[#EAE4D7] shadow-xs group select-none">
-        {/* Seamless Infinite Horizontal Sliding Track */}
         <div
           onTransitionEnd={handleTransitionEnd}
           className={`flex h-full w-full ${
@@ -163,12 +160,10 @@ function EntityPhotoCarousel({
           ))}
         </div>
 
-        {/* Top Left Category & Founded Badge */}
         <span className="absolute top-3 left-3 z-10 rounded-full bg-white/95 backdrop-blur-xs text-[#0F3460] px-3 py-1 text-[11px] font-semibold shadow-xs border border-white/60">
           {badgeText}
         </span>
 
-        {/* Left & Right Manual Controls */}
         {slides.length > 1 && (
           <>
             <button
@@ -190,7 +185,6 @@ function EntityPhotoCarousel({
           </>
         )}
 
-        {/* Bottom Caption */}
         {activeSlide && (
           <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#0B1D36]/85 via-[#0B1D36]/45 to-transparent px-3.5 sm:px-4 pt-8 pb-3">
             <p className="text-[11px] sm:text-xs font-medium text-white/95 line-clamp-1 drop-shadow-xs">
@@ -242,7 +236,6 @@ export function BusinessLinesView() {
   );
   const deckRef = useRef<HTMLDivElement | null>(null);
 
-  // Sync URL hash (e.g. /lini-bisnis#pt-asia-pramulia) to active spotlight on mount & hashchange
   useEffect(() => {
     const validIds = new Set(
       getLocalizedAsiaGroupData("id").subsidiaries.map((s) => s.id)
@@ -348,7 +341,6 @@ export function BusinessLinesView() {
       </div>
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-        {/* Carousel Entity Switcher Deck */}
         {visibleSubsidiaries.length > 0 && activeSub && (
           <div className="space-y-5">
             <ScrollReveal variant="fade-up" className="relative flex items-center gap-2">
@@ -414,13 +406,11 @@ export function BusinessLinesView() {
               )}
             </ScrollReveal>
 
-            {/* Unified Proportional Spotlight Stage */}
             <ScrollReveal variant="zoom-in">
               <article
                 id={activeSub.id}
                 className="bg-white rounded-3xl border border-[#EAE4D7] shadow-[0_8px_32px_rgba(15,52,96,0.05)] p-5 sm:p-8 space-y-6 scroll-mt-24"
               >
-              {/* Top Company Identity Header + View Entity Products CTA */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#F0EAE0]">
                 <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
                   <img
@@ -473,7 +463,6 @@ export function BusinessLinesView() {
                 </div>
               </div>
 
-              {/* Auto-Swapping 5-Photo Entity Facility & Team Carousel */}
               <EntityPhotoCarousel
                 key={activeSub.id}
                 slides={
@@ -495,7 +484,6 @@ export function BusinessLinesView() {
                 locale={locale}
               />
 
-              {/* Description & Product List Directly Below Photo */}
               <div className="space-y-5">
                 <div className="md:columns-2 gap-8 space-y-3 text-sm text-slate-600 leading-relaxed text-left sm:text-justify">
                   {activeSub.fullParagraphs.map((para) => (

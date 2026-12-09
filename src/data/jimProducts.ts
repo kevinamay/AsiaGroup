@@ -138,9 +138,6 @@ export const JIM_PRODUCTS: (GalleryProductItem & {
   companyKey: "PT Jaya Inovatif Masindo";
   subCategoryId: JimCategoryId;
 })[] = [
-  // =========================================================================
-  // 1. Eco Series Automatic Servo Models (mesin1.html) — 4 Model
-  // =========================================================================
   {
     id: "jim-eco2-2l",
     name: "ECO2-2L Automatic Servo Blow Molding",
@@ -210,9 +207,6 @@ export const JIM_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://www.jayainovatifmasindo.com/mesin1.html",
   },
 
-  // =========================================================================
-  // 2. Turbo Series Full Servo High-Speed Models (mesin2.html) — 5 Model
-  // =========================================================================
   {
     id: "jim-turbo2-2l",
     name: "TURBO2-2L Full Servo High-Speed",
@@ -299,9 +293,6 @@ export const JIM_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://www.jayainovatifmasindo.com/mesin2.html",
   },
 
-  // =========================================================================
-  // 3. BS Series Large Bottle Servo Automatic (mesin3.html) — 4 Model
-  // =========================================================================
   {
     id: "jim-bs2-5l",
     name: "BS2-5L Large Bottle Servo Automatic",
@@ -371,9 +362,6 @@ export const JIM_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://www.jayainovatifmasindo.com/mesin3.html",
   },
 
-  // =========================================================================
-  // 4. MS Galon Semi-Automatic Series (mesin4.html) — 7 Model
-  // =========================================================================
   {
     id: "jim-ms-3l",
     name: "MS-3L Semi-Automatic PET Blow Molding",
@@ -494,9 +482,6 @@ export const JIM_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://www.jayainovatifmasindo.com/mesin4.html",
   },
 
-  // =========================================================================
-  // 5. Max Series Full Electric Energy Saving (5–20L) (mesin5.html) — 4 Model
-  // =========================================================================
   {
     id: "jim-max2-5l",
     name: "MAX2-5L Full Electric Blow Molding",
@@ -566,9 +551,6 @@ export const JIM_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://www.jayainovatifmasindo.com/mesin5.html",
   },
 
-  // =========================================================================
-  // 6. Injection Molding System (mesin6.html) — 1 System
-  // =========================================================================
   {
     id: "jim-injection-molding",
     name: "PET Preform Injection Molding System",
@@ -587,9 +569,6 @@ export const JIM_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://www.jayainovatifmasindo.com/mesin6.html",
   },
 
-  // =========================================================================
-  // 7. Max Series Full Electric (< 2.5L) (mesin7.html) — 10 Model
-  // =========================================================================
   {
     id: "jim-max6-0-7l",
     name: "MAX6-0.7L Full Electric Ultra-High Speed",
@@ -761,9 +740,6 @@ export const JIM_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://www.jayainovatifmasindo.com/mesin7.html",
   },
 
-  // =========================================================================
-  // 8. MP55D / MP70D / MP80D Extrusion Blow Molding (mesin8.html) — 3 Model
-  // =========================================================================
   {
     id: "jim-mp55d",
     name: "MP55D Extrusion Blow Molding Machine",

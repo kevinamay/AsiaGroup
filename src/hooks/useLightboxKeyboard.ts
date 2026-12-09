@@ -9,10 +9,6 @@ interface UseLightboxKeyboardOptions {
   onNext?: () => void;
 }
 
-/**
- * Handles Escape (close) and optional ArrowLeft/ArrowRight navigation
- * while a modal or lightbox is open.
- */
 export function useLightboxKeyboard({
   isOpen,
   onClose,

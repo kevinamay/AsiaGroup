@@ -70,7 +70,6 @@ export function ProductFilterSidebar({
 }: ProductFilterSidebarProps) {
   return (
     <div className="space-y-6">
-      {/* 1. Primary Sub-Category: Company / Subsidiary */}
       <div>
         <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5">
           {copy.companyHeading}
@@ -127,7 +126,6 @@ export function ProductFilterSidebar({
         </div>
       </div>
 
-      {/* 2. Data-Driven Per-Company Category Accordions (all 6 entities) */}
       {COMPANY_CATALOG_CONFIGS.map((cfg) => {
         const isOpen = openMenus[cfg.companyKey];
         const isCompanyActive = activeCompany === cfg.companyKey;
@@ -324,7 +322,6 @@ export function ProductFilterSidebar({
 
       <div className="h-px bg-[#EAE4D7]" />
 
-      {/* 3. Broad Product Category Filter */}
       <div>
         <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5">
           {copy.categoryHeading}
@@ -362,7 +359,6 @@ export function ProductFilterSidebar({
 
       <div className="h-px bg-[#EAE4D7]" />
 
-      {/* 4. Material / Type Filter */}
       <div>
         <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5">
           {copy.materialHeading}
@@ -405,7 +401,6 @@ export function ProductFilterSidebar({
         </button>
       )}
 
-      {/* Trust Note */}
       <div className="rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] p-4 space-y-1.5">
         <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0F3460]">
           <ShieldCheck className="h-4 w-4 text-[#2563EB] shrink-0" />

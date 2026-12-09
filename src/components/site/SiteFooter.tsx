@@ -101,7 +101,6 @@ export function SiteFooter() {
       />
 
       <ScrollReveal variant="fade-up" className="relative max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Top Commitment & Quick Actions Strip */}
         <div className="pt-12 sm:pt-14 pb-8 sm:pb-10 border-b border-white/12 flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
           <div className="space-y-4 max-w-2xl">
             <div className="flex flex-wrap items-center gap-3">
@@ -141,9 +140,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Main 4-Column Corporate Information */}
         <div className="py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 items-start">
-          {/* Column 1: Standards & Export Markets */}
           <div className="lg:col-span-4 space-y-5">
             <div className="space-y-3">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
@@ -172,7 +169,6 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Column 2: Site Navigation */}
           <div className="lg:col-span-2 space-y-3.5">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
               {t.navTitle}
@@ -191,7 +187,6 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Column 3: 3 Pillars & 7 Subsidiaries */}
           <div className="lg:col-span-3 space-y-3.5">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
               {t.entitiesTitle}
@@ -222,7 +217,6 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Column 4: Official Head Office Contact */}
           <div className="lg:col-span-3">
             <div className="rounded-2xl bg-white/[0.08] border border-white/15 p-5 space-y-3.5 text-xs sm:text-[13px] shadow-[0_8px_28px_rgba(0,0,0,0.12)]">
               <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
@@ -279,7 +273,6 @@ export function SiteFooter() {
         </div>
       </ScrollReveal>
 
-      {/* Bottom Legal & Heritage Bar */}
       <div className="relative border-t border-white/10 bg-black/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-24 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-slate-300">
           <span>

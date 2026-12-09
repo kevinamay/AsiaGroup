@@ -16,7 +16,6 @@ export function CompanyProfileView() {
 
   return (
     <div className="min-h-screen bg-[#F4F7FB] text-[#0F3460] py-8 px-4 sm:px-6 print:bg-white print:p-0">
-      {/* Top Action Toolbar (hidden when printing) */}
       <div className="max-w-4xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <Link
           href="/"
@@ -41,9 +40,7 @@ export function CompanyProfileView() {
         </div>
       </div>
 
-      {/* Printable A4 Brochure Sheet */}
       <article className="max-w-4xl mx-auto bg-white rounded-3xl border border-[#DCE6F2] shadow-lg overflow-hidden print:border-0 print:rounded-none print:shadow-none">
-        {/* Brochure Cover Header */}
         <header className="bg-[#0F3460] text-white px-5 py-7 sm:px-10 sm:py-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2.5">
             <div className="inline-flex items-center rounded-full bg-white px-4 py-1.5">
@@ -77,7 +74,6 @@ export function CompanyProfileView() {
         </header>
 
         <div className="p-5 sm:p-10 space-y-8 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          {/* Group Overview */}
           <section className="space-y-3">
             <h2 className="font-serif text-xl text-[#0F3460] pb-2 border-b border-[#EAE4D7]">
               {t.overviewHeading}
@@ -90,7 +86,6 @@ export function CompanyProfileView() {
             </p>
           </section>
 
-          {/* 3 Business Pillars */}
           <section className="space-y-3 break-inside-avoid">
             <h2 className="font-serif text-xl text-[#0F3460] pb-2 border-b border-[#EAE4D7]">
               {t.pillarsHeading}
@@ -115,7 +110,6 @@ export function CompanyProfileView() {
             </div>
           </section>
 
-          {/* 7 Subsidiaries */}
           <section className="space-y-3">
             <h2 className="font-serif text-xl text-[#0F3460] pb-2 border-b border-[#EAE4D7]">
               {t.entitiesHeading}
@@ -147,7 +141,6 @@ export function CompanyProfileView() {
             </div>
           </section>
 
-          {/* Certifications & Export Markets */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 break-inside-avoid">
             <section className="space-y-2.5">
               <h2 className="font-serif text-lg text-[#0F3460] pb-1.5 border-b border-[#EAE4D7]">
@@ -180,7 +173,6 @@ export function CompanyProfileView() {
             </section>
           </div>
 
-          {/* Official Contact Footer inside PDF */}
           <section className="rounded-2xl bg-[#EFF6FF]/60 border border-[#DCE6F2] p-5 space-y-2 break-inside-avoid">
             <h2 className="font-serif text-lg text-[#0F3460]">
               {t.contactHeading}

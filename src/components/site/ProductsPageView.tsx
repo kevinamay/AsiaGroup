@@ -81,7 +81,6 @@ export function ProductsPageView() {
     }
   );
 
-  // Sync filter state when URL search params change via client-side navigation
   const [prevSearchParamsKey, setPrevSearchParamsKey] =
     useState(searchParamsKey);
   if (searchParamsKey !== prevSearchParamsKey) {
@@ -144,7 +143,6 @@ export function ProductsPageView() {
     router.replace(pathname, { scroll: false });
   };
 
-  // Precompute stable per-company local SKU indices & base counts
   const { companySkuIndexMap, companyBaseCounts, broadCategoryCounts } =
     useMemo(() => {
       const counts = {} as Record<ProductCompanyKey, number>;
@@ -210,7 +208,6 @@ export function ProductsPageView() {
     query,
   ]);
 
-  // Group filtered products into ordered Company Sections + structured sub-categories
   const companySections = useMemo(() => {
     return PRODUCT_COMPANY_GROUPS.map((group) => {
       const cfg = COMPANY_CATALOG_MAP[group.key];
@@ -314,7 +311,6 @@ export function ProductsPageView() {
       <div className="bg-gradient-to-b from-[#EFF6FF] via-[#F7FAFF] to-white border-b border-[#EAE4D7]">
         <SiteHeader />
 
-        {/* Compact Asymmetric Header */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8 sm:pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-2.5">
             <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#2563EB]">
@@ -378,9 +374,7 @@ export function ProductsPageView() {
         </section>
       </div>
 
-      {/* Main Sticky-Sidebar + 3-Column Studio Catalog */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 flex flex-col lg:flex-row gap-7 lg:gap-8 items-start">
-        {/* Mobile Filter Trigger */}
         <div className="lg:hidden w-full flex items-center justify-between gap-2">
           <button
             type="button"
@@ -401,14 +395,11 @@ export function ProductsPageView() {
           </div>
         )}
 
-        {/* Sticky Left Sidebar */}
         <aside className="hidden lg:block w-64 xl:w-72 shrink-0 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto no-scrollbar rounded-2xl bg-white border border-[#EAE4D7] p-5 shadow-[0_4px_20px_rgba(15,52,96,0.03)]">
           <ProductFilterSidebar {...sidebarProps} />
         </aside>
 
-        {/* Right Catalog Column */}
         <div className="flex-1 min-w-0 w-full space-y-6">
-          {/* Clean Status Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#EAE4D7]">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
               <span className="font-semibold text-[#0F3460]">

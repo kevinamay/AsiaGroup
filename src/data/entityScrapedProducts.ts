@@ -138,10 +138,6 @@ const companyWebsiteByKey = (key: ProductCompanyKey) => {
   return { url: found.website, label: found.websiteLabel };
 };
 
-/**
- * Single source of truth mapping subsidiary slug IDs to official website URLs,
- * derived directly from PRODUCT_COMPANY_GROUPS.
- */
 export const SUBSIDIARY_OFFICIAL_WEBSITES: Record<
   string,
   { url: string; label: string }

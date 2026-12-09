@@ -14,7 +14,6 @@ body {
   scroll-behavior: smooth;
 }
 
-/* Repeatable GPU-accelerated scroll reveal transitions */
 [data-reveal] {
   opacity: 0;
   will-change: opacity, transform;
@@ -69,7 +68,6 @@ body {
   }
 }
 
-/* Custom utility for thin industrial scrollbars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

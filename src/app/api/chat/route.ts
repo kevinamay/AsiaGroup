@@ -95,7 +95,6 @@ export async function POST(request: Request) {
     const body = rawBody as Record<string, unknown>;
     const locale = normalizeLocale(body.locale);
 
-    // Reject an oversized latest user message explicitly before sanitizing
     if (Array.isArray(body.messages)) {
       const latestRawUser = [...body.messages]
         .reverse()

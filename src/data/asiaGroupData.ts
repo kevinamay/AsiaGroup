@@ -1090,22 +1090,16 @@ export const ASIA_GROUP_DATA = {
   ] as CertificationItem[],
 
   galleryProducts: [
-    // 0. CV Asia & PT Asia Plastik — 81 Produk Lengkap dari 15 Kategori Resmi
     ...ASIA_PLASTIK_PRODUCTS,
 
-    // 1. PT Asia Pramulia Tbk (ASPRA) — 180 Produk Lengkap dari 10 Sub-Kategori Resmi
     ...ASPRA_PRODUCTS,
 
-    // 2. PT Bioplast Unggul — 134 Produk Lengkap dari 4 Kategori & 18 Sub-Kategori Resmi
     ...BIOPLAST_PRODUCTS,
 
-    // 3. PT Yoewono Jaya Mandiri (YJM) — 37 Mesin Resmi dari 6 Sub-Kategori
     ...YJM_PRODUCTS,
 
-    // 4. PT Jaya Inovatif Masindo (JIM) — 38 Model Mesin dari 8 Seri/Sub-Kategori Resmi
     ...JIM_PRODUCTS,
 
-    // 5. PT Sinergi Abadi Plastik (Siaplast) — 10 Grade Resin Virgin dari 4 Sub-Kategori Resmi
     ...SIAPLAST_PRODUCTS,
   ] as GalleryProductItem[],
 

@@ -125,7 +125,6 @@ export function generateGroundedFallbackReply(
   const data = getLocalizedAsiaGroupData(locale);
   const q = normalizeQuery(userMessage);
 
-  // 1. Greeting
   if (
     includesAny(q, [
       "halo",
@@ -168,7 +167,6 @@ export function generateGroundedFallbackReply(
     });
   }
 
-  // 2. RFQ / Quote / Contact / Price / Order / WhatsApp
   if (
     includesAny(q, [
       "harga",
@@ -238,7 +236,6 @@ export function generateGroundedFallbackReply(
     });
   }
 
-  // 3. Specific Product / Material Search
   const matchingProducts = data.galleryProducts.filter((p) => {
     const searchable = `${p.name} ${p.subCategoryLabel ?? ""} ${p.description} ${p.material} ${p.dimensions ?? ""} ${p.categoryLabel} ${p.entity}`.toLowerCase();
     const tokens = q.split(/\s+/).filter((w) => w.length >= 2);
@@ -384,7 +381,6 @@ export function generateGroundedFallbackReply(
     });
   }
 
-  // 4. Certifications & Customers
   if (
     includesAny(q, [
       "sertifik",
@@ -449,7 +445,6 @@ export function generateGroundedFallbackReply(
     });
   }
 
-  // 5. Subsidiaries, Trading, Machinery, Recycling, Geosynthetics
   if (
     includesAny(q, [
       "anak perusahaan",
@@ -532,7 +527,6 @@ export function generateGroundedFallbackReply(
     });
   }
 
-  // 6. Locations, Factories & Export Markets
   if (
     includesAny(q, [
       "lokasi",
@@ -606,7 +600,6 @@ export function generateGroundedFallbackReply(
     });
   }
 
-  // 7. History, Founder, Vision/Mission, CSR
   if (
     includesAny(q, [
       "sejarah",
@@ -683,7 +676,6 @@ export function generateGroundedFallbackReply(
     });
   }
 
-  // 8. General Fallback
   return localizedReply(locale, {
     id: {
       reply:

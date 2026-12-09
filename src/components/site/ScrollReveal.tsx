@@ -66,10 +66,6 @@ function observeWithSharedPool(
   };
 }
 
-/**
- * Repeatable bi-directional scroll reveal wrapper backed by a shared
- * IntersectionObserver pool so hundreds of product cards animate smoothly at 60fps.
- */
 export function ScrollReveal({
   children,
   variant = "fade-up",
@@ -93,7 +89,6 @@ export function ScrollReveal({
       if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
         setRevealed(true);
       } else if (!entry.isIntersecting) {
-        // Completely outside viewport: reset so future scrolls replay smoothly
         setRevealed(false);
       }
     });

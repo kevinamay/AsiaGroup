@@ -11,9 +11,6 @@ interface UseHorizontalSwipeOptions {
   onEnd?: () => void;
 }
 
-/**
- * Shared touch swipe handler for horizontal carousels.
- */
 export function useHorizontalSwipe({
   onSwipeLeft,
   onSwipeRight,

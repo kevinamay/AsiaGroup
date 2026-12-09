@@ -34,11 +34,6 @@ export interface AspraProductLocalization {
   subCategoryLabel?: string;
 }
 
-/**
- * 10 Sub-Kategori Resmi PT Asia Pramulia Tbk (ASPRA)
- * Sumber: https://asiapramulia.com/id/
- * Total: 180 SKU lengkap (tanpa ada produk yang terlewat).
- */
 export const ASPRA_CATEGORIES: AspraCategoryMeta[] = [
   {
     "id": "botol-horeka",

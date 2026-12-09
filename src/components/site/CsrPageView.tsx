@@ -149,7 +149,6 @@ export function CsrPageView() {
           ))}
         </div>
 
-        {/* Sinergi Daur Ulang */}
         <ScrollReveal variant="fade-up">
           <section className="rounded-3xl bg-[#EFF6FF]/70 border border-[#DCE6F2] p-7 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">

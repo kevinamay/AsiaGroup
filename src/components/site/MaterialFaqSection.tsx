@@ -27,7 +27,6 @@ export function MaterialFaqSection() {
         </p>
       </ScrollReveal>
 
-      {/* Polymer Material Guide Cards */}
       <div className="space-y-4">
         <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0F3460]">
           <Layers className="h-4 w-4 text-[#2563EB]" />
@@ -82,7 +81,6 @@ export function MaterialFaqSection() {
         </div>
       </div>
 
-      {/* B2B FAQ Accordion */}
       <ScrollReveal variant="fade-up">
         <div className="rounded-3xl bg-white border border-[#EAE4D7] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-6 sm:p-8 space-y-4">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">

@@ -63,11 +63,6 @@ export interface BioplastProductLocalization {
   subCategoryLabel?: string;
 }
 
-/**
- * 4 Kategori Utama & 18 Sub-Kategori Resmi PT Bioplast Unggul
- * Sumber: https://bioplast.co.id/produk-id/
- * Total: 134 SKU lengkap (tanpa ada produk yang terlewat).
- */
 export const BIOPLAST_PARENT_CATEGORIES: BioplastParentCategoryMeta[] = [
   {
     "id": "ember-kaleng-pp",

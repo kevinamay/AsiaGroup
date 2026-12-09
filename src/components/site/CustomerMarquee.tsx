@@ -10,7 +10,6 @@ export function CustomerMarquee() {
       <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-white to-transparent z-10" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent z-10" />
 
-      {/* Baris 1: Bergulir ke kiri */}
       <div className="overflow-hidden">
         <div className="animate-marquee-left">
           {[...row1, ...row1].map((brand, idx) => (
@@ -28,7 +27,6 @@ export function CustomerMarquee() {
         </div>
       </div>
 
-      {/* Baris 2: Bergulir ke kanan */}
       <div className="overflow-hidden">
         <div className="animate-marquee-right">
           {[...row2, ...row2].map((brand, idx) => (

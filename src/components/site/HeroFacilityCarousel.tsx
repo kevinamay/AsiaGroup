@@ -47,7 +47,6 @@ export function HeroFacilityCarousel() {
       {...swipeHandlers}
       className="relative rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(15,52,96,0.12)] border border-white aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] bg-white group select-none"
     >
-      {/* Sliding Track */}
       <div
         className="flex h-full transition-transform duration-700 ease-out"
         style={{ transform: `translateX(-${activeIndex * 100}%)` }}
@@ -67,7 +66,6 @@ export function HeroFacilityCarousel() {
         ))}
       </div>
 
-      {/* Top-Left Clean Location & Building Badge */}
       <div className="absolute top-3.5 left-3.5 sm:top-5 sm:left-5 max-w-[85%] rounded-full bg-white/90 backdrop-blur-md border border-[#DCE6F2] px-3.5 py-1.5 shadow-sm flex items-center gap-2 text-left">
         <MapPin className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
         <div className="truncate text-[11px] sm:text-xs">
@@ -81,7 +79,6 @@ export function HeroFacilityCarousel() {
         </div>
       </div>
 
-      {/* Left / Right Controls */}
       <button
         type="button"
         onClick={goPrev}

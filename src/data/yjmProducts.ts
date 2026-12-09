@@ -108,9 +108,6 @@ export const YJM_PRODUCTS: (GalleryProductItem & {
   companyKey: "PT Yoewono Jaya Mandiri";
   subCategoryId: YjmCategoryId;
 })[] = [
-  // =========================================================================
-  // 1. Pra-Proses, Ekstraksi & Sterilisasi (8 SKU)
-  // =========================================================================
   {
     id: "yjm-extraction-system",
     name: "Extraction System",
@@ -248,9 +245,6 @@ export const YJM_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://yjmmachine.com/projects",
   },
 
-  // =========================================================================
-  // 2. Combiblock & Lini Pengisian Air (7 SKU)
-  // =========================================================================
   {
     id: "yjm-combiblock",
     name: "Blowing Filling Capping Combiblock Machine",
@@ -371,9 +365,6 @@ export const YJM_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://yjmmachine.com/projects",
   },
 
-  // =========================================================================
-  // 3. Monobloc 3-in-1 (Hot Fill, Pulp & Soda) (4 SKU)
-  // =========================================================================
   {
     id: "yjm-hot-fill-pet-monobloc",
     name: "Washing, Hot Filling, Capping 3-in-1 Monobloc (PET Bottle)",
@@ -443,9 +434,6 @@ export const YJM_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://yjmmachine.com/projects",
   },
 
-  // =========================================================================
-  // 4. Lini Kaleng & Mixer Minuman (3 SKU)
-  // =========================================================================
   {
     id: "yjm-cans-non-carbonated-line",
     name: "Non-Carbonated Tea, Juice & Protein Cans Filling Production Line",
@@ -498,9 +486,6 @@ export const YJM_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://yjmmachine.com/projects",
   },
 
-  // =========================================================================
-  // 5. Unscrambler, Coding, Labeling & Shrink (9 SKU)
-  // =========================================================================
   {
     id: "yjm-unscramble-bottle-plp200a",
     name: "Unscramble Bottle Machine (PLP-200A)",
@@ -655,9 +640,6 @@ export const YJM_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://yjmmachine.com/projects",
   },
 
-  // =========================================================================
-  // 6. Carton Packer, Palletizer & Konveyor (6 SKU)
-  // =========================================================================
   {
     id: "yjm-carton-packaging-machine",
     name: "Carton Packaging Machine (Drop Type)",

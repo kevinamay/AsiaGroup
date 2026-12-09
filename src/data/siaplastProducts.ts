@@ -78,9 +78,6 @@ export const SIAPLAST_PRODUCTS: (GalleryProductItem & {
   companyKey: "PT Sinergi Abadi Plastik";
   subCategoryId: SiaplastCategoryId;
 })[] = [
-  // =========================================================================
-  // 1. PP — Polypropylene ORI (3 Grade)
-  // =========================================================================
   {
     id: "sia-pp-homopolymer",
     name: "PP Homopolymer (Virgin Resin ORI)",
@@ -133,9 +130,6 @@ export const SIAPLAST_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://siaplast.id/produk/pp/",
   },
 
-  // =========================================================================
-  // 2. HDPE — High Density Polyethylene ORI (3 Grade)
-  // =========================================================================
   {
     id: "sia-hdpe-blow-molding",
     name: "HDPE Blow Molding (Virgin Resin ORI)",
@@ -188,9 +182,6 @@ export const SIAPLAST_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://siaplast.id/produk/hdpe/",
   },
 
-  // =========================================================================
-  // 3. LDPE — Low Density Polyethylene ORI (2 Grade)
-  // =========================================================================
   {
     id: "sia-ldpe-film",
     name: "LDPE Film Grade (Virgin Resin ORI)",
@@ -226,9 +217,6 @@ export const SIAPLAST_PRODUCTS: (GalleryProductItem & {
     sourceUrl: "https://siaplast.id/produk/ldpe/",
   },
 
-  // =========================================================================
-  // 4. LLDPE — Linear Low Density Polyethylene ORI (2 Grade)
-  // =========================================================================
   {
     id: "sia-lldpe-film",
     name: "LLDPE Film Grade (Virgin Resin ORI)",
