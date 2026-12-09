@@ -665,6 +665,11 @@ export const ASIA_GROUP_DATA = {
       sector: "Kimia, Agrokimia & Cat",
     },
     {
+      name: "Purbasari",
+      image: "/images/logo/purbasari.png",
+      sector: "Kosmetik & Farmasi",
+    },
+    {
       name: "Kelaya Hair Treatment",
       image: "/images/logo/kelaya.webp",
       sector: "Kosmetik & Farmasi",
@@ -798,11 +803,6 @@ export const ASIA_GROUP_DATA = {
       name: "Dua Kelinci",
       image: "/images/logo/dua-kelinci.webp",
       sector: "F&B & Konsumsi",
-    },
-    {
-      name: "Purbasari",
-      image: "/images/logo/purbasari.png",
-      sector: "Kosmetik & Farmasi",
     },
     {
       name: "Konimex",
