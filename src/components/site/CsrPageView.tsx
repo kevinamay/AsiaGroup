@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -15,6 +15,7 @@ import { CsrCategory } from "@/data/asiaGroupData";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
+import { useLightboxKeyboard } from "@/hooks/useLightboxKeyboard";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { ScrollReveal } from "./ScrollReveal";
@@ -29,16 +30,10 @@ export function CsrPageView() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("Semua");
   const [lightboxItemId, setLightboxItemId] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!lightboxItemId) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setLightboxItemId(null);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxItemId]);
+  useLightboxKeyboard({
+    isOpen: Boolean(lightboxItemId),
+    onClose: () => setLightboxItemId(null),
+  });
 
   const filteredPrograms = useMemo(() => {
     if (activeCategory === "Semua") return data.csrInitiatives;

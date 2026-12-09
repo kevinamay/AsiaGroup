@@ -13,6 +13,7 @@ import {
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
+import { pickLocale } from "@/i18n/pickLocale";
 import { ScrollReveal } from "./ScrollReveal";
 
 const CERT_BADGES = [
@@ -38,7 +39,11 @@ export function SiteFooter() {
     { href: "/hubungi-kami", label: t.navLinks.contact },
     {
       href: "/company-profile",
-      label: locale === "zh" ? "企业宣传册 (PDF)" : "Company Profile (PDF)",
+      label: pickLocale(locale, {
+        id: "Company Profile (PDF)",
+        en: "Company Profile (PDF)",
+        zh: "企业宣传册 (PDF)",
+      }),
     },
   ];
 

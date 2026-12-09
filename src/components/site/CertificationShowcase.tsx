@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   CheckCircle2,
   ChevronLeft,
@@ -13,6 +13,7 @@ import { CertificationItem } from "@/data/asiaGroupData";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
+import { useLightboxKeyboard } from "@/hooks/useLightboxKeyboard";
 
 interface CertificationShowcaseProps {
   showDetailsBox?: boolean;
@@ -38,16 +39,10 @@ export function CertificationShowcase({
     ? (certifications.find((c) => c.id === lightboxCertId) ?? null)
     : null;
 
-  useEffect(() => {
-    if (!lightboxCertId) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setLightboxCertId(null);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxCertId]);
+  useLightboxKeyboard({
+    isOpen: Boolean(lightboxCertId),
+    onClose: () => setLightboxCertId(null),
+  });
 
   return (
     <div>

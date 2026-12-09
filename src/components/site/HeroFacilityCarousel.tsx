@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
+import { useHorizontalSwipe } from "@/hooks/useHorizontalSwipe";
 
 export function HeroFacilityCarousel() {
   const { locale } = useLanguage();
@@ -12,7 +13,6 @@ export function HeroFacilityCarousel() {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const touchStartX = useRef<number | null>(null);
 
   const total = slides.length;
 
@@ -23,6 +23,12 @@ export function HeroFacilityCarousel() {
   const goNext = () => {
     setActiveIndex((prev) => (prev + 1) % total);
   };
+
+  const swipeHandlers = useHorizontalSwipe({
+    onSwipeLeft: goNext,
+    onSwipeRight: goPrev,
+    threshold: 45,
+  });
 
   useEffect(() => {
     if (isPaused) return;
@@ -38,16 +44,7 @@ export function HeroFacilityCarousel() {
     <div
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      onTouchStart={(e) => {
-        touchStartX.current = e.touches[0]?.clientX ?? null;
-      }}
-      onTouchEnd={(e) => {
-        if (touchStartX.current === null) return;
-        const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
-        touchStartX.current = null;
-        if (delta > 45) goPrev();
-        else if (delta < -45) goNext();
-      }}
+      {...swipeHandlers}
       className="relative rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(15,52,96,0.12)] border border-white aspect-[16/9] sm:aspect-[21/9] bg-white group select-none"
     >
       {/* Sliding Track */}

@@ -15,10 +15,13 @@ import { useLanguage, type Locale } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
 import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
+import { pickLocale } from "@/i18n/pickLocale";
+import { SUBSIDIARY_OFFICIAL_WEBSITES } from "@/data/entityScrapedProducts";
 import {
   ENTITY_PHOTO_GALLERIES,
   type EntityGallerySlide,
 } from "@/data/entityPhotoGalleries";
+import { useHorizontalSwipe } from "@/hooks/useHorizontalSwipe";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { ScrollReveal } from "./ScrollReveal";
@@ -48,7 +51,6 @@ function EntityPhotoCarousel({
     animate: boolean;
   }>({ trackIdx: hasLoop ? 1 : 0, animate: true });
   const [isPaused, setIsPaused] = useState(false);
-  const touchStartX = useRef<number | null>(null);
 
   // Automatic seamless forward loop (1 -> 2 -> 3 -> 4 -> 5 -> 1...) every 3.5s
   useEffect(() => {
@@ -94,48 +96,35 @@ function EntityPhotoCarousel({
     });
   };
 
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = e.touches[0]?.clientX ?? null;
-    setIsPaused(true);
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (touchStartX.current !== null) {
-      const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-      const delta = endX - touchStartX.current;
-      if (Math.abs(delta) >= 40) {
-        if (delta < 0) goNext();
-        else goPrev();
-      }
-      touchStartX.current = null;
-    }
-    setIsPaused(false);
-  };
+  const swipeHandlers = useHorizontalSwipe({
+    onSwipeLeft: goNext,
+    onSwipeRight: goPrev,
+    threshold: 40,
+    onStart: () => setIsPaused(true),
+    onEnd: () => setIsPaused(false),
+  });
 
   const realIndex = hasLoop
     ? (((carousel.trackIdx - 1) % count) + count) % count
     : 0;
   const activeSlide = slides[realIndex] ?? slides[0];
-  const prevAria =
-    locale === "zh"
-      ? "上一张照片"
-      : locale === "en"
-      ? "Previous photo"
-      : "Foto sebelumnya";
-  const nextAria =
-    locale === "zh"
-      ? "下一张照片"
-      : locale === "en"
-      ? "Next photo"
-      : "Foto berikutnya";
+  const prevAria = pickLocale(locale, {
+    id: "Foto sebelumnya",
+    en: "Previous photo",
+    zh: "上一张照片",
+  });
+  const nextAria = pickLocale(locale, {
+    id: "Foto berikutnya",
+    en: "Next photo",
+    zh: "下一张照片",
+  });
 
   return (
     <div
       className="w-full max-w-2xl mx-auto"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
+      {...swipeHandlers}
     >
       <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#EFF6FF] border border-[#EAE4D7] shadow-xs group select-none">
         {/* Seamless Infinite Horizontal Sliding Track */}
@@ -228,38 +217,6 @@ const CATEGORY_TO_SLUG: Record<TabFilter, string> = {
   "Perusahaan Dagang": "perusahaan-dagang",
 };
 
-const ENTITY_OFFICIAL_WEBSITES: Record<string, { url: string; label: string }> =
-  {
-    "cv-asia": {
-      url: "https://asiaplastik.com/home",
-      label: "asiaplastik.com",
-    },
-    "pt-asia-plastik": {
-      url: "https://asiaplastik.com/home",
-      label: "asiaplastik.com",
-    },
-    "pt-asia-pramulia": {
-      url: "https://asiapramulia.com/id/",
-      label: "asiapramulia.com",
-    },
-    "pt-bioplast-unggul": {
-      url: "https://bioplast.co.id/",
-      label: "bioplast.co.id",
-    },
-    "pt-yoewono-jaya-mandiri": {
-      url: "https://yjmmachine.com/",
-      label: "yjmmachine.com",
-    },
-    "pt-jaya-inovatif-masindo": {
-      url: "https://www.jayainovatifmasindo.com/",
-      label: "jayainovatifmasindo.com",
-    },
-    "pt-sinergi-abadi-plastik": {
-      url: "https://siaplast.id/",
-      label: "siaplast.id",
-    },
-  };
-
 export function BusinessLinesView() {
   const { locale } = useLanguage();
   const t = UI_TRANSLATIONS[locale].businessLines;
@@ -327,29 +284,26 @@ export function BusinessLinesView() {
     deckRef.current.scrollBy({ left: offset, behavior: "smooth" });
   };
 
-  const deckAriaPrev =
-    locale === "zh"
-      ? "向左滚动企业列表"
-      : locale === "en"
-      ? "Scroll subsidiaries left"
-      : "Geser daftar entitas ke kiri";
+  const deckAriaPrev = pickLocale(locale, {
+    id: "Geser daftar entitas ke kiri",
+    en: "Scroll subsidiaries left",
+    zh: "向左滚动企业列表",
+  });
 
-  const deckAriaNext =
-    locale === "zh"
-      ? "向右滚动企业列表"
-      : locale === "en"
-      ? "Scroll subsidiaries right"
-      : "Geser daftar entitas ke kanan";
+  const deckAriaNext = pickLocale(locale, {
+    id: "Geser daftar entitas ke kanan",
+    en: "Scroll subsidiaries right",
+    zh: "向右滚动企业列表",
+  });
 
-  const visitWebsiteLabel =
-    locale === "zh"
-      ? "访问官方网站"
-      : locale === "en"
-      ? "Visit Website"
-      : "Kunjungi Website";
+  const visitWebsiteLabel = pickLocale(locale, {
+    id: "Kunjungi Website",
+    en: "Visit Website",
+    zh: "访问官方网站",
+  });
 
   const officialWebsite = activeSub
-    ? ENTITY_OFFICIAL_WEBSITES[activeSub.id]
+    ? SUBSIDIARY_OFFICIAL_WEBSITES[activeSub.id]
     : undefined;
   const hasProductsCta = activeSub?.category === "Manufaktur Plastik";
 

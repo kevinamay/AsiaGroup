@@ -7,6 +7,7 @@ import { ScrollReveal } from "./ScrollReveal";
 import { PLANT_LOCATIONS } from "@/config/siteConfig";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
+import { pickLocale } from "@/i18n/pickLocale";
 
 type LonLat = [number, number];
 
@@ -141,38 +142,37 @@ export function FootprintMapSection() {
 
   const isGlobalHqSelected = selectedGlobalNodeId === "hq";
 
-  const hqGlobalLabel =
-    locale === "zh"
-      ? "泗水 (总部与工厂)"
-      : locale === "en"
-      ? "Surabaya (HQ & Plant)"
-      : "Surabaya (HQ & Pabrik)";
+  const hqGlobalLabel = pickLocale(locale, {
+    id: "Surabaya (HQ & Pabrik)",
+    en: "Surabaya (HQ & Plant)",
+    zh: "泗水 (总部与工厂)",
+  });
 
   const footerLeftLabel =
     mode === "exports"
-      ? locale === "zh"
-        ? "国际出口物流网络运行中"
-        : locale === "en"
-        ? "Active Export Logistics Network"
-        : "Jaringan Logistik Ekspor Aktif"
-      : locale === "zh"
-      ? "印度尼西亚 4 大制造基地"
-      : locale === "en"
-      ? "4 Indonesian Production Hubs"
-      : "4 Fasilitas Produksi Aktif";
+      ? pickLocale(locale, {
+          id: "Jaringan Logistik Ekspor Aktif",
+          en: "Active Export Logistics Network",
+          zh: "国际出口物流网络运行中",
+        })
+      : pickLocale(locale, {
+          id: "4 Fasilitas Produksi Aktif",
+          en: "4 Indonesian Production Hubs",
+          zh: "印度尼西亚 4 大制造基地",
+        });
 
   const footerRightLabel =
     mode === "exports"
-      ? locale === "zh"
-        ? "全球供应链"
-        : locale === "en"
-        ? "Global Supply Chain"
-        : "Rantai Pasok Global"
-      : locale === "zh"
-      ? "东爪哇与西爪哇走廊"
-      : locale === "en"
-      ? "East & West Java Corridor"
-      : "Koridor Jawa Timur & Jawa Barat";
+      ? pickLocale(locale, {
+          id: "Rantai Pasok Global",
+          en: "Global Supply Chain",
+          zh: "全球供应链",
+        })
+      : pickLocale(locale, {
+          id: "Koridor Jawa Timur & Jawa Barat",
+          en: "East & West Java Corridor",
+          zh: "东爪哇与西爪哇走廊",
+        });
 
   const globalPins = [
     {

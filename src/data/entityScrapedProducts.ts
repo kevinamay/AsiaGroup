@@ -132,3 +132,34 @@ export function resolveProductCompanyKey(
   }
   return null;
 }
+
+const companyWebsiteByKey = (key: ProductCompanyKey) => {
+  const found = PRODUCT_COMPANY_GROUPS.find((g) => g.key === key)!;
+  return { url: found.website, label: found.websiteLabel };
+};
+
+/**
+ * Single source of truth mapping subsidiary slug IDs to official website URLs,
+ * derived directly from PRODUCT_COMPANY_GROUPS.
+ */
+export const SUBSIDIARY_OFFICIAL_WEBSITES: Record<
+  string,
+  { url: string; label: string }
+> = {
+  "cv-asia": companyWebsiteByKey("CV Asia & PT Asia Plastik"),
+  "pt-asia-plastik": companyWebsiteByKey("CV Asia & PT Asia Plastik"),
+  "pt-asia-pramulia": companyWebsiteByKey("PT Asia Pramulia Tbk"),
+  "pt-bioplast-unggul": companyWebsiteByKey("PT Bioplast Unggul"),
+  "pt-yoewono-jaya-mandiri": {
+    url: "https://yjmmachine.com/",
+    label: companyWebsiteByKey("PT Yoewono Jaya Mandiri").label,
+  },
+  "pt-jaya-inovatif-masindo": {
+    url: "https://www.jayainovatifmasindo.com/",
+    label: companyWebsiteByKey("PT Jaya Inovatif Masindo").label,
+  },
+  "pt-sinergi-abadi-plastik": {
+    url: "https://siaplast.id/",
+    label: companyWebsiteByKey("PT Sinergi Abadi Plastik").label,
+  },
+};

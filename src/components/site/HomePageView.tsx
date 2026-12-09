@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Globe2 } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
+import { pickLocale } from "@/i18n/pickLocale";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CustomerMarquee } from "./CustomerMarquee";
@@ -56,7 +57,11 @@ export function HomePageView() {
               href="/company-profile"
               className="rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-medium hover:bg-[#DBEAFE]/70 transition"
             >
-              {locale === "zh" ? "企业宣传册 (PDF)" : "Company Profile PDF"}
+              {pickLocale(locale, {
+                id: "Company Profile PDF",
+                en: "Company Profile PDF",
+                zh: "企业宣传册 (PDF)",
+              })}
             </Link>
           </div>
 
@@ -75,7 +80,14 @@ export function HomePageView() {
               </div>
               <div className="text-center">
                 <div className="font-serif text-2xl sm:text-3xl text-[#0F3460]">
-                  <AnimatedCounter target={40} suffix={locale === "zh" ? "+ 年" : locale === "en" ? "+ Yrs" : "+ Thn"} />
+                  <AnimatedCounter
+                    target={40}
+                    suffix={pickLocale(locale, {
+                      id: "+ Thn",
+                      en: "+ Yrs",
+                      zh: "+ 年",
+                    })}
+                  />
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">
                   {t.stats.expLabel}
