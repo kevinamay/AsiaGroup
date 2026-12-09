@@ -29,7 +29,7 @@ export function HomePageView() {
         <SiteHeader />
 
         <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-10 sm:pb-12 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium shadow-xs">
+          <span className="inline-flex items-center gap-2 rounded-2xl sm:rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium shadow-xs">
             {t.heroBadge}
           </span>
 
@@ -50,13 +50,13 @@ export function HomePageView() {
             <div className="grid grid-cols-2 sm:contents gap-2.5">
               <Link
                 href="/produk"
-                className="text-center rounded-full bg-white border border-[#DCE6F2] text-[#0F3460] px-4 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-medium hover:bg-[#EFF6FF] transition"
+                className="inline-flex items-center justify-center text-center rounded-full bg-white border border-[#DCE6F2] text-[#0F3460] px-3.5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-medium hover:bg-[#EFF6FF] transition"
               >
                 {t.productGalleryBtn}
               </Link>
               <Link
                 href="/company-profile"
-                className="text-center rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-medium hover:bg-[#DBEAFE]/70 transition"
+                className="inline-flex items-center justify-center text-center rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] px-3.5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-medium hover:bg-[#DBEAFE]/70 transition"
               >
                 {pickLocale(locale, {
                   id: "Company Profile PDF",

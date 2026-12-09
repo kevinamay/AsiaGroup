@@ -39,6 +39,13 @@ body {
   transform: translate3d(-32px, 0, 0);
 }
 
+@media (max-width: 767px) {
+  [data-reveal="fade-left"],
+  [data-reveal="fade-right"] {
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
 [data-reveal="zoom-in"] {
   transform: translate3d(0, 14px, 0) scale(0.95);
 }

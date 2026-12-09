@@ -75,6 +75,10 @@ export function ProductDetailModal({
     !isMachineOrResin &&
     Boolean(product.dimensions) &&
     (product.dimensions?.length ?? 0) <= 34;
+  const keepWeightSingleLine =
+    !isMachineOrResin &&
+    Boolean(product.weight) &&
+    (product.weight?.length ?? 0) <= 20;
 
   if (typeof document === "undefined") return null;
 
@@ -178,7 +182,11 @@ export function ProductDetailModal({
                         isMachineOrResin ? undefined : { flex: "0.85 1 0%" }
                       }
                       className={`${
-                        isMachineOrResin ? "" : "min-w-fit"
+                        isMachineOrResin
+                          ? ""
+                          : keepWeightSingleLine
+                            ? "sm:min-w-fit min-w-[96px]"
+                            : "min-w-0"
                       } rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] px-3 py-2.5`}
                     >
                       <div className="text-[10px] font-mono uppercase text-[#2563EB] whitespace-nowrap">
@@ -189,13 +197,8 @@ export function ProductDetailModal({
                             : copy.specWeight}
                       </div>
                       <div
-                        style={
-                          !isMachineOrResin
-                            ? { whiteSpace: "nowrap" }
-                            : undefined
-                        }
-                        className={`font-semibold text-[#0F3460] mt-1 font-mono text-[11px] ${
-                          !isMachineOrResin ? "whitespace-nowrap" : ""
+                        className={`font-semibold text-[#0F3460] mt-1 font-mono text-[11px] break-words ${
+                          keepWeightSingleLine ? "sm:whitespace-nowrap" : ""
                         }`}
                       >
                         {keepUnitInline(product.weight)}
@@ -206,16 +209,13 @@ export function ProductDetailModal({
                     <div
                       style={isMachineOrResin ? undefined : { flex: "1 1 0%" }}
                       className={`${
-                        isMachineOrResin ? "" : "min-w-fit"
+                        isMachineOrResin ? "" : "sm:min-w-fit min-w-[105px]"
                       } rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] px-3 py-2.5`}
                     >
                       <div className="text-[10px] font-mono uppercase text-[#2563EB] whitespace-nowrap">
                         {copy.specStaticLoad}
                       </div>
-                      <div
-                        style={{ whiteSpace: "nowrap" }}
-                        className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px] whitespace-nowrap"
-                      >
+                      <div className="font-semibold text-[#0F3460] mt-1 font-mono text-[11px] break-words sm:whitespace-nowrap">
                         {keepUnitInline(product.staticLoad)}
                       </div>
                     </div>

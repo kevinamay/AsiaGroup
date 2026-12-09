@@ -317,7 +317,7 @@ export function ProductsPageView() {
         {/* Compact Asymmetric Header */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8 sm:pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-2.5">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#2563EB]">
+            <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#2563EB]">
               <span>{copy.eyebrowLeft}</span>
               <span className="text-slate-300">/</span>
               <span>
@@ -546,11 +546,11 @@ export function ProductsPageView() {
                             className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-[#EAE4D7]"
                           >
                             <div className="space-y-0.5">
-                              <div className="flex items-center gap-2">
+                              <div className="flex flex-wrap items-center gap-2">
                                 <h3 className="font-serif text-lg sm:text-xl text-[#0F3460]">
                                   {cat.name[locale]}
                                 </h3>
-                                <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB]">
+                                <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] shrink-0">
                                   {catItems.length} {copy.productsUnit}
                                 </span>
                               </div>

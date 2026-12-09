@@ -442,11 +442,11 @@ export function BusinessLinesView() {
                   </div>
                 </div>
 
-                <div className="w-full sm:w-auto flex flex-wrap sm:flex-col items-stretch sm:items-end gap-2 shrink-0 sm:self-center">
+                <div className="w-full sm:w-auto flex flex-col items-stretch sm:items-end gap-2 shrink-0 sm:self-center">
                   {hasProductsCta && (
                     <Link
                       href={`/produk?entitas=${encodeURIComponent(activeSub.name)}`}
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2 text-xs font-semibold transition sm:min-w-[186px]"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2.5 sm:py-2 text-xs font-semibold whitespace-nowrap transition sm:min-w-[186px]"
                     >
                       <span>{extra.viewEntityProducts}</span>
                       <ArrowRight className="h-3.5 w-3.5 shrink-0" />
@@ -459,7 +459,7 @@ export function BusinessLinesView() {
                       target="_blank"
                       rel="noopener noreferrer"
                       title={officialWebsite.label}
-                      className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition sm:min-w-[186px] ${
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 sm:py-2 text-xs font-semibold whitespace-nowrap transition sm:min-w-[186px] ${
                         hasProductsCta
                           ? "bg-[#FBF9F5] hover:bg-[#EFF6FF] border border-[#DCE6F2] hover:border-[#2563EB] text-[#0F3460] hover:text-[#2563EB]"
                           : "bg-[#0F3460] hover:bg-[#2563EB] text-white"
