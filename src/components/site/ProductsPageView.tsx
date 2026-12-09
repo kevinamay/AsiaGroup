@@ -2574,8 +2574,17 @@ export function ProductsPageView() {
                         >
                           {drawerProduct.dimensions && (
                             <div
+                              style={
+                                isMachineOrResin
+                                  ? undefined
+                                  : { flex: "1.35 1 0%" }
+                              }
                               className={`${
-                                isMachineOrResin ? "" : "flex-1 min-w-0"
+                                isMachineOrResin
+                                  ? ""
+                                  : keepDimSingleLine
+                                    ? "min-w-fit"
+                                    : "min-w-0"
                               } rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] px-3 py-2.5`}
                             >
                               <div className="text-[10px] font-mono uppercase text-[#2563EB] whitespace-nowrap">
@@ -2602,8 +2611,13 @@ export function ProductsPageView() {
                           )}
                           {drawerProduct.weight && (
                             <div
+                              style={
+                                isMachineOrResin
+                                  ? undefined
+                                  : { flex: "0.85 1 0%" }
+                              }
                               className={`${
-                                isMachineOrResin ? "" : "shrink-0"
+                                isMachineOrResin ? "" : "min-w-fit"
                               } rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] px-3 py-2.5`}
                             >
                               <div className="text-[10px] font-mono uppercase text-[#2563EB] whitespace-nowrap">
@@ -2630,8 +2644,13 @@ export function ProductsPageView() {
                           )}
                           {drawerProduct.staticLoad && (
                             <div
+                              style={
+                                isMachineOrResin
+                                  ? undefined
+                                  : { flex: "1 1 0%" }
+                              }
                               className={`${
-                                isMachineOrResin ? "" : "shrink-0"
+                                isMachineOrResin ? "" : "min-w-fit"
                               } rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] px-3 py-2.5`}
                             >
                               <div className="text-[10px] font-mono uppercase text-[#2563EB] whitespace-nowrap">
