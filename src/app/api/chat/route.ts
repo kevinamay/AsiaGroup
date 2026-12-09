@@ -118,7 +118,7 @@ export async function POST(request: Request) {
       });
     }
 
-    const model = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+    const model = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
     const knowledge = buildGroundedContextSummary(locale);
     const languageInstruction =
       locale === "zh"
@@ -161,7 +161,7 @@ export async function POST(request: Request) {
             contents: geminiContents,
             generationConfig: {
               temperature: 0.3,
-              maxOutputTokens: 450,
+              maxOutputTokens: 1024,
             },
           }),
         }
@@ -177,12 +177,16 @@ export async function POST(request: Request) {
       const data = (await apiRes.json()) as {
         candidates?: {
           content?: {
-            parts?: { text?: string }[];
+            parts?: { text?: string; thought?: boolean }[];
           };
         }[];
       };
 
-      const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      const aiText = data.candidates?.[0]?.content?.parts
+        ?.filter((part) => !part.thought && typeof part.text === "string")
+        .map((part) => part.text)
+        .join("")
+        .trim();
       if (!aiText) {
         return NextResponse.json({
           ok: true,
