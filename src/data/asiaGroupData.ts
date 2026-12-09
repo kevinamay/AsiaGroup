@@ -801,7 +801,7 @@ export const ASIA_GROUP_DATA = {
     },
     {
       name: "Purbasari",
-      image: "/images/logo/purbasari.webp",
+      image: "/images/logo/purbasari.png",
       sector: "Kosmetik & Farmasi",
     },
     {
