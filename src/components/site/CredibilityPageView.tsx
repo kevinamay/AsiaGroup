@@ -56,9 +56,6 @@ export function CredibilityPageView() {
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F3460]">
             {t.h1}
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            {t.subtitle}
-          </p>
           <div className="pt-1">
             <Link
               href="/company-profile"
