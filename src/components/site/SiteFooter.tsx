@@ -16,12 +16,11 @@ import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
 import { pickLocale } from "@/i18n/pickLocale";
 import { ScrollReveal } from "./ScrollReveal";
 
-const CERT_BADGES = [
+const BASE_CERT_BADGES = [
   "ISO 9001:2015",
   "HACCP",
   "Halal BPJPH",
   "Food Grade",
-  "TKDN 48,51%",
 ];
 
 export function SiteFooter() {
@@ -80,6 +79,11 @@ export function SiteFooter() {
         },
       ],
     },
+  ];
+
+  const certBadges = [
+    ...BASE_CERT_BADGES,
+    locale === "id" ? "TKDN 48,51%" : "TKDN 48.51%",
   ];
 
   const exportDestinations = data.brand.exportMarkets.slice(1);
@@ -147,7 +151,7 @@ export function SiteFooter() {
                 <span>{t.standardsTitle}</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {CERT_BADGES.map((badge) => (
+                {certBadges.map((badge) => (
                   <Link
                     key={badge}
                     href="/kredibilitas"

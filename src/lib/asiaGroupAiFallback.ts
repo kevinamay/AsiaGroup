@@ -497,7 +497,7 @@ export function generateGroundedFallbackReply(
 
     return localizedReply(locale, {
       id: {
-        reply: `Asia Group menaungi 7 anak perusahaan aktif di bawah 3 pilar bisnis terintegrasi:\n1) Plastic Manufacture: CV Asia, PT Asia Pramulia Tbk (ASPRA), PT Bioplast Unggul\n2) Recycling: PT Asia Plastik (pusat daur ulang 15 Ha di Gunung Gangsir, Pasuruan)\n3) Trading Company: PT Sinergi Abadi Plastik / Siaplast (distributor resin untuk 500+ klien B2B), PT Yoewono Jaya Mandiri / YJM (produsen mandiri PVD, draincell & geosintetik), PT Jaya Inovatif Masindo / JIM (mesin PET blow-molding)\n\nRingkasan:\n${subsSummary}`,
+        reply: `Asia Group menaungi 7 anak perusahaan aktif di bawah 3 pilar bisnis terintegrasi:\n1) Plastic Manufacture: CV Asia, PT Asia Pramulia Tbk (ASPRA), PT Bioplast Unggul\n2) Recycling: PT Asia Plastik (pusat daur ulang 15 Ha di Gunung Gangsir, Pasuruan)\n3) Trading Company: PT Sinergi Abadi Plastik / Siaplast (distributor resin virgin untuk 500+ klien B2B), PT Yoewono Jaya Mandiri / YJM (37 mesin pengolahan & pengemasan minuman turnkey serta solusi geosintetik/PVD/draincell), PT Jaya Inovatif Masindo / JIM (38 model mesin PET blow-molding & injeksi)\n\nRingkasan:\n${subsSummary}`,
         links: [
           { label: "Jelajahi 7 Anak Perusahaan", href: "/lini-bisnis" },
           { label: "Hubungi Tim Kami", href: "/hubungi-kami" },
@@ -508,7 +508,7 @@ export function generateGroundedFallbackReply(
         ],
       },
       en: {
-        reply: `Asia Group operates 7 active subsidiaries across 3 integrated business pillars:\n1) Plastic Manufacture: CV Asia, PT Asia Pramulia Tbk (ASPRA), PT Bioplast Unggul\n2) Recycling: PT Asia Plastik (15 Ha circular center in Gunung Gangsir)\n3) Trading Company: PT Sinergi Abadi Plastik / Siaplast (500+ resin clients), PT Yoewono Jaya Mandiri / YJM (in-house PVD, draincell & geosynthetics), PT Jaya Inovatif Masindo / JIM (PET blow-molding machines)\n\nOverview:\n${subsSummary}`,
+        reply: `Asia Group operates 7 active subsidiaries across 3 integrated business pillars:\n1) Plastic Manufacture: CV Asia, PT Asia Pramulia Tbk (ASPRA), PT Bioplast Unggul\n2) Recycling: PT Asia Plastik (15 Ha circular center in Gunung Gangsir)\n3) Trading Company: PT Sinergi Abadi Plastik / Siaplast (500+ B2B virgin resin clients), PT Yoewono Jaya Mandiri / YJM (37 turnkey beverage processing & packaging machines plus geosynthetics/PVD/draincell), PT Jaya Inovatif Masindo / JIM (38 PET blow-molding & injection models)\n\nOverview:\n${subsSummary}`,
         links: [
           { label: "Explore All 7 Subsidiaries", href: "/lini-bisnis" },
           { label: "Open Inquiry Form", href: "/hubungi-kami" },
@@ -519,7 +519,7 @@ export function generateGroundedFallbackReply(
         ],
       },
       zh: {
-        reply: `Asia Group 在三大业务支柱下运营着 7 家核心成员企业：\n1) 塑料制造：CV Asia、PT Asia Pramulia Tbk (ASPRA)、PT Bioplast Unggul\n2) 循环再生：PT Asia Plastik（岩望 15 公顷再生基地）\n3) 贸易与工程：PT Sinergi Abadi Plastik / Siaplast（服务 500+ 树脂客户）、PT Yoewono Jaya Mandiri / YJM（自主生产 PVD 排水板/蓄排水格栅与土工材料）、PT Jaya Inovatif Masindo / JIM（PET 吹瓶机械）\n\n概览：\n${subsSummary}`,
+        reply: `Asia Group 在三大业务支柱下运营着 7 家核心成员企业：\n1) 塑料制造：CV Asia、PT Asia Pramulia Tbk (ASPRA)、PT Bioplast Unggul\n2) 循环再生：PT Asia Plastik（岩望 15 公顷再生基地）\n3) 贸易与工程：PT Sinergi Abadi Plastik / Siaplast（服务 500+ 原生树脂客户）、PT Yoewono Jaya Mandiri / YJM（37 套饮料加工与包装整线设备及土工/PVD/蓄排水格栅方案）、PT Jaya Inovatif Masindo / JIM（38 款 PET 吹瓶与注塑机械）\n\n概览：\n${subsSummary}`,
         links: [
           { label: "探索全部 7 家成员企业", href: "/lini-bisnis" },
           { label: "联系我们 / 询盘", href: "/hubungi-kami" },

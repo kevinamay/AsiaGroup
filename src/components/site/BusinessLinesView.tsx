@@ -16,7 +16,10 @@ import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
 import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
 import { pickLocale } from "@/i18n/pickLocale";
-import { SUBSIDIARY_OFFICIAL_WEBSITES } from "@/data/entityScrapedProducts";
+import {
+  SUBSIDIARY_OFFICIAL_WEBSITES,
+  resolveProductCompanyKey,
+} from "@/data/entityScrapedProducts";
 import {
   ENTITY_PHOTO_GALLERIES,
   type EntityGallerySlide,
@@ -305,7 +308,9 @@ export function BusinessLinesView() {
   const officialWebsite = activeSub
     ? SUBSIDIARY_OFFICIAL_WEBSITES[activeSub.id]
     : undefined;
-  const hasProductsCta = activeSub?.category === "Manufaktur Plastik";
+  const hasProductsCta = Boolean(
+    activeSub && resolveProductCompanyKey(activeSub.name)
+  );
 
   return (
     <div className="min-h-screen bg-[#FBF9F5] text-[#0F3460] flex flex-col">

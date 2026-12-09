@@ -260,7 +260,8 @@ export function ProductsPageView() {
     ? getProductMeta(
         drawerProduct,
         companySkuIndexMap[drawerProduct.id] ?? 0,
-        copy
+        copy,
+        locale
       )
     : null;
 
@@ -566,7 +567,8 @@ export function ProductsPageView() {
                               const meta = getProductMeta(
                                 prod,
                                 companySkuIndexMap[prod.id] ?? 0,
-                                copy
+                                copy,
+                                locale
                               );
                               const waHref = buildWhatsAppUrl(
                                 buildProductOrderWaMessage(

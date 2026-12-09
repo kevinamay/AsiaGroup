@@ -115,9 +115,9 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
         {
           key: "trading",
           label: "Trading (Siaplast / YJM / JIM)",
-          desc: "Resin polimer, mesin PET blow-molding, & geosintetik PVD/draincell.",
+          desc: "Resin virgin, mesin pengemasan minuman (YJM), mesin PET blow-molding (JIM) & geosintetik.",
           prefillMessage:
-            "Halo Tim Trading Asia Group, saya membutuhkan informasi mengenai distribusi resin / mesin / geosintetik.",
+            "Halo Tim Trading Asia Group, saya membutuhkan informasi mengenai distribusi resin / mesin minuman & PET / geosintetik.",
         },
       ],
       openFormLink: "Atau isi formulir RFQ B2B lengkap",
@@ -233,7 +233,7 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
         },
         {
           q: "Apakah Asia Group hanya memproduksi kemasan jadi atau juga menjual bahan baku & mesin?",
-          a: "Terintegrasi dari hulu ke hilir: selain kemasan jadi, PT Sinergi Abadi Plastik (Siaplast) mendistribusikan resin PE/PP/PET/HDPE/LDPE/LLDPE/ABS untuk 500+ klien B2B, PT Asia Plastik memasok bahan baku daur ulang PET/HDPE/PP, PT Jaya Inovatif Masindo (JIM) menyediakan mesin PET blow-molding, dan YJM memproduksi PVD/draincell serta geosintetik.",
+          a: "Terintegrasi dari hulu ke hilir: selain kemasan jadi, PT Sinergi Abadi Plastik (Siaplast) mendistribusikan resin virgin untuk 500+ klien B2B, PT Asia Plastik memasok bahan baku daur ulang PET/HDPE/PP, PT Yoewono Jaya Mandiri (YJM) menyediakan 37 sistem mesin pengolahan & pengemasan minuman serta geosintetik/PVD/draincell, dan PT Jaya Inovatif Masindo (JIM) menyediakan mesin PET blow-molding.",
         },
         {
           q: "Bagaimana cara mengajukan permintaan penawaran (RFQ) atau sampel produk?",
@@ -315,9 +315,9 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
         {
           key: "trading",
           label: "Trading (Siaplast / YJM / JIM)",
-          desc: "Polymer resins, PET blow-molding machinery, and PVD/draincell geosynthetics.",
+          desc: "Virgin resins, beverage packaging lines (YJM), PET blow-molding machinery (JIM) & geosynthetics.",
           prefillMessage:
-            "Hello Asia Group Trading Team, I would like information regarding resin distribution / machinery / geosynthetics.",
+            "Hello Asia Group Trading Team, I would like information regarding virgin resin distribution / beverage & PET machinery / geosynthetics.",
         },
       ],
       openFormLink: "Or fill out the full B2B RFQ form",
@@ -433,7 +433,7 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
         },
         {
           q: "Do you only supply finished packaging, or also resins, recycled feedstocks, and machinery?",
-          a: "We are vertically integrated: PT Sinergi Abadi Plastik (Siaplast) distributes PE, PP, PET, HDPE, LDPE, LLDPE, and ABS resins to 500+ B2B clients; PT Asia Plastik produces recycled PET/HDPE/PP feedstocks; PT Jaya Inovatif Masindo (JIM) supplies PET blow-molding machines; and YJM manufactures PVD, draincell, and geosynthetics.",
+          a: "We are vertically integrated: PT Sinergi Abadi Plastik (Siaplast) distributes virgin resins to 500+ B2B clients; PT Asia Plastik produces recycled PET/HDPE/PP feedstocks; PT Yoewono Jaya Mandiri (YJM) supplies 37 turnkey beverage processing & packaging lines alongside geosynthetics/PVD/draincell; and PT Jaya Inovatif Masindo (JIM) supplies PET blow-molding machines.",
         },
         {
           q: "How can I request a formal quotation (RFQ) or sample?",
@@ -514,9 +514,9 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
         {
           key: "trading",
           label: "贸易与工程 (Siaplast / YJM / JIM)",
-          desc: "聚合物树脂、PET 吹瓶机械及 PVD/蓄排水格栅土工材料。",
+          desc: "原生聚合物树脂、饮料加工包装机械 (YJM)、PET 吹瓶机械 (JIM) 及土工材料。",
           prefillMessage:
-            "您好 Asia Group 贸易团队，我想了解聚合物树脂 / 吹瓶设备 / 土工材料的相关方案。",
+            "您好 Asia Group 贸易团队，我想了解原生聚合物树脂 / 饮料及 PET 吹瓶设备 / 土工材料的相关方案。",
         },
       ],
       openFormLink: "或填写完整 B2B 在线询盘表单",
@@ -626,7 +626,7 @@ export const EXTRA_FEATURE_TEXTS: Record<Locale, ExtraFeatureTexts> = {
         },
         {
           q: "除了成品包装外，集团是否也供应原料树脂、再生料或生产机器？",
-          a: "是的，集团实现全产业链整合：Siaplast 面向 500+ B2B 客户分销 PE/PP/PET/HDPE/LDPE/LLDPE/ABS 树脂；PT Asia Plastik 供应再生 PET/HDPE/PP 原料；JIM 供应 PET 吹瓶机器；YJM 供应并自主生产 PVD 排水板、蓄排水格栅与土工合成材料。",
+          a: "是的，集团实现全产业链整合：Siaplast 面向 500+ B2B 客户分销原生树脂；PT Asia Plastik 供应再生 PET/HDPE/PP 原料；PT Yoewono Jaya Mandiri (YJM) 提供 37 套饮料加工与包装整线设备及土工/PVD/蓄排水格栅方案；JIM 供应 PET 吹瓶机器。",
         },
         {
           q: "如何快速获取产品报价（RFQ）或样品？",

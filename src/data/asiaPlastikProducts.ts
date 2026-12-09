@@ -42,7 +42,7 @@ export interface AsiaPlastikProductLocalization {
 
 /**
  * 15 Kategori Resmi CV Asia & PT Asia Plastik
- * Sumber: https://redesign-development-website-perusa.vercel.app/products
+ * Sumber: https://asiaplastik.com/home
  * Total: 81 SKU lengkap (tanpa ada produk yang terlewat).
  */
 export const ASIA_PLASTIK_CATEGORIES: AsiaPlastikCategoryMeta[] = [
@@ -274,7 +274,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Palet plastik dari Asia Plastik dirancang khusus untuk memenuhi kebutuhan industri dan logistik modern. Dibuat dari material berkualitas tinggi, Palet Plastik ini menawarkan ketahanan luar biasa terhadap beban berat, benturan, serta kondisi lingkungan ekstrem. Tidak seperti palet kayu, Palet Plastik bebas dari serpihan, tidak menyerap air, dan lebih tahan terhadap serangan hama.",
     "image": "/images/produk-entitas/asiaplastik/01-pallet-p-series.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-02-keranjang-industri-kecil",
@@ -290,7 +290,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Keranjang Industri T-15 dirancang khusus untuk kebutuhan industri yang menuntut ketahanan dan keamanan dalam penyimpanan maupun distribusi. Terbuat dari material plastik berkualitas tinggi yang kuat, tahan lama, dan bersertifikasi food grade, keranjang ini ideal digunakan di industri makanan, manufaktur, pertanian, hingga logistik.",
     "image": "/images/produk-entitas/asiaplastik/02-keranjang-industri-kecil.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-03-keranjang-industri-t-25",
@@ -306,7 +306,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Keranjang Plastik Industri T-25 dari Asia Plastik adalah solusi ideal untuk kebutuhan penyimpanan dan distribusi dalam berbagai sektor industri. Terbuat dari bahan plastik berkualitas tinggi, keranjang ini kokoh, tahan lama, dan mampu menahan beban berat. Didesain dengan ventilasi optimal untuk menjaga sirkulasi udara, T-25 sangat cocok digunakan di pabrik, gudang, maupun pasar tradisional. Ukurannya yang efisien memudahkan penumpukan dan pengangkutan, menjadikannya pilihan praktis dan ekonomis bagi bisnis Anda.",
     "image": "/images/produk-entitas/asiaplastik/03-keranjang-industri-t-25.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-04-keranjang-industri-besar",
@@ -322,7 +322,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Keranjang Plastik Industri Besar (Tinggi 32 cm) dari Asia Plastik dirancang untuk memenuhi kebutuhan penyimpanan dan distribusi dalam skala besar. Terbuat dari material plastik berkualitas tinggi yang kuat dan tahan lama, keranjang ini ideal untuk penggunaan di lingkungan industri, pertanian, maupun logistik. Dengan tinggi 32 cm, kapasitasnya besar namun tetap mudah ditata dan ditumpuk, menjadikannya solusi efisien untuk pengelolaan barang dalam jumlah banyak.",
     "image": "/images/produk-entitas/asiaplastik/04-keranjang-industri-besar.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-05-keranjang-tertutup",
@@ -338,7 +338,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Keranjang Plastik Industri Besar Tertutup dari Asia Plastik merupakan pilihan tepat untuk kebutuhan penyimpanan yang aman dan terlindungi. Dengan desain sisi-sisi tertutup, keranjang ini menjaga isi tetap terlindungi dari debu dan kotoran, cocok untuk menyimpan barang kecil maupun bahan sensitif. Terbuat dari plastik berkualitas tinggi yang kokoh dan tahan lama, keranjang ini ideal digunakan di industri manufaktur, pergudangan, hingga distribusi logistik. Desain ergonomisnya juga memudahkan penataan dan pengangkutan.",
     "image": "/images/produk-entitas/asiaplastik/05-keranjang-tertutup.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-06-keranjang-industri-t-38",
@@ -354,7 +354,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Keranjang Industri Plastik T-38 adalah varian terbesar dari lini keranjang industri Asia Plastik, dirancang khusus untuk memenuhi kebutuhan penyimpanan dan distribusi dalam volume besar. Terbuat dari bahan plastik berkualitas tinggi yang kuat dan tahan lama, T-38 ideal digunakan di sektor industri, pergudangan, dan logistik. Kapasitas ekstra besar dan konstruksi yang kokoh menjadikannya solusi efisien untuk mengangkut barang berat maupun dalam jumlah banyak, dengan tetap mengutamakan kemudahan dalam penataan dan pemindahan.",
     "image": "/images/produk-entitas/asiaplastik/06-keranjang-industri-t-38.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-07-days-old-chicken-box",
@@ -370,7 +370,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Days Old Chicken Box dari Asia Plastik adalah keranjang khusus yang dirancang untuk transportasi ayam (DOC) dengan aman dan nyaman. Terbuat dari bahan plastik yang kuat, higienis, dan mudah dibersihkan, keranjang ini memiliki ventilasi optimal untuk menjaga sirkulasi udara dan kesehatan ayam selama pengiriman. Desainnya yang ergonomis dan kokoh menjadikannya pilihan ideal bagi peternak dan distributor unggas profesional.",
     "image": "/images/produk-entitas/asiaplastik/07-days-old-chicken-box.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-08-box-lipat",
@@ -386,7 +386,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Box Lipat Plastik dari Asia Plastik adalah solusi penyimpanan inovatif yang mengutamakan efisiensi dan kepraktisan. Dirancang dengan sistem lipat yang mudah digunakan, keranjang ini dapat dilipat saat tidak digunakan untuk menghemat ruang penyimpanan. Terbuat dari bahan plastik berkualitas tinggi yang kokoh dan tahan lama, box ini cocok untuk kebutuhan industri, logistik, maupun penggunaan sehari-hari. Desain modern dan fungsional menjadikannya pilihan tepat untuk penyimpanan cerdas di era praktis dan dinamis.",
     "image": "/images/produk-entitas/asiaplastik/08-box-lipat.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-09-box-lipat-lubang",
@@ -402,7 +402,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Box Lipat Plastik Berlubang Samping dari Asia Plastik adalah keranjang serbaguna dengan desain inovatif yang dapat dilipat untuk menghemat ruang penyimpanan. Dilengkapi lubang di sisi kanan dan kiri untuk sirkulasi udara serta kemudahan saat diangkat, box ini ideal untuk kebutuhan distribusi, penyimpanan, maupun display produk. Terbuat dari plastik berkualitas tinggi yang kokoh dan tahan lama, produk ini menawarkan solusi praktis dan modern untuk berbagai keperluan industri maupun sehari-hari.",
     "image": "/images/produk-entitas/asiaplastik/09-box-lipat-lubang.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-10-kerucut-lalu-lintas-50-cm",
@@ -418,7 +418,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Kerucut Lalu Lintas 50 cm (Traffic Cone 50 cm) dari Asia Plastik dirancang khusus untuk manajemen lalu lintas jalan, pembatas zonasi area proyek, serta pengamanan area parkir. Dibuat dari material komposit plastik dan karet berkualitas tinggi yang fleksibel, tahan benturan, serta tidak mudah pecah saat tertabrak kendaraan. Dilengkapi dengan dua lapis stiker reflektif prismatik berdaya pantul tinggi untuk visibilitas maksimal di malam hari dan kondisi cuaca ekstrem. Alas dasar persegi yang stabil memberikan daya tahan terhadap hembusan angin jalan raya.",
     "image": "/images/produk-entitas/asiaplastik/10-kerucut-lalu-lintas-50-cm.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-11-road-barrier-traffic-block",
@@ -434,7 +434,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Traffic Block / Road Barrier Plastik dari Asia Plastik adalah pembatas jalan portabel berstandar industri yang dirancang untuk rekayasa lalu lintas, pembatas jalur jalan raya, serta pengamanan zona konstruksi. Diproduksi dari bahan HDPE (High Density Polyethylene) murni yang tahan cuaca tropis, radiasi UV, dan benturan keras kendaraan. Dilengkapi lubang pengisian (inlet) untuk air atau pasir guna memberikan bobot serta stabilitas kokoh saat dipasang di lapangan, pengait interkoneksi antar-blok, dan stiker reflektif panah pengarah chevron untuk visibilitas optimal.",
     "image": "/images/produk-entitas/asiaplastik/11-road-barrier-traffic-block.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-12-kerucut-lalu-lintas-standar-ring-top",
@@ -450,7 +450,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Kerucut Lalu Lintas Standar Ring Top dari Asia Plastik merupakan traffic cone spesifikasi berat (heavy duty) dengan alas lebar 500 x 500 mm untuk stabilitas maksimal di area jalan bertrafik tinggi dan berangin kencang. Terbuat dari material karet (rubber) sintetis berkualitas yang lentur, tahan tekanan, dan anti penyok saat terlindas. Dilengkapi lubang cincin (ring top) pada bagian ujung atas yang memudahkan pemasangan rantai pembatas, tali barikade, atau lampu peringatan (warning light), serta dua garis pita reflektif sarang lebah untuk visibilitas optimal.",
     "image": "/images/produk-entitas/asiaplastik/12-kerucut-lalu-lintas-standar-ring-top.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-13-botol-pupuk-pet-100-cc",
@@ -466,7 +466,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol kecil berbahan PET berkualitas untuk pupuk cair atau nutrisi tanaman dalam skala kecil. Desainnya yang ringkas sangat ideal untuk produk sampel atau kemasan ritel, dengan material yang memastikan keamanan dan keawetan cairan di dalamnya.",
     "image": "/images/produk-entitas/asiaplastik/13-botol-pupuk-pet-100-cc.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-14-botol-pupuk-pet-250-cc",
@@ -482,7 +482,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Dirancang untuk kebutuhan pertanian dalam kemasan sedang, botol ini ideal untuk produk pupuk cair. Material PET memberikan tingkat kejernihan dan ketahanan yang baik terhadap bahan kimia pertanian, menjaga kualitas produk Anda hingga ke tangan konsumen.",
     "image": "/images/produk-entitas/asiaplastik/14-botol-pupuk-pet-250-cc.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-15-botol-pupuk-pet-250-cc-with-lining",
@@ -498,7 +498,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Alternatif bentuk botol 250 cc dengan desain bergaris (lining) untuk memberikan cengkeraman yang lebih baik dan tampilan estetika yang berbeda. Botol ini mempertahankan standar kualitas PET yang kuat dan aman untuk berbagai formulasi pupuk cair.",
     "image": "/images/produk-entitas/asiaplastik/15-botol-pupuk-pet-250-cc-with-lining.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-16-botol-pupuk-pet-500-cc-natural",
@@ -514,7 +514,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol pupuk setengah liter berbahan PET kokoh, cocok untuk pupuk cair dan produk pertanian. Warna naturalnya memudahkan pengguna untuk melihat sisa volume cairan, sementara ketebalannya menjamin keamanan selama proses distribusi.",
     "image": "/images/produk-entitas/asiaplastik/16-botol-pupuk-pet-500-cc-natural.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-17-botol-pupuk-pet-1-liter-natural",
@@ -530,7 +530,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Ukuran besar untuk kebutuhan distribusi pupuk cair dalam volume lebih banyak. Botol ini ringan namun sangat kuat, dirancang khusus untuk menahan tekanan dan benturan, menjadikannya kemasan andalan untuk produk pertanian komersial.",
     "image": "/images/produk-entitas/asiaplastik/17-botol-pupuk-pet-1-liter-natural.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-18-botol-pet-100-cc-with-pump",
@@ -546,7 +546,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol Kosmetik PET 100 CC dari Asia Plastik dilengkapi dengan foam pump yang praktis dan higienis, ideal untuk produk perawatan wajah seperti facial wash atau sabun cair. Terbuat dari bahan PET berkualitas, botol ini ringan, kuat, dan tampil elegan dengan desain modern, cocok untuk brand kosmetik yang mengutamakan tampilan profesional dan kemudahan penggunaan.",
     "image": "/images/produk-entitas/asiaplastik/18-botol-pet-100-cc-with-pump.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-19-botol-pet-gold-300-cc-with-pump",
@@ -562,7 +562,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol PET 300 CC dengan tutup pump dari Asia Plastik cocok untuk berbagai produk cair, termasuk kosmetik seperti lotion, serum tubuh, atau toner. Terbuat dari bahan PET yang bening, ringan, dan tahan lama, botol ini tampil elegan dan profesional. Dilengkapi dengan pump yang praktis dan higienis, sangat ideal untuk kemasan produk skincare dan personal care.",
     "image": "/images/produk-entitas/asiaplastik/19-botol-pet-gold-300-cc-with-pump.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-20-botol-pet-500-ml-with-pump",
@@ -578,7 +578,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol PET 500 ml transparan dengan tutup pump dari Asia Plastik ideal untuk produk cair berukuran besar seperti sabun mandi, sampo, hand sanitizer, atau skincare tubuh. Terbuat dari bahan PET yang kuat dan jernih, botol ini menampilkan isi produk dengan menarik sekaligus menjaga kualitasnya. Dilengkapi pump yang praktis dan higienis, cocok untuk kebutuhan industri kosmetik, perawatan pribadi, maupun rumah tangga.",
     "image": "/images/produk-entitas/asiaplastik/20-botol-pet-500-ml-with-pump.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-21-botol-minyak-goreng-pet-2-liter-ulir",
@@ -594,7 +594,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol PET Minyak Goreng 2 Liter kemasan volume tinggi untuk pasar grosir dan distribusi luas. Struktur kokoh, tahan tekanan, dan hemat ruang penyimpanan.",
     "image": "/images/produk-entitas/asiaplastik/21-botol-minyak-goreng-pet-2-liter-ulir.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-22-botol-minyak-goreng-pet-1-5-liter",
@@ -610,7 +610,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol PET Minyak Goreng 1,5 Liter kapasitas lebih besar untuk meningkatkan efisiensi distribusi. Cocok untuk pengisian otomatis dan penggunaan skala industri.",
     "image": "/images/produk-entitas/asiaplastik/22-botol-minyak-goreng-pet-1-5-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-23-botol-minyak-goreng-pet-1-liter-a",
@@ -626,7 +626,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol PET Minyak Goreng 1 Liter standar industri untuk distribusi minyak goreng. Tersedia dalam desain ergonomis dan siap memenuhi kebutuhan produksi massal.",
     "image": "/images/produk-entitas/asiaplastik/23-botol-minyak-goreng-pet-1-liter-a.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-24-botol-minyak-goreng-pet-900-ml",
@@ -642,7 +642,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol PET Minyak Goreng 900 ml hampir setara 1 liter, ideal untuk efisiensi logistik dan distribusi retail. Kuat, aman, dan memiliki tampilan yang profesional di rak penjualan.",
     "image": "/images/produk-entitas/asiaplastik/24-botol-minyak-goreng-pet-900-ml.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-25-botol-minyak-goreng-pet-800-ml",
@@ -658,7 +658,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol PET Minyak Goreng 800 ml cocok untuk kebutuhan pengemasan skala menengah. Stabil secara struktur dan kompatibel dengan berbagai jenis tutup dan mesin filling.",
     "image": "/images/produk-entitas/asiaplastik/25-botol-minyak-goreng-pet-800-ml.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-26-botol-minyak-goreng-pet-620-ml",
@@ -674,7 +674,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol PET Minyak Goreng 620 ml, ukuran menengah yang ideal untuk pasar retail modern. Desain ergonomis dan material PET berkualitas tinggi menjamin keamanan produk selama pengiriman.",
     "image": "/images/produk-entitas/asiaplastik/26-botol-minyak-goreng-pet-620-ml.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-27-botol-minyak-goreng-pet-250-ml",
@@ -690,7 +690,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol PET Minyak Goreng 250 ml solusi efisien untuk sampel produk atau kemasan retail kecil. Ringan, kuat, dan mudah didistribusikan dalam jumlah besar.",
     "image": "/images/produk-entitas/asiaplastik/27-botol-minyak-goreng-pet-250-ml.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-28-galon-pet-19-liter",
@@ -706,7 +706,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Galon PET 19 Liter (5 Gallon) standar industri air minum dalam kemasan (AMDK) dan depot air minum isi ulang. Diproduksi dari material Virgin PET murni berstandar Food Grade, bebas BPA, dengan kejernihan kristal tinggi serta dinding ribbed kokoh yang tahan benturan dan tahan tumpuk untuk distribusi logistik skala besar.",
     "image": "/images/produk-entitas/asiaplastik/28-galon-pet-19-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-29-galon-pet-15-liter-with-handle",
@@ -722,7 +722,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Galon PET 15 Liter dengan tutup pegangan (handle) ergonomis yang memudahkan pengangkatan dan mobilitas distribusi. Sangat ideal untuk kebutuhan air minum keluarga, perkantoran, maupun depot isi ulang modern dengan bahan PET food grade higienis dan tidak berbau.",
     "image": "/images/produk-entitas/asiaplastik/29-galon-pet-15-liter-with-handle.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-30-galon-pet-kotak-5-liter-with-handle",
@@ -738,7 +738,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Galon PET 5 Liter desain kotak hemat ruang (space-saving) dengan pegangan jinjing kokoh dan tutup ulir anti-bocor. Cocok untuk kemasan air minum higienis, minyak kelapa, sabun isi ulang, maupun produk cairan industri retail.",
     "image": "/images/produk-entitas/asiaplastik/30-galon-pet-kotak-5-liter-with-handle.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-31-botol-pet-minuman-bulat-350-ml-500-ml",
@@ -754,7 +754,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol kemasan minuman PET silinder bulat dengan tutup ulir segel tamper-evident hitam. Didesain dengan kejernihan premium untuk memperlihatkan warna alami produk minuman segar seperti jus buah, kopi susu cold brew, teh tarik, susu kedelai, dan minuman kekinian.",
     "image": "/images/produk-entitas/asiaplastik/31-botol-pet-minuman-bulat-350-ml-500-ml.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-32-botol-pet-sabun-cair-450-ml-push-pull-cap",
@@ -770,7 +770,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol PET ergonomis dengan grip samping anti-slip dan tutup push-pull praktis yang presisi dalam mengatur aliran cairan. Sangat sesuai untuk kemasan produk pembersih rumah tangga, sabun cuci piring, sabun tangan cair, deterjen, dan pembersih higienis.",
     "image": "/images/produk-entitas/asiaplastik/32-botol-pet-sabun-cair-450-ml-push-pull-cap.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-33-botol-pet-air-zam-zam-250-ml",
@@ -786,7 +786,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol PET 250 ml model ringkas dengan tutup ulir bersegel rapat dan leher kuat. Pilihan utama untuk kemasan air zam-zam oleh-oleh haji dan umroh, madu cair, jamu herbal, minyak habbatussauda, dan sirup konsentrat berkualitas.",
     "image": "/images/produk-entitas/asiaplastik/33-botol-pet-air-zam-zam-250-ml.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-34-toples-pet-bumbu-200-ml-dengan-flip-top-shaker",
@@ -802,7 +802,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Toples silinder berbahan PET food grade jernih dilengkapi tutup shaker dwifungsi (lubang tabur bumbu halus dan bukaan tuang takar). Sangat cocok untuk mengemas garam dapur, lada bubuk, bumbu tabur instan, penyedap rasa, dan rempah-rempah kuliner.",
     "image": "/images/produk-entitas/asiaplastik/34-toples-pet-bumbu-200-ml-dengan-flip-top-shaker.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-35-jerigen-27-liter",
@@ -818,7 +818,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen 27 liter merupakan pilihan terbaik untuk kebutuhan penyimpanan cairan dalam jumlah besar. Terbuat dari plastik berkualitas tinggi yang tebal dan kuat, jerigen ini dirancang untuk menampung cairan industri, bahan kimia, maupun kebutuhan distribusi air dan minyak dalam skala besar. Dengan kapasitas maksimal, jerigen ini cocok digunakan oleh industri, pabrik, maupun usaha distribusi.",
     "image": "/images/produk-entitas/asiaplastik/35-jerigen-27-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-36-jerigen-22-liter",
@@ -834,7 +834,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Ukuran 22 liter memberikan keseimbangan antara daya tampung besar dan kemudahan mobilitas. Jerigen ini praktis digunakan untuk usaha menengah, seperti penyimpanan air minum isi ulang, cairan pembersih, maupun kebutuhan pertanian. Bahan plastiknya tahan lama dan tidak mudah bocor, sehingga aman digunakan berulang kali.",
     "image": "/images/produk-entitas/asiaplastik/36-jerigen-22-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-37-jerigen-20-liter",
@@ -850,7 +850,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen 20 liter adalah ukuran paling populer yang serbaguna untuk berbagai kebutuhan. Cocok untuk usaha depot air, industri makanan dan minuman, hingga penyimpanan cairan rumah tangga. Dengan desain ergonomis, jerigen ini mudah dibawa dan dipindahkan, meski berisi penuh.",
     "image": "/images/produk-entitas/asiaplastik/37-jerigen-20-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-38-jerigen-20-liter-mge",
@@ -866,7 +866,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Varian MGE hadir dengan desain dan kekuatan ekstra untuk kebutuhan khusus. Jerigen ini dirancang lebih kokoh, sehingga sangat cocok digunakan dalam industri minyak goreng atau cairan yang membutuhkan keamanan lebih. Kapasitas besar dengan perlindungan ekstra membuatnya menjadi pilihan tepat untuk sektor profesional.",
     "image": "/images/produk-entitas/asiaplastik/38-jerigen-20-liter-mge.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-39-jerigen-18-liter",
@@ -882,7 +882,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen 18 liter adalah solusi praktis untuk kebutuhan penyimpanan cairan dalam kapasitas cukup besar, tetapi tetap hemat ruang. Cocok untuk usaha rumah tangga, pertanian, maupun keperluan sehari-hari. Dengan bahan plastik tebal, jerigen ini awet digunakan dalam jangka panjang.",
     "image": "/images/produk-entitas/asiaplastik/39-jerigen-18-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-40-jerigen-5-liter-lebar",
@@ -898,7 +898,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen 5 liter lebar memiliki bentuk khusus yang lebih stabil dan mudah ditata. Kapasitas sedang membuatnya ideal untuk penyimpanan air, minyak, atau cairan pembersih dalam skala rumah tangga maupun usaha kecil. Desain lebar juga memudahkan penempatan dan penyimpanan.",
     "image": "/images/produk-entitas/asiaplastik/40-jerigen-5-liter-lebar.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-41-jerigen-5-liter",
@@ -914,7 +914,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen serbaguna dengan ukuran sedang ini menjadi pilihan favorit untuk pemakaian sehari-hari. Ringan, mudah dibawa, dan praktis digunakan untuk kebutuhan rumah tangga maupun usaha kecil, seperti kuliner, pertanian, atau perbengkelan.",
     "image": "/images/produk-entitas/asiaplastik/41-jerigen-5-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-42-jerigen-4-5-liter",
@@ -930,7 +930,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Dengan kapasitas hampir sama dengan jerigen 5 liter, jerigen 4,5 liter hadir dengan desain ringkas yang membuatnya lebih mudah disimpan. Cocok untuk cairan rumah tangga, kebutuhan traveling, maupun untuk usaha yang memerlukan kemasan sedang.",
     "image": "/images/produk-entitas/asiaplastik/42-jerigen-4-5-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-43-jerigen-4-liter",
@@ -946,7 +946,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen 4 liter dirancang dengan kapasitas pas untuk kebutuhan industri dan rumah tangga, seperti menyimpan air, minyak, maupun cairan pembersih. Ukurannya yang tidak terlalu besar membuatnya mudah dibawa dan digunakan siapa saja.",
     "image": "/images/produk-entitas/asiaplastik/43-jerigen-4-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-44-jerigen-2-liter",
@@ -962,7 +962,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen ukuran 2 liter adalah pilihan praktis untuk penyimpanan cairan dalam jumlah kecil hingga sedang. Mudah dibawa bepergian, cocok untuk pemakaian pribadi, usaha kecil, atau kebutuhan harian.",
     "image": "/images/produk-entitas/asiaplastik/44-jerigen-2-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-45-jerigen-1-8-liter",
@@ -978,7 +978,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Dengan kapasitas yang sedikit lebih kecil dari 2 liter, jerigen ini sangat praktis untuk penggunaan ringan. Cocok digunakan untuk cairan konsumsi maupun non-konsumsi, baik di rumah maupun untuk usaha sampel produk.",
     "image": "/images/produk-entitas/asiaplastik/45-jerigen-1-8-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-46-jerigen-1-liter-tinggi",
@@ -994,7 +994,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Desain ramping dan tinggi membuat jerigen ini lebih mudah disimpan dalam rak atau ruang terbatas. Cocok untuk cairan kemasan seperti minyak, gula cair, pembersih, atau cairan konsumsi dalam jumlah kecil.",
     "image": "/images/produk-entitas/asiaplastik/46-jerigen-1-liter-tinggi.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-47-jerigen-1-liter-lebar",
@@ -1010,7 +1010,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Berbeda dengan versi tinggi, jerigen 1 liter lebar memiliki bentuk lebih pendek dan stabil. Ideal untuk penggunaan sehari-hari, dengan kemudahan menuang cairan tanpa khawatir tumpah.",
     "image": "/images/produk-entitas/asiaplastik/47-jerigen-1-liter-lebar.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-48-jerigen-500-ml",
@@ -1026,7 +1026,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen 500 ml adalah ukuran paling kecil dan sangat praktis untuk kebutuhan pribadi maupun produk sampel. Cocok digunakan untuk cairan rumah tangga, kosmetik cair, atau produk kemasan usaha kecil. Ringkas, ringan, dan mudah dibawa ke mana saja.",
     "image": "/images/produk-entitas/asiaplastik/48-jerigen-500-ml.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-49-jerigen-32-5-liter-chemical-biru",
@@ -1042,7 +1042,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen 32,5 liter didesain khusus untuk kebutuhan industri dengan kapasitas besar. Terbuat dari plastik HDPE berkualitas tinggi yang tahan terhadap bahan kimia agresif, jerigen ini ideal digunakan untuk penyimpanan maupun distribusi cairan kimia, bahan baku industri, atau cairan berbahaya. Dengan konstruksi tebal dan tutup yang rapat, produk ini menjamin keamanan isi dari kebocoran maupun kontaminasi.",
     "image": "/images/produk-entitas/asiaplastik/49-jerigen-32-5-liter-chemical-biru.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-50-jerigen-30-kg-chemical-biru",
@@ -1058,7 +1058,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen 30 kg Chemical Blue merupakan pilihan utama untuk industri yang memerlukan wadah tangguh dalam menyimpan cairan kimia. Warna biru berfungsi sebagai identifikasi khusus untuk produk chemical dan membantu melindungi isi dari paparan cahaya. Dengan material yang kuat dan tahan lama, jerigen ini memastikan keamanan dalam transportasi maupun penyimpanan jangka panjang.",
     "image": "/images/produk-entitas/asiaplastik/50-jerigen-30-kg-chemical-biru.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-51-jerigen-25-kg-chemical-biru",
@@ -1074,7 +1074,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Dengan kapasitas 25 kg, jerigen Chemical Blue ini praktis digunakan untuk kebutuhan distribusi dan penyimpanan bahan kimia dalam skala menengah. Terbuat dari plastik berkualitas tinggi, jerigen ini tahan terhadap berbagai jenis zat kimia, serta dilengkapi tutup rapat untuk mencegah kebocoran. Cocok untuk industri kimia, farmasi, hingga pertanian.",
     "image": "/images/produk-entitas/asiaplastik/51-jerigen-25-kg-chemical-biru.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-52-jerigen-20-kg-chemical",
@@ -1090,7 +1090,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen 20 kg Chemical dirancang sebagai solusi wadah serbaguna untuk cairan kimia dengan kapasitas sedang. Desain ergonomis memudahkan pengangkutan, sementara material HDPE yang digunakan memberikan ketahanan optimal terhadap reaksi kimia. Aman digunakan untuk penyimpanan cairan pembersih, bahan industri, maupun produk berbasis kimia lainnya.",
     "image": "/images/produk-entitas/asiaplastik/52-jerigen-20-kg-chemical.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-53-jerigen-oli-5-liter",
@@ -1106,7 +1106,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen oli 5 liter dirancang khusus untuk kebutuhan industri pelumas maupun otomotif. Terbuat dari plastik berkualitas tinggi yang tahan terhadap cairan berminyak dan tidak mudah rusak, jerigen ini dilengkapi desain ergonomis dengan pegangan kokoh untuk memudahkan pemindahan. Kapasitas 5 liter sangat ideal untuk kemasan oli kendaraan pribadi hingga usaha bengkel.",
     "image": "/images/produk-entitas/asiaplastik/53-jerigen-oli-5-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-54-jerigen-oli-4-5-liter",
@@ -1122,7 +1122,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Dengan kapasitas 4,5 liter, jerigen oli ini menawarkan ukuran yang lebih ringkas namun tetap cukup untuk kebutuhan distribusi dan penjualan oli. Bentuknya dirancang praktis dengan mulut jerigen yang pas untuk tuangan, sehingga memudahkan saat digunakan oleh konsumen maupun teknisi bengkel.",
     "image": "/images/produk-entitas/asiaplastik/54-jerigen-oli-4-5-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-55-jerigen-oli-4-liter",
@@ -1138,7 +1138,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen oli 4 liter merupakan pilihan kemasan standar yang banyak digunakan untuk berbagai merek oli kendaraan. Ukurannya pas untuk sekali penggantian oli mobil, sementara bahan plastiknya tahan terhadap sifat pelumas dan menjaga kualitas isi tetap terjamin. Desain kokoh dengan tampilan profesional menjadikan jerigen ini cocok untuk produk oli kemasan premium.",
     "image": "/images/produk-entitas/asiaplastik/55-jerigen-oli-4-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-56-jerigen-lipat-5-liter",
@@ -1154,7 +1154,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Jerigen lipat 5 liter ini terbuat dari bahan plastik LDPE (Low Density Polyethylene) yang fleksibel namun tetap kuat. Desain lipatnya membuat jerigen mudah disimpan saat tidak digunakan, sehingga sangat praktis untuk kebutuhan rumah tangga, perjalanan, camping, hingga darurat air.",
     "image": "/images/produk-entitas/asiaplastik/56-jerigen-lipat-5-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-57-botol-m-1-liter-panjang",
@@ -1170,7 +1170,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol HDPE 1 liter panjang hadir dengan desain ramping sehingga mudah disimpan dan ditangani. Cocok digunakan untuk cairan industri, pembersih rumah tangga, hingga kebutuhan laboratorium. Material HDPE membuat botol ini tahan terhadap bahan kimia ringan dan menjaga isi tetap aman.",
     "image": "/images/produk-entitas/asiaplastik/57-botol-m-1-liter-panjang.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-58-botol-m-1000-mk-tutup-takar",
@@ -1186,7 +1186,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol M1000 MK dilengkapi dengan tutup takar yang memudahkan pengguna dalam mengukur cairan sesuai kebutuhan. Ideal untuk produk kimia cair, deterjen, pembersih, maupun pupuk cair. Terbuat dari HDPE berkualitas tinggi yang kuat, tahan bocor, dan praktis digunakan.",
     "image": "/images/produk-entitas/asiaplastik/58-botol-m-1000-mk-tutup-takar.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-59-botol-m-1000",
@@ -1202,7 +1202,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol M1000 adalah pilihan serbaguna untuk berbagai aplikasi. Dengan kapasitas 1 liter, botol ini cocok untuk cairan pembersih, produk kimia, maupun kebutuhan industri lainnya. Desain ergonomis dan tutup rapat menjaga isi tetap aman saat penyimpanan maupun distribusi.",
     "image": "/images/produk-entitas/asiaplastik/59-botol-m-1000.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-60-botol-kotak-0-5-kg",
@@ -1218,7 +1218,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol HDPE berbentuk kotak dengan kapasitas 0,5 kg ini praktis untuk produk cair maupun semi-cair. Desain kotak memudahkan penyusunan di rak atau gudang, serta efisien dalam distribusi. Cocok untuk kemasan kecil produk industri, farmasi, maupun rumah tangga.",
     "image": "/images/produk-entitas/asiaplastik/60-botol-kotak-0-5-kg.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-61-botol-kotak-1-kg",
@@ -1234,7 +1234,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Dengan kapasitas lebih besar, botol kotak 1 kg memberikan fleksibilitas lebih untuk berbagai kebutuhan. Bentuk kotak menjadikannya mudah ditata, hemat ruang, dan efisien untuk pengiriman maupun penyimpanan berskala besar.",
     "image": "/images/produk-entitas/asiaplastik/61-botol-kotak-1-kg.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-62-botol-bioclin",
@@ -1250,7 +1250,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol Bioclin didesain khusus untuk produk cairan pembersih dan desinfektan. Bentuknya ergonomis dengan leher botol yang memudahkan pemasangan tutup flip top atau trigger sprayer. HDPE yang digunakan menjamin ketahanan terhadap bahan kimia pembersih.",
     "image": "/images/produk-entitas/asiaplastik/62-botol-bioclin.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-63-botol-lysol-1-liter",
@@ -1266,7 +1266,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol ini cocok untuk kemasan cairan pembersih dan disinfektan rumah tangga maupun industri. Dengan kapasitas 1 liter, botol Lysol dibuat dari HDPE yang kuat, tahan benturan, dan aman untuk penyimpanan cairan berbasis kimia.",
     "image": "/images/produk-entitas/asiaplastik/63-botol-lysol-1-liter.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-64-botol-hydro",
@@ -1282,7 +1282,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol Hydro dirancang untuk produk cair seperti pupuk cair, nutrisi tanaman, maupun bahan kimia pertanian lainnya. Kapasitas ideal dan desain praktis menjadikan botol ini mudah dibawa, disimpan, dan digunakan.",
     "image": "/images/produk-entitas/asiaplastik/64-botol-hydro.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-65-botol-500-cc-neck-24-mm-with-pump",
@@ -1298,7 +1298,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol HDPE kapasitas 500 cc ini dilengkapi dengan pump berleher 24 mm, ideal untuk cairan pembersih, sabun cair, sanitizer, atau produk kosmetik. Desainnya praktis, higienis, dan memudahkan pengeluaran isi secara terukur.",
     "image": "/images/produk-entitas/asiaplastik/65-botol-500-cc-neck-24-mm-with-pump.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-66-botol-500-cc-neck-28-mm-with-pump",
@@ -1314,7 +1314,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Mirip dengan versi 24 mm, botol 500 cc ini menggunakan pump berleher 28 mm untuk cairan dengan viskositas lebih tinggi. Cocok untuk lotion, cairan pembersih, hingga produk kesehatan. Material HDPE membuatnya tahan lama dan aman digunakan.",
     "image": "/images/produk-entitas/asiaplastik/66-botol-500-cc-neck-28-mm-with-pump.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-67-botol-oli-900-ml",
@@ -1330,7 +1330,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol oli 900 ml hadir dengan desain khusus untuk cairan pelumas otomotif. Bentuk ergonomis memudahkan menuang, sementara HDPE yang digunakan menjamin ketahanan terhadap sifat kimia oli. Kapasitasnya pas untuk kebutuhan servis kendaraan roda dua maupun empat.",
     "image": "/images/produk-entitas/asiaplastik/67-botol-oli-900-ml.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-68-botol-m-50-500-ml",
@@ -1346,7 +1346,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Botol plastik Seri M tersedia dalam berbagai ukuran mulai dari 50 ml, 100 ml, 250 ml, hingga 500 ml, sehingga fleksibel digunakan sesuai kebutuhan. Terbuat dari bahan plastik berkualitas tinggi yang aman, kuat, dan tahan lama.",
     "image": "/images/produk-entitas/asiaplastik/68-botol-m-50-500-ml.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-69-kaleng-plastik-0-75-kg",
@@ -1362,7 +1362,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Kaleng plastik 0,75 kg dirancang khusus sebagai wadah kemasan untuk industri cat dinding, plamir, wood polish, dan produk sejenisnya. Terbuat dari plastik berkualitas tinggi yang kuat dan tahan lama, kaleng ini menjaga isi tetap aman, tidak mudah bocor, serta memiliki tutup rapat untuk mencegah penguapan.",
     "image": "/images/produk-entitas/asiaplastik/69-kaleng-plastik-0-75-kg.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-70-kaleng-plastik-1-kg",
@@ -1378,7 +1378,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Ukuran Kaleng Plastik 1 kg sangat ideal untuk penjualan ritel hingga skala proyek kecil, dengan tutup rapat yang menjaga kualitas isi tetap konsisten hingga digunakan. Kaleng ini juga mudah dilabeli untuk branding produk sesuai kebutuhan industri.",
     "image": "/images/produk-entitas/asiaplastik/70-kaleng-plastik-1-kg.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-71-pail-1-kg-mb2-natural",
@@ -1394,7 +1394,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Pail plastik 1 kg food grade dirancang aman untuk kemasan makanan seperti snack, kurma, bumbu, dan produk pangan lainnya. Terbuat dari plastik berkualitas tinggi yang tidak berbau, bebas racun, dan sudah memenuhi standar keamanan pangan.",
     "image": "/images/produk-entitas/asiaplastik/71-pail-1-kg-mb2-natural.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-72-pail-1-kg-mb2-putih-susu",
@@ -1410,7 +1410,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Dengan ukuran praktis 1 kg, pail ini sangat cocok untuk kemasan ritel, menjaga produk tetap higienis, segar, dan terlindung dari kontaminasi. Tutup rapatnya memastikan isi tidak mudah tumpah dan tetap terjaga kualitasnya.",
     "image": "/images/produk-entitas/asiaplastik/72-pail-1-kg-mb2-putih-susu.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-73-pail-5-kg-panjang",
@@ -1426,7 +1426,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Pail plastik 5 kg adalah kemasan serbaguna yang bisa digunakan baik untuk industri makanan (seperti margarin, saus, atau adonan) maupun produk non-pangan seperti cat, lem, atau bahan kimia. Dengan kapasitas sedang, pail ini mudah diangkut dan disimpan, serta dilengkapi tutup rapat agar isi tetap aman dari kebocoran dan kontaminasi.",
     "image": "/images/produk-entitas/asiaplastik/73-pail-5-kg-panjang.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-74-pail-10-kg-mb2",
@@ -1442,7 +1442,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Pail plastik 10 kg sangat cocok untuk kebutuhan industri skala menengah. Kapasitasnya cukup besar untuk menyimpan cat, bahan bangunan, margarin, hingga produk kimia cair maupun padat. Terbuat dari plastik tebal yang kuat, pail ini tahan terhadap benturan, mudah ditumpuk, serta aman untuk transportasi jarak jauh.",
     "image": "/images/produk-entitas/asiaplastik/74-pail-10-kg-mb2.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-75-pail-25-kg-mb5",
@@ -1458,7 +1458,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Pail plastik 25 kg dirancang untuk kebutuhan industri berskala besar. Kapasitas besar ini ideal digunakan untuk penyimpanan cat, bahan kimia, bahan baku makanan, atau produk pabrikan lainnya. Dengan material plastik berkualitas tinggi, pail ini memiliki kekuatan ekstra, tidak mudah pecah, dan mampu melindungi isi dari kebocoran. Desainnya memungkinkan penyimpanan efisien di gudang maupun kontainer, menjadikannya solusi ideal untuk distribusi massal.",
     "image": "/images/produk-entitas/asiaplastik/75-pail-25-kg-mb5.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-76-float-ball-30-cm",
@@ -1474,7 +1474,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Pelampung plastik berdiameter 30 cm yang kuat dan tahan cuaca, cocok untuk kebutuhan perikanan, tambak, dan aplikasi perairan ringan.",
     "image": "/images/produk-entitas/asiaplastik/76-float-ball-30-cm.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-77-float-ball-36-cm",
@@ -1490,7 +1490,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Pelampung 36 cm dengan daya apung stabil, dirancang untuk penggunaan outdoor dan area perairan jangka panjang.",
     "image": "/images/produk-entitas/asiaplastik/77-float-ball-36-cm.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-78-float-ball-40-cm",
@@ -1506,7 +1506,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Pelampung besar 40 cm yang memberikan daya apung maksimal, ideal untuk tambak, keramba, atau kebutuhan industri perairan.",
     "image": "/images/produk-entitas/asiaplastik/78-float-ball-40-cm.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-79-container-soft-shelled-crab",
@@ -1522,7 +1522,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Wadah khusus untuk penyimpanan dan transportasi kepiting lunak menggunakan material plastik berkualitas, aman, kuat, dan mudah dibersihkan.",
     "image": "/images/produk-entitas/asiaplastik/79-container-soft-shelled-crab.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-80-clam-basket-type-01",
@@ -1538,7 +1538,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Keranjang kerang berdimensi 700x200x200 mm dengan ventilasi optimal untuk sortir, panen, dan penyimpanan hasil laut.",
     "image": "/images/produk-entitas/asiaplastik/80-clam-basket-type-01.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   },
   {
     "id": "ap-81-clam-basket-type-02",
@@ -1554,7 +1554,7 @@ export const ASIA_PLASTIK_PRODUCTS: GalleryProductItem[] = [
     "description": "Keranjang kerang ukuran 850x150x150 mm yang ramping dan ringan, cocok untuk budidaya serta penanganan hasil panen di area perairan.",
     "image": "/images/produk-entitas/asiaplastik/81-clam-basket-type-02.webp",
     "imageFit": "cover",
-    "sourceUrl": "https://redesign-development-website-perusa.vercel.app/products"
+    "sourceUrl": "https://asiaplastik.com/home"
   }
 ];
 

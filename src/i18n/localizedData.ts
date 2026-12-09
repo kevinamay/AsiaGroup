@@ -196,9 +196,9 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       "2000-PT Bioplast Unggul": {
         categoryLabel: "Plastic Manufacture",
         subtitle: "Formerly Central Asia",
-        location: "Pasar Kemis, Tangerang, West Java",
+        location: "Pasar Kemis, Tangerang, Banten",
         description:
-          "In 2000, Asia Plastik expanded into West Java by establishing the Central Asia plant in Pasar Kemis, Tangerang, now operating as PT Bioplast Unggul.",
+          "In 2000, Asia Plastik expanded into Western Indonesia by establishing the Central Asia plant in Pasar Kemis, Tangerang, Banten, now operating as PT Bioplast Unggul.",
       },
       "2002-PT Sinergi Abadi Plastik (Siaplast)": {
         categoryLabel: "Trading Company",
@@ -211,7 +211,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         categoryLabel: "Trading Company",
         location: "Surabaya, Indonesia",
         description:
-          "Established as a trading company supplying preform moulds, now evolved into a specialist supplier and in-house producer of geosynthetics, Prefabricated Vertical Drains (PVD), and draincell systems.",
+          "Established as a preform mould trading company in Surabaya, now evolved into a provider of turnkey beverage processing & packaging lines (yjmmachine.com) alongside geosynthetic, PVD, and draincell solutions.",
       },
       "2011-PT Asia Plastik": {
         categoryLabel: "Plastic Manufacture",
@@ -295,8 +295,8 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       },
       "pt-bioplast-unggul": {
         categoryLabel: "Plastic Manufacture",
-        location: "Pasar Kemis, Tangerang, West Java",
-        tagline: "West Java Manufacturing Hub Serving Western Indonesia",
+        location: "Pasar Kemis, Tangerang, Banten",
+        tagline: "Tangerang Manufacturing Hub Serving Western Indonesia",
         fullParagraphs: [
           "In 2000, Asia Group expanded into West Java by establishing its third manufacturing plant, Central Asia, in Pasar Kemis, Tangerang, now operating as PT Bioplast Unggul.",
           "PT Bioplast Unggul specializes in plastic packaging manufacturing, delivering dependable packaging for both small-to-medium enterprises and major industrial corporations.",
@@ -340,26 +340,26 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       },
       "pt-yoewono-jaya-mandiri": {
         categoryLabel: "Trading Company",
-        location: "Surabaya, Indonesia",
+        location: "Surabaya, Indonesia (yjmmachine.com)",
         tagline:
-          "Geosynthetics, In-House PVD & Draincell Systems for Civil Infrastructure",
+          "Turnkey Beverage Processing & Packaging Machinery & Geosynthetic Solutions",
         fullParagraphs: [
-          "PT Yoewono Jaya Mandiri (YJM) is a trading and engineering manufacturer specializing in geosynthetic materials as well as an in-house producer of Prefabricated Vertical Drains (PVD) and draincell systems. Headquartered in Surabaya, YJM serves civil engineering, construction, and infrastructure projects across Indonesia.",
-          "YJM focuses on advanced geosynthetic solutions for soil stabilization, erosion control, drainage, and structural reinforcement, with in-house PVD and draincell widely deployed in land reclamation, highway construction, and foundation improvement.",
-          "Backed by a dedicated engineering team and strong nationwide project portfolio, YJM delivers technically reliable and environmentally responsible infrastructure solutions.",
+          "PT Yoewono Jaya Mandiri (YJM) is a trading and industrial engineering subsidiary of Asia Group headquartered in Surabaya. Starting from preform mould trading in 2009, YJM has evolved into a supplier of turnkey beverage processing and packaging lines (yjmmachine.com) alongside civil geosynthetic solutions across Indonesia.",
+          "In beverage & packaging machinery, YJM offers 37 integrated industrial systems covering processing & sterilization (UHT, water treatment, mixing), Combiblock & 3-in-1 Monoblocs (bottles, 5L/19L gallons, cups & cans), labeling (OPP/sleeve), shrink wrappers, carton packers, and robotic palletizers.",
+          "In parallel, YJM maintains its civil engineering portfolio of geosynthetics, Prefabricated Vertical Drains (PVD), and draincell systems, backed by dedicated commissioning and after-sales engineering teams nationwide.",
         ],
         productList: [
-          "Geosynthetic Materials",
-          "Prefabricated Vertical Drains (PVD) (In-House)",
-          "Draincell Systems (In-House)",
-          "Soil Stabilization & Erosion Control",
-          "Land Reclamation, Road & Foundation Improvement",
+          "Beverage Processing & Sterilization Systems (UHT, Water Treatment)",
+          "Combiblock & 3-in-1 Filling Monoblocs (Bottles, Gallons, Cups & Cans)",
+          "Labeling (OPP / Sleeve), Shrink Wrappers & Carton Packers",
+          "Conveyors & Automated Robotic Palletizers",
+          "Preform Moulds, Geosynthetics, PVD & Draincell Systems",
         ],
         highlights: [
-          "In-house production of Prefabricated Vertical Drains (PVD) & draincell",
-          "Geosynthetic solutions for soil stabilization, erosion control & drainage",
-          "Structural reinforcement for land reclamation, highways & foundations",
-          "Proven civil engineering project portfolio across Indonesia",
+          "Official catalog of 37 turnkey beverage processing & packaging lines (yjmmachine.com)",
+          "End-to-end systems from sterilization and monobloc/combiblock filling to palletizing",
+          "Nationwide installation, commissioning, spare parts & technical after-sales support",
+          "Heritage portfolio in preform moulds, geosynthetics, PVD & draincell engineering",
         ],
       },
       "pt-jaya-inovatif-masindo": {
@@ -650,9 +650,9 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       "2000-PT Bioplast Unggul": {
         categoryLabel: "塑料制造",
         subtitle: "前身为 Central Asia",
-        location: "西爪哇唐格朗 Pasar Kemis",
+        location: "万丹省唐格朗 Pasar Kemis",
         description:
-          "2000 年，Asia Plastik 进军西爪哇，在唐格朗 Pasar Kemis 设立 Central Asia 工厂，即如今的 PT Bioplast Unggul。",
+          "2000 年，Asia Plastik 拓展印尼西部市场，在万丹省唐格朗 Pasar Kemis 设立 Central Asia 工厂，即如今的 PT Bioplast Unggul。",
       },
       "2002-PT Sinergi Abadi Plastik (Siaplast)": {
         categoryLabel: "贸易与工程",
@@ -665,7 +665,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
         categoryLabel: "贸易与工程",
         location: "印度尼西亚泗水",
         description:
-          "起步于瓶坯模具贸易，现已发展为土工合成材料专业供应商，并自主生产预制垂直排水板（PVD）及蓄排水格栅（Draincell）系统。",
+          "2009 年起步于瓶坯模具贸易，现已发展为提供饮料加工与包装交钥匙机械整线（yjmmachine.com）及土工合成材料、PVD 排水板与蓄排水格栅方案的工程企业。",
       },
       "2011-PT Asia Plastik": {
         categoryLabel: "塑料制造",
@@ -747,7 +747,7 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       },
       "pt-bioplast-unggul": {
         categoryLabel: "塑料制造",
-        location: "西爪哇唐格朗 Pasar Kemis",
+        location: "万丹省唐格朗 Pasar Kemis",
         tagline: "辐射印尼西部及大雅加达地区的核心制造基地",
         fullParagraphs: [
           "2000 年，Asia Group 将制造业版图拓展至西爪哇，在唐格朗 Pasar Kemis 成立第三家制造厂 Central Asia，现以 PT Bioplast Unggul 名称运营。",
@@ -792,25 +792,25 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
       },
       "pt-yoewono-jaya-mandiri": {
         categoryLabel: "贸易与工程",
-        location: "印度尼西亚泗水",
-        tagline: "土工合成材料及自主生产 PVD 排水板与蓄排水格栅系统",
+        location: "印度尼西亚泗水（yjmmachine.com）",
+        tagline: "饮料加工与包装交钥匙机械整线及土工工程方案",
         fullParagraphs: [
-          "PT Yoewono Jaya Mandiri (YJM) 是一家专注于土工合成材料的贸易与制造企业，并自主生产预制垂直排水板（PVD）及蓄排水格栅（Draincell）系统，总部位于泗水，服务全印尼土木工程、建筑与基建项目。",
-          "YJM 重点提供用于软基加固、水土保持、排蓄水及结构加筋的先进土工材料，其自主生产的 PVD 与 Draincell 广泛应用于围海造陆、公路修筑及地基处理工程。",
-          "依托专业工程团队与丰富的全国标杆项目履历，YJM 持续提供兼顾工程可靠性与生态友好的基础设施解决方案。",
+          "PT Yoewono Jaya Mandiri (YJM) 是 Asia Group 旗下总部位于泗水的贸易与工业工程企业。自 2009 年从瓶坯模具贸易起步，现已成长为饮料加工与包装交钥匙机械整线（yjmmachine.com）及土木工程土工材料解决方案供应商。",
+          "在饮料与包装机械领域，YJM 拥有 37 套一体化工业设备体系，覆盖水处理与 UHT 杀菌调配、吹灌旋一体机与三合一灌装线（瓶装、5L/19L 桶装、杯装及易拉罐）、贴标机（OPP/套标）、热缩包装、装箱机以及机器人码垛系统。",
+          "与此同时，YJM 也持续承接土木基础设施领域的土工合成材料、预制垂直排水板（PVD）及蓄排水格栅（Draincell）项目，并由专业工程团队提供全印尼安装调试与售后备件支持。",
         ],
         productList: [
-          "土工合成材料系列",
-          "预制垂直排水板 (PVD) (自主生产)",
-          "蓄排水格栅系统 (Draincell) (自主生产)",
-          "软土路基加固与水土保持",
-          "围垦工程、公路与地基改良方案",
+          "饮料前处理与杀菌系统（UHT、水处理）",
+          "吹灌旋一体机与三合一灌装线（瓶装/桶装/杯装/易拉罐）",
+          "贴标机（OPP/套标）、热缩包装机与装箱系统",
+          "工业输送线与全自动机器人码垛机",
+          "瓶坯模具、土工合成材料、PVD 排水板与蓄排水格栅",
         ],
         highlights: [
-          "自主生产预制垂直排水板（PVD）与蓄排水格栅系统",
-          "为土体稳定、防冲刷与排水提供全套土工方案",
-          "广泛服务于填海造地、道路交通与大型地基加固",
-          "拥有遍布印度尼西亚全国的基建工程成功案例",
+          "官方目录涵盖 37 套饮料加工与包装交钥匙机械整线（yjmmachine.com）",
+          "从杀菌调配、吹灌旋/三合一灌装到机器人码垛的一站式方案",
+          "覆盖全印尼的安装调试、备件供应及售后工程技术支持",
+          "延续瓶坯模具以及土工材料、PVD 排水板与蓄排水格栅工程能力",
         ],
       },
       "pt-jaya-inovatif-masindo": {
@@ -1000,6 +1000,39 @@ const DATA_TRANSLATIONS: Record<Exclude<Locale, "id">, LocaleDataPack> = {
   },
 };
 
+function localizeDimensionText(
+  text: string | undefined,
+  locale: "en" | "zh"
+): string | undefined {
+  if (!text) return text;
+  let result = text.replace(/(\d),(\d)/g, "$1.$2");
+  if (locale === "en") {
+    result = result
+      .replace(/Ø\/L\s+/g, "Ø/W ")
+      .replace(/(^|·\s*)T\s+(?=\d)/g, "$1H ")
+      .replace(/(^|·\s*)P\s+(?=\d)/g, "$1L ")
+      .replace(/(^|·\s*)L\s+(?=\d)/g, "$1W ");
+  } else {
+    result = result
+      .replace(/Ø\/L\s+/g, "Ø/宽 ")
+      .replace(/(^|·\s*)T\s+(?=\d)/g, "$1高 ")
+      .replace(/(^|·\s*)P\s+(?=\d)/g, "$1长 ")
+      .replace(/(^|·\s*)L\s+(?=\d)/g, "$1宽 ");
+  }
+  return result;
+}
+
+function localizeWeightText(
+  text: string | undefined,
+  locale: "en" | "zh"
+): string | undefined {
+  if (!text) return text;
+  const normalized = text.replace(/(\d),(\d)/g, "$1.$2");
+  return locale === "en"
+    ? normalized.replace(/\bgr\b/gi, "g")
+    : normalized.replace(/\bgr\b/gi, "克");
+}
+
 function buildLocalizedAsiaGroupData(locale: Locale) {
   if (locale === "id") {
     return {
@@ -1103,8 +1136,10 @@ function buildLocalizedAsiaGroupData(locale: Locale) {
           name: overlay?.name ?? prod.name,
           description: overlay?.description ?? prod.description,
           subCategoryLabel: overlay?.subCategoryLabel ?? prod.subCategoryLabel,
-          dimensions: overlay?.dimensions ?? prod.dimensions,
-          weight: overlay?.weight ?? prod.weight,
+          dimensions:
+            overlay?.dimensions ??
+            localizeDimensionText(prod.dimensions, locale),
+          weight: overlay?.weight ?? localizeWeightText(prod.weight, locale),
           categoryLabel: pack.galleryCategories[prod.category] ?? prod.category,
         };
       }

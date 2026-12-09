@@ -17,6 +17,7 @@ import {
   resolveProductCompanyKey,
 } from "@/data/entityScrapedProducts";
 import type { Locale } from "@/i18n/LanguageContext";
+import { pickLocale } from "@/i18n/pickLocale";
 
 export type CategoryFilter = "Semua" | GalleryProductCategory;
 export type CompanyFilter = "Semua" | ProductCompanyKey;
@@ -703,7 +704,8 @@ export interface ProductDisplayMeta {
 export function getProductMeta(
   item: GalleryProductItem & { categoryLabel?: string },
   companyLocalIndex: number,
-  copy: StudioLocaleCopy
+  copy: StudioLocaleCopy,
+  locale: Locale
 ): ProductDisplayMeta {
   const companyKey = getProductCompanyKey(item);
   const skuPrefix = COMPANY_CATALOG_MAP[companyKey].skuPrefix;
@@ -726,12 +728,17 @@ export function getProductMeta(
   }
 
   if (item.category === "Biji Plastik (Virgin Resin)") {
+    const virginTag = pickLocale(locale, {
+      id: "Virgin ORI",
+      en: "100% Virgin",
+      zh: "100% 原生树脂",
+    });
     return {
       sku,
       kind: "resin",
       compliance: copy.complianceResin,
       spec1Label: copy.specResinType,
-      spec1Val: `${item.material} Virgin ORI`,
+      spec1Val: `${item.material} ${virginTag}`,
       spec2Label: copy.specEntity,
       spec2Val: item.entity,
       spec3Label: copy.specResinApp,
@@ -758,12 +765,28 @@ export function getProductMeta(
     item.id.includes("pail");
 
   const processLabel = matUpper.includes("ALUMINIUM")
-    ? "Metal Stamping & Pressing"
+    ? pickLocale(locale, {
+        id: "Metal Stamping & Pressing",
+        en: "Metal Stamping & Pressing",
+        zh: "金属冲压成型 (Metal Stamping)",
+      })
     : isInjection
-      ? "Injection Molding"
+      ? pickLocale(locale, {
+          id: "Injection Molding (Cetak Injeksi)",
+          en: "Injection Molding",
+          zh: "注塑成型 (Injection Molding)",
+        })
       : matUpper.includes("PET")
-        ? "Injection Stretch Blow Molding"
-        : "Extrusion Blow Molding";
+        ? pickLocale(locale, {
+            id: "Injection Stretch Blow Molding",
+            en: "Injection Stretch Blow Molding",
+            zh: "注拉吹成型 (ISBM)",
+          })
+        : pickLocale(locale, {
+            id: "Extrusion Blow Molding",
+            en: "Extrusion Blow Molding",
+            zh: "挤出吹塑成型 (EBM)",
+          });
 
   const compliance = isFood
     ? copy.complianceFood

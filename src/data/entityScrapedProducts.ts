@@ -46,7 +46,7 @@ export const PRODUCT_COMPANY_GROUPS: ProductCompanyGroupMeta[] = [
     shortLabel: "PT Asia Pramulia Tbk",
     website: "https://asiapramulia.com/id/",
     websiteLabel: "asiapramulia.com",
-    location: "Pasuruan, Jawa Timur",
+    location: "Surabaya, Sidoarjo & Pasuruan, Jawa Timur",
     rfqDivision: "Plastic Manufacture",
     aliases: ["PT Asia Pramulia Tbk", "ASPRA", "Asia Pramulia"],
     tagline: {
@@ -60,7 +60,7 @@ export const PRODUCT_COMPANY_GROUPS: ProductCompanyGroupMeta[] = [
     shortLabel: "PT Bioplast Unggul",
     website: "https://bioplast.co.id/",
     websiteLabel: "bioplast.co.id",
-    location: "Pasar Kemis, Tangerang",
+    location: "Pasar Kemis, Tangerang, Banten",
     rfqDivision: "Plastic Manufacture",
     aliases: ["PT Bioplast Unggul", "Bioplast"],
     tagline: {

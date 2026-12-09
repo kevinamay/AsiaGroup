@@ -6,6 +6,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
 import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
+import { pickLocale } from "@/i18n/pickLocale";
 
 export function CompanyProfileView() {
   const { locale } = useLanguage();
@@ -192,7 +193,9 @@ export function CompanyProfileView() {
               <div className="flex items-center gap-2">
                 <Phone className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
                 <span>
-                  {data.contact.phone} · Faks: {data.contact.fax}
+                  {data.contact.phone} ·{" "}
+                  {pickLocale(locale, { id: "Faks", en: "Fax", zh: "传真" })}:{" "}
+                  {data.contact.fax}
                 </span>
               </div>
               <div className="flex items-center gap-2">

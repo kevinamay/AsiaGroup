@@ -51,9 +51,9 @@ export const PLANT_LOCATIONS: PlantLocationConfig[] = [
     entities: "CV Asia · PT Asia Plastik · PT Yoewono Jaya Mandiri",
     address: "Jalan Rungkut Industri III/52, Surabaya, Jawa Timur 60293",
     focus: {
-      id: "Kemasan F&B, palet plastik, jerigen, ember cat, perlengkapan jalan, dan solusi geosintetik.",
-      en: "F&B packaging, heavy-duty pallets, jerrycans, paint pails, road safety & geosynthetics.",
-      zh: "食品饮料包装、重型塑料托盘、化工桶、涂料桶、交通设施及土工合成材料。",
+      id: "Kemasan F&B, palet plastik, jerigen, ember cat, perlengkapan jalan, mesin pengemasan minuman (YJM), serta solusi geosintetik.",
+      en: "F&B packaging, heavy-duty pallets, jerrycans, paint pails, road safety, beverage packaging machinery (YJM) & geosynthetics.",
+      zh: "食品饮料包装、重型塑料托盘、化工桶、涂料桶、交通设施、饮料包装机械（YJM）及土工合成材料。",
     },
     mapsEmbedUrl:
       "https://maps.google.com/maps?q=Jalan+Rungkut+Industri+III%2F52,+Surabaya,+Jawa+Timur+60293,+Indonesia&t=&z=16&ie=UTF8&iwloc=&output=embed",
@@ -74,7 +74,7 @@ export const PLANT_LOCATIONS: PlantLocationConfig[] = [
       zh: "始于 1991 · 标准与定制包装",
     },
     entities: "PT Asia Pramulia Tbk (ASPRA)",
-    address: "Sidoarjo & Jl. Raya Kedung Asem No. 9, Jawa Timur",
+    address: "Jl. Raya Kedung Asem No. 9, Surabaya & Sidoarjo, Jawa Timur",
     focus: {
       id: "Botol & toples PET, HDPE, dan PP standar maupun custom untuk UMKM hingga korporasi FMCG.",
       en: "Standard and custom PET, HDPE, and PP bottles & jars for SMEs through multinational FMCG brands.",
@@ -114,17 +114,17 @@ export const PLANT_LOCATIONS: PlantLocationConfig[] = [
     id: "tangerang",
     city: "Tangerang",
     title: {
-      id: "Pabrik Jawa Barat · PT Bioplast Unggul",
-      en: "West Java Hub · PT Bioplast Unggul",
-      zh: "西爪哇唐格朗生产中心 · PT Bioplast Unggul",
+      id: "Pabrik Tangerang · PT Bioplast Unggul",
+      en: "Tangerang Hub · PT Bioplast Unggul",
+      zh: "万丹唐格朗生产中心 · PT Bioplast Unggul",
     },
     subtitle: {
-      id: "Berdiri 2000 · Pasar Kemis, Tangerang",
-      en: "Est. 2000 · Pasar Kemis, Tangerang",
-      zh: "始于 2000 · 唐格朗 Pasar Kemis",
+      id: "Berdiri 2000 · Pasar Kemis, Tangerang, Banten",
+      en: "Est. 2000 · Pasar Kemis, Tangerang, Banten",
+      zh: "始于 2000 · 万丹省唐格朗 Pasar Kemis",
     },
     entities: "PT Bioplast Unggul",
-    address: "Pasar Kemis, Tangerang, Banten / Jawa Barat",
+    address: "Pasar Kemis, Tangerang, Banten",
     focus: {
       id: "Pusat produksi kemasan PET, HDPE, dan PP untuk melayani pelanggan Indonesia bagian barat.",
       en: "Regional packaging manufacturing center serving Jabodetabek, West Java & Western Indonesia.",

@@ -397,7 +397,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
           subtitle: "Perdagangan & Rekayasa",
           image: "/images/web/pillar-trading.jpg",
           summary:
-            "Distribusi resin polimer untuk 500+ klien B2B, penyediaan mesin PET blow-molding, serta solusi geosintetik, PVD, dan draincell infrastruktur sipil.",
+            "Distribusi resin virgin untuk 500+ klien B2B (Siaplast), mesin pengemasan minuman turnkey & geosintetik (YJM), serta mesin PET blow-molding (JIM).",
           entities: [
             "PT Sinergi Abadi Plastik",
             "PT Yoewono Jaya Mandiri",
@@ -410,7 +410,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       credibilityBtn: "Lihat 67 Pelanggan & Detail Sertifikasi",
     },
     about: {
-      badge: "Tentang Kami · 1962–2025",
+      badge: "Tentang Kami · Sejak 1962",
       h1: "Warisan Enam Dekade Manufaktur Plastik",
       subtitle:
         "Dari toko keluarga di Sidodadi, Surabaya pada tahun 1962 hingga ekosistem industri plastik, daur ulang, dan perdagangan yang melayani Indonesia serta 7 negara ekspor.",
@@ -623,7 +623,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
           value: "Trading",
           label: "Trading",
           summary:
-            "Distribusi resin polimer (PE, PP, PET, ABS), mesin PET blow-molding, & geosintetik.",
+            "Distribusi resin virgin (Siaplast), mesin pengolahan & pengemasan minuman (YJM), mesin PET blow-molding (JIM), serta geosintetik.",
         },
       ],
     },
@@ -770,7 +770,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
           subtitle: "Trading & Engineering",
           image: "/images/web/pillar-trading.jpg",
           summary:
-            "Polymer resin distribution for 500+ B2B clients, PET blow-molding machinery supply, and geosynthetic, PVD, and draincell engineering solutions.",
+            "Virgin polymer resin distribution for 500+ B2B clients (Siaplast), turnkey beverage packaging machinery & geosynthetics (YJM), and PET blow-molding machinery (JIM).",
           entities: [
             "PT Sinergi Abadi Plastik",
             "PT Yoewono Jaya Mandiri",
@@ -784,7 +784,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       credibilityBtn: "View 67 Customers & Certification Details",
     },
     about: {
-      badge: "About Us · 1962–2025",
+      badge: "About Us · Since 1962",
       h1: "Six Decades of Plastic Manufacturing Heritage",
       subtitle:
         "From a family shop in Sidodadi, Surabaya in 1962 to an integrated plastic manufacturing, recycling, and trading ecosystem serving Indonesia and 7 export nations.",
@@ -1003,7 +1003,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
           value: "Trading",
           label: "Trading",
           summary:
-            "Polymer resin distribution (PE, PP, PET, ABS), PET blow-molding machinery & geosynthetics.",
+            "Virgin resin distribution (Siaplast), beverage processing & packaging machinery (YJM), PET blow-molding machines (JIM) & geosynthetics.",
         },
       ],
     },
@@ -1149,7 +1149,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
           subtitle: "工业贸易与工程",
           image: "/images/web/pillar-trading.jpg",
           summary:
-            "面向 500+ B2B 客户分销聚合物树脂原料，提供 PET 吹瓶机械设备，以及土木工程用土工合成材料、PVD 排水板与蓄排水格栅方案。",
+            "面向 500+ B2B 客户分销原生聚合物树脂（Siaplast），提供饮料加工包装整线设备与土工方案（YJM）以及 PET 吹瓶机械（JIM）。",
           entities: [
             "PT Sinergi Abadi Plastik",
             "PT Yoewono Jaya Mandiri",
@@ -1162,7 +1162,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       credibilityBtn: "查看 67 家合作客户与认证详情",
     },
     about: {
-      badge: "关于我们 · 1962–2025",
+      badge: "关于我们 · 始于 1962",
       h1: "六十余载塑料制造匠心传承",
       subtitle:
         "自 1962 年泗水 Sidodadi 起步的家族作坊，成长为涵盖塑料包装制造、循环再生及工业贸易的综合性集团，服务印尼全国与 7 个出口国家。",
@@ -1370,7 +1370,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
           value: "Trading",
           label: "贸易与工程 (Trading)",
           summary:
-            "聚合物树脂原料分销（PE/PP/PET/ABS）、PET 吹瓶机械及土工合成材料。",
+            "原生聚合物树脂分销（Siaplast）、饮料加工与包装机械（YJM）、PET 吹瓶机械（JIM）及土工材料。",
         },
       ],
     },

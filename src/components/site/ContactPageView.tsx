@@ -25,6 +25,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedAsiaGroupData } from "@/i18n/localizedData";
 import { UI_TRANSLATIONS } from "@/i18n/uiTranslations";
 import { EXTRA_FEATURE_TEXTS } from "@/i18n/extraFeatureTranslations";
+import { pickLocale } from "@/i18n/pickLocale";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { ScrollReveal } from "./ScrollReveal";
@@ -88,6 +89,7 @@ export function ContactPageView() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(false);
   const [referenceId, setReferenceId] = useState<string | null>(null);
+  const [delivered, setDelivered] = useState(true);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -124,13 +126,19 @@ export function ContactPageView() {
   const activeDivisionOption =
     t.divisions.find((d) => d.value === division) ?? t.divisions[0];
 
+  const productFieldLabel = pickLocale(locale, {
+    id: "Produk",
+    en: "Product",
+    zh: "咨询产品",
+  });
+
   const plainSummaryText =
     `${t.emailGreetingPrefix} (${activeDivisionOption.label}),\n\n` +
     `${t.emailFields.name}: ${name}\n` +
     `${t.emailFields.company}: ${company}\n` +
     `${t.emailFields.contact}: ${contactInfo}\n` +
     `${t.emailFields.division}: ${activeDivisionOption.label}\n` +
-    (productInterest ? `Produk: ${productInterest}\n` : "") +
+    (productInterest ? `${productFieldLabel}: ${productInterest}\n` : "") +
     `\n${t.emailFields.message}:\n${message}\n`;
 
   const mailtoHref = (() => {
@@ -175,12 +183,14 @@ export function ContactPageView() {
       const json = (await res.json()) as {
         ok?: boolean;
         referenceId?: string;
+        delivered?: boolean;
       };
       if (!res.ok || !json.ok) {
         setSubmitError(true);
         return;
       }
       setReferenceId(json.referenceId ?? null);
+      setDelivered(json.delivered !== false);
       setSubmitted(true);
     } catch {
       setSubmitError(true);
@@ -197,6 +207,7 @@ export function ContactPageView() {
     setDivision("Plastic Manufacture");
     setMessage("");
     setReferenceId(null);
+    setDelivered(true);
     setSubmitError(false);
     setSubmitted(false);
   };
@@ -386,6 +397,16 @@ export function ContactPageView() {
                   </div>
                 </div>
 
+                {!delivered && (
+                  <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-900 leading-relaxed">
+                    {pickLocale(locale, {
+                      id: "Catatan: Pengiriman email otomatis server belum aktif di lingkungan ini. Ringkasan inquiry Anda telah tercatat — silakan klik tombol WhatsApp atau Email di bawah untuk mengirim langsung ke tim kami.",
+                      en: "Note: Automated server email dispatch is not active in this environment. Your inquiry summary is prepared — please click the WhatsApp or Email button below to send directly to our team.",
+                      zh: "提示：当前环境尚未开启服务器自动邮件发送。您的询盘摘要已生成，请点击下方 WhatsApp 或邮件按钮直接发送给我们的团队。",
+                    })}
+                  </div>
+                )}
+
                 <div className="rounded-2xl bg-white border border-[#DCE6F2] p-4 text-xs text-slate-600 space-y-1.5">
                   <div>
                     <strong>{t.summaryDivLabel}</strong>{" "}
@@ -393,7 +414,7 @@ export function ContactPageView() {
                   </div>
                   {productInterest && (
                     <div>
-                      <strong>Produk:</strong> {productInterest}
+                      <strong>{productFieldLabel}:</strong> {productInterest}
                     </div>
                   )}
                   <div>
