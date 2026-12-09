@@ -81,13 +81,13 @@ export function ProductDetailModal({
       aria-modal="true"
       aria-label={product.name}
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-[#0F3460]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+      className="fixed inset-0 z-50 bg-[#0F3460]/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl max-h-[90vh] bg-white rounded-3xl shadow-2xl flex flex-col border border-[#DCE6F2] overflow-hidden"
+        className="w-full max-w-4xl max-h-[92dvh] sm:max-h-[90dvh] bg-white rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col border border-[#DCE6F2] overflow-hidden"
       >
-        <div className="px-5 sm:px-6 py-4 border-b border-[#EAE4D7] bg-[#FBF9F5] flex items-center justify-between gap-4 shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#EAE4D7] bg-[#FBF9F5] flex items-center justify-between gap-3 sm:gap-4 shrink-0">
           <div className="min-w-0">
             <div className="flex items-center gap-2 font-mono text-[11px] text-[#2563EB]">
               <span>{meta.sku}</span>
@@ -112,13 +112,13 @@ export function ProductDetailModal({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-5 lg:sticky lg:top-0 rounded-2xl bg-[#F5F2EB] border border-[#EAE4D7] p-4 flex items-center justify-center min-h-[240px] sm:min-h-[300px]">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-0 rounded-2xl bg-[#F5F2EB] border border-[#EAE4D7] p-3.5 sm:p-4 flex items-center justify-center min-h-[200px] sm:min-h-[280px]">
               <img
                 src={product.image}
                 alt={product.name}
-                className="max-h-[320px] w-auto max-w-full object-contain rounded-xl shadow-xs bg-white p-1"
+                className="max-h-[240px] sm:max-h-[320px] w-auto max-w-full object-contain rounded-xl shadow-xs bg-white p-1"
               />
             </div>
 
@@ -149,7 +149,7 @@ export function ProductDetailModal({
                         isMachineOrResin
                           ? ""
                           : keepDimSingleLine
-                            ? "min-w-fit"
+                            ? "sm:min-w-fit min-w-[140px]"
                             : "min-w-0"
                       } rounded-xl bg-[#EFF6FF]/60 border border-[#DBEAFE] px-3 py-2.5`}
                     >
@@ -161,13 +161,8 @@ export function ProductDetailModal({
                             : copy.specDimensions}
                       </div>
                       <div
-                        style={
-                          keepDimSingleLine
-                            ? { whiteSpace: "nowrap" }
-                            : undefined
-                        }
-                        className={`font-semibold text-[#0F3460] mt-1 font-mono text-[11px] ${
-                          keepDimSingleLine ? "whitespace-nowrap" : ""
+                        className={`font-semibold text-[#0F3460] mt-1 font-mono text-[11px] break-words ${
+                          keepDimSingleLine ? "sm:whitespace-nowrap" : ""
                         }`}
                       >
                         {keepUnitInline(product.dimensions)}
@@ -225,7 +220,7 @@ export function ProductDetailModal({
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs">
                 <div className="rounded-xl bg-[#FBF9F5] border border-[#EAE4D7] p-3">
                   <div className="text-[10px] font-mono uppercase text-slate-400">
                     {meta.spec1Label}
@@ -295,16 +290,16 @@ export function ProductDetailModal({
           </div>
         </div>
 
-        <div className="px-5 sm:px-6 py-4 border-t border-[#EAE4D7] bg-[#FBF9F5] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
-          <div className="flex items-center justify-between sm:justify-start gap-3 text-xs">
-            <span className="font-mono text-slate-500">
+        <div className="px-4 sm:px-6 py-3 sm:py-4 border-t border-[#EAE4D7] bg-[#FBF9F5] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3 shrink-0">
+          <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-3 text-xs">
+            <span className="font-mono text-[11px] sm:text-xs text-slate-500">
               {copy.itemLabel} {index + 1} / {total}
             </span>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={onPrev}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#DCE6F2] bg-white text-[#0F3460] hover:bg-[#EFF6FF] cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#DCE6F2] bg-white text-[#0F3460] hover:bg-[#EFF6FF] cursor-pointer text-[11px] sm:text-xs"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 {prevBtn}
@@ -312,7 +307,7 @@ export function ProductDetailModal({
               <button
                 type="button"
                 onClick={onNext}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#DCE6F2] bg-white text-[#0F3460] hover:bg-[#EFF6FF] cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#DCE6F2] bg-white text-[#0F3460] hover:bg-[#EFF6FF] cursor-pointer text-[11px] sm:text-xs"
               >
                 {nextBtn}
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -320,15 +315,15 @@ export function ProductDetailModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5">
+          <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 sm:gap-2.5">
             <Link
               href={`/hubungi-kami?produk=${encodeURIComponent(
                 product.name
               )}&divisi=${encodeURIComponent(companyGroup.rfqDivision)}`}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2.5 text-xs font-semibold transition"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0F3460] hover:bg-[#2563EB] text-white px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-semibold transition text-center"
             >
-              <span>{requestQuoteBtn}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <span className="truncate">{requestQuoteBtn}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
             </Link>
             <a
               href={buildWhatsAppUrl(
@@ -336,10 +331,10 @@ export function ProductDetailModal({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#128C7E] hover:bg-[#0F766E] text-white px-4 py-2.5 text-xs font-semibold transition"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#128C7E] hover:bg-[#0F766E] text-white px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-semibold transition text-center"
             >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span>{whatsappBtn}</span>
+              <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{whatsappBtn}</span>
             </a>
           </div>
         </div>

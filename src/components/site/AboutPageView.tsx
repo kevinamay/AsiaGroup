@@ -94,7 +94,7 @@ export function AboutPageView() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed text-justify">
+            <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed text-left sm:text-justify">
               {data.brand.aboutParagraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -109,35 +109,35 @@ export function AboutPageView() {
               <img
                 src={data.founder.photo}
                 alt={data.founder.name}
-                className="w-full aspect-[4/5] object-cover rounded-2xl border border-white/15"
+                className="w-full max-w-[260px] sm:max-w-xs md:max-w-none mx-auto aspect-[4/5] object-cover rounded-2xl border border-white/15"
               />
             </div>
             <div className="md:col-span-8 space-y-4">
               <span className="text-xs uppercase tracking-wider text-[#93C5FD] font-semibold">
                 {data.founder.title} · {data.founder.birth}
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl">
+              <h2 className="font-serif text-2xl sm:text-4xl">
                 {data.founder.name}
               </h2>
-              <p className="text-sm sm:text-base text-slate-200 leading-relaxed text-justify">
+              <p className="text-sm sm:text-base text-slate-200 leading-relaxed text-left sm:text-justify">
                 {data.founder.bio}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
-                <div className="rounded-2xl bg-white/10 border border-white/15 p-5">
+                <div className="rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#93C5FD]">
                     <Compass className="h-4 w-4" />
                     {t.visionTitle}
                   </div>
-                  <p className="text-sm text-slate-100 mt-2 leading-relaxed text-justify">
+                  <p className="text-sm text-slate-100 mt-2 leading-relaxed text-left sm:text-justify">
                     &ldquo;{data.founder.vision}&rdquo;
                   </p>
                 </div>
-                <div className="rounded-2xl bg-white/10 border border-white/15 p-5">
+                <div className="rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#93C5FD]">
                     <HeartHandshake className="h-4 w-4" />
                     {t.missionTitle}
                   </div>
-                  <p className="text-sm text-slate-100 mt-2 leading-relaxed text-justify">
+                  <p className="text-sm text-slate-100 mt-2 leading-relaxed text-left sm:text-justify">
                     &ldquo;{data.founder.mission}&rdquo;
                   </p>
                 </div>
@@ -177,13 +177,13 @@ export function AboutPageView() {
           </ScrollReveal>
 
           {/* Year Quick-Jump Capsules */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible">
             {visibleMilestones.map((m) => (
               <a
                 key={`jump-${m.year}-${m.entity}`}
                 href={`#milestone-${m.year}`}
                 onClick={() => setActiveYear(m.year)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition ${
                   activeYear === m.year
                     ? "bg-[#0F3460] text-white shadow-xs"
                     : "bg-[#EFF6FF] text-[#0F3460] hover:bg-[#DBEAFE]"

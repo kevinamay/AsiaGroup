@@ -40,36 +40,38 @@ export function HomePageView() {
             </span>
           </h1>
 
-          <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 max-w-md sm:max-w-none mx-auto">
             <Link
               href="/lini-bisnis"
-              className="w-full sm:w-auto rounded-full bg-[#0F3460] text-white px-6 sm:px-7 py-3 text-xs sm:text-sm font-medium hover:bg-[#2563EB] transition shadow-sm"
+              className="w-full sm:w-auto text-center rounded-full bg-[#0F3460] text-white px-6 sm:px-7 py-3 text-xs sm:text-sm font-medium hover:bg-[#2563EB] transition shadow-sm"
             >
               {t.explorePillarsBtn}
             </Link>
-            <Link
-              href="/produk"
-              className="rounded-full bg-white border border-[#DCE6F2] text-[#0F3460] px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-medium hover:bg-[#EFF6FF] transition"
-            >
-              {t.productGalleryBtn}
-            </Link>
-            <Link
-              href="/company-profile"
-              className="rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-medium hover:bg-[#DBEAFE]/70 transition"
-            >
-              {pickLocale(locale, {
-                id: "Company Profile PDF",
-                en: "Company Profile PDF",
-                zh: "企业宣传册 (PDF)",
-              })}
-            </Link>
+            <div className="grid grid-cols-2 sm:contents gap-2.5">
+              <Link
+                href="/produk"
+                className="text-center rounded-full bg-white border border-[#DCE6F2] text-[#0F3460] px-4 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-medium hover:bg-[#EFF6FF] transition"
+              >
+                {t.productGalleryBtn}
+              </Link>
+              <Link
+                href="/company-profile"
+                className="text-center rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-medium hover:bg-[#DBEAFE]/70 transition"
+              >
+                {pickLocale(locale, {
+                  id: "Company Profile PDF",
+                  en: "Company Profile PDF",
+                  zh: "企业宣传册 (PDF)",
+                })}
+              </Link>
+            </div>
           </div>
 
           {/* Wide Rounded Showcase + Floating Frosted Stats Card */}
-          <ScrollReveal variant="zoom-in" className="mt-9 sm:mt-12 relative md:pb-12">
+          <ScrollReveal variant="zoom-in" className="mt-9 sm:mt-12 relative lg:pb-12">
             <HeroFacilityCarousel />
 
-            <div className="md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2 mt-4 md:mt-0 w-full md:w-[92%] max-w-4xl rounded-2xl bg-white/95 backdrop-blur-md border border-[#DCE6F2] shadow-lg p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div className="lg:absolute lg:bottom-0 lg:left-1/2 lg:-translate-x-1/2 mt-4 lg:mt-0 w-full lg:w-[92%] max-w-4xl rounded-2xl bg-white/95 backdrop-blur-md border border-[#DCE6F2] shadow-lg p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
               <div className="text-center">
                 <div className="font-serif text-2xl sm:text-3xl text-[#0F3460]">
                   <AnimatedCounter target={data.brand.foundedYear} />
@@ -122,7 +124,7 @@ export function HomePageView() {
               <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 {t.summaryTag}
               </span>
-              <h2 className="font-serif text-3xl text-[#0F3460] leading-snug">
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#0F3460] leading-snug">
                 {t.summaryHeading}
               </h2>
               <div className="pt-2">
@@ -179,13 +181,15 @@ export function HomePageView() {
             </div>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {t.pillarCards.map((pillar, idx) => (
               <ScrollReveal
                 key={pillar.slug}
                 variant="fade-up"
                 delayMs={idx * 90}
-                className="h-full"
+                className={`h-full ${
+                  idx === 2 ? "sm:col-span-2 lg:col-span-1" : ""
+                }`}
               >
                 <Link
                   href={`/lini-bisnis?pilar=${pillar.slug}`}
@@ -212,8 +216,8 @@ export function HomePageView() {
                     </div>
                   </div>
 
-                  <div className="px-3 pb-2 pt-3 flex items-center justify-between text-xs font-medium text-[#2563EB]">
-                    <span>{pillar.entities.join(" · ")}</span>
+                  <div className="px-3 pb-2 pt-3 flex items-center justify-between gap-2 text-xs font-medium text-[#2563EB]">
+                    <span className="leading-snug">{pillar.entities.join(" · ")}</span>
                     <ArrowUpRight className="h-4 w-4 shrink-0 group-hover:translate-x-0.5 transition" />
                   </div>
                 </Link>

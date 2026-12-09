@@ -19,7 +19,7 @@ export function MaterialFaqSection() {
         <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
           {t.tag}
         </span>
-        <h2 className="font-serif text-3xl sm:text-4xl text-[#0F3460]">
+        <h2 className="font-serif text-2xl sm:text-4xl text-[#0F3460]">
           {t.heading}
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -34,13 +34,15 @@ export function MaterialFaqSection() {
           <span>{t.guideTabTitle}</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {t.materials.map((mat, idx) => (
             <ScrollReveal
               key={mat.code}
               variant="fade-up"
               delayMs={idx * 90}
-              className="h-full"
+              className={`h-full ${
+                idx === 2 ? "sm:col-span-2 lg:col-span-1" : ""
+              }`}
             >
               <div className="h-full rounded-3xl bg-white border border-[#EAE4D7] hover:border-[#93C5FD] shadow-[0_6px_28px_rgba(15,52,96,0.04)] p-6 flex flex-col justify-between gap-4 transition">
                 <div className="space-y-3">
@@ -107,7 +109,7 @@ export function MaterialFaqSection() {
                     />
                   </button>
                   {isOpen && (
-                    <p className="mt-2 pr-8 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p className="mt-2 pr-2 sm:pr-8 text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {faq.a}
                     </p>
                   )}

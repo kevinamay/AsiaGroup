@@ -40,6 +40,15 @@ export function SiteHeader() {
     };
   }, [langMenuOpen]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
   const navItems = [
     { href: "/", label: t.nav.home },
     { href: "/tentang-kami", label: t.nav.about },
@@ -73,7 +82,7 @@ export function SiteHeader() {
             <img
               src={ASIA_GROUP_DATA.brand.logo}
               alt={t.logoAlt}
-              className="h-8 sm:h-10 w-auto object-contain"
+              className="h-7 sm:h-10 w-auto max-w-[132px] sm:max-w-none object-contain"
             />
           </Link>
 
@@ -225,10 +234,16 @@ export function SiteHeader() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <nav
-            aria-label={t.mobileNavAria}
-            className="lg:hidden mt-2 rounded-2xl bg-white border border-[#DCE6F2] shadow-xl p-3 space-y-1 max-h-[calc(100vh-5.5rem)] overflow-y-auto"
-          >
+          <>
+            <div
+              aria-hidden="true"
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 -z-10 bg-[#0F3460]/20 backdrop-blur-[1px] lg:hidden"
+            />
+            <nav
+              aria-label={t.mobileNavAria}
+              className="lg:hidden mt-2 rounded-2xl bg-white border border-[#DCE6F2] shadow-xl p-3 space-y-1 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
+            >
             {navItems.map((item) => {
               const active = pathname === item.href;
               return (
@@ -273,6 +288,7 @@ export function SiteHeader() {
               {t.nav.contact}
             </Link>
           </nav>
+          </>
         )}
         </div>
       </header>

@@ -270,7 +270,7 @@ export function ContactPageView() {
                   <Mail className="h-4 w-4 text-[#2563EB] shrink-0" />
                   <a
                     href={`mailto:${data.contact.email}`}
-                    className="hover:text-[#2563EB] underline decoration-[#DCE6F2]"
+                    className="hover:text-[#2563EB] underline decoration-[#DCE6F2] break-all"
                   >
                     {data.contact.email}
                   </a>
@@ -281,10 +281,10 @@ export function ContactPageView() {
                     href={`https://${data.contact.website}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-[#2563EB]"
+                    className="inline-flex items-center gap-1 hover:text-[#2563EB] break-all"
                   >
                     {data.contact.website}
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                   </a>
                 </div>
               </div>
@@ -312,8 +312,8 @@ export function ContactPageView() {
                     </button>
                   ))}
                 </div>
-                <div className="flex items-center justify-between gap-2 text-xs pt-1">
-                  <span className="font-semibold text-[#0F3460] truncate">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs pt-1">
+                  <span className="font-semibold text-[#0F3460] min-w-0 truncate">
                     {activeLocation.title[locale]}
                   </span>
                   <a
@@ -345,7 +345,7 @@ export function ContactPageView() {
               <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 {t.formTag}
               </span>
-              <h2 className="font-serif text-3xl text-[#0F3460] mt-1">
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#0F3460] mt-1">
                 {t.formHeading}
               </h2>
             </div>
@@ -425,27 +425,29 @@ export function ContactPageView() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5">
                   <a
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#128C7E] hover:bg-[#0F766E] text-white px-5 py-2.5 text-xs font-semibold transition"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#128C7E] hover:bg-[#0F766E] text-white px-5 py-2.5 text-xs font-semibold transition"
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <MessageCircle className="h-4 w-4 shrink-0" />
                     {extra.whatsappSendBtn}
                   </a>
                   <a
                     href={mailtoHref}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#0F3460] transition"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#0F3460] transition text-center"
                   >
-                    <Mail className="h-4 w-4" />
-                    {t.sendEmailBtn} ({data.contact.email})
+                    <Mail className="h-4 w-4 shrink-0" />
+                    <span className="truncate">
+                      {t.sendEmailBtn} ({data.contact.email})
+                    </span>
                   </a>
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#DCE6F2] px-4 py-2.5 text-xs font-medium text-[#0F3460] hover:border-[#2563EB] cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-[#DCE6F2] px-4 py-2.5 text-xs font-medium text-[#0F3460] hover:border-[#2563EB] cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -485,7 +487,7 @@ export function ContactPageView() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={t.namePlaceholder}
-                      className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-base sm:text-sm focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
                   <div>
@@ -502,7 +504,7 @@ export function ContactPageView() {
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder={t.companyPlaceholder}
-                      className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-base sm:text-sm focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
                 </div>
@@ -521,7 +523,7 @@ export function ContactPageView() {
                     value={contactInfo}
                     onChange={(e) => setContactInfo(e.target.value)}
                     placeholder={t.contactPlaceholder}
-                    className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-base sm:text-sm focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
 
@@ -538,7 +540,7 @@ export function ContactPageView() {
                     onChange={(e) =>
                       setDivision(e.target.value as InquiryDivision)
                     }
-                    className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB] mb-3"
+                    className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-base sm:text-sm focus:outline-none focus:border-[#2563EB] mb-3"
                   >
                     {t.divisions.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -547,7 +549,7 @@ export function ContactPageView() {
                     ))}
                   </select>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     {t.divisions.map((opt) => {
                       const Icon = DIVISION_ICONS[opt.value];
                       const selected = division === opt.value;
@@ -589,7 +591,7 @@ export function ContactPageView() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder={t.messagePlaceholder}
-                    className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-sm focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-4 py-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE4D7] text-base sm:text-sm focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
 

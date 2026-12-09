@@ -214,30 +214,30 @@ export function FootprintMapSection() {
           </p>
         </div>
 
-        <div className="inline-flex flex-wrap rounded-2xl sm:rounded-full bg-[#EFF6FF] p-1 border border-[#DCE6F2] shrink-0 self-start">
+        <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-full bg-[#EFF6FF] p-1 border border-[#DCE6F2] shrink-0 self-start">
           <button
             type="button"
             onClick={() => setMode("exports")}
-            className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
               mode === "exports"
                 ? "bg-[#2563EB] text-white shadow-xs"
                 : "text-[#0F3460] hover:text-[#2563EB]"
             }`}
           >
-            <Globe2 className="h-3.5 w-3.5" />
-            <span>{t.modeExports}</span>
+            <Globe2 className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{t.modeExports}</span>
           </button>
           <button
             type="button"
             onClick={() => setMode("plants")}
-            className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
               mode === "plants"
                 ? "bg-[#2563EB] text-white shadow-xs"
                 : "text-[#0F3460] hover:text-[#2563EB]"
             }`}
           >
-            <Factory className="h-3.5 w-3.5" />
-            <span>{t.modePlants}</span>
+            <Factory className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{t.modePlants}</span>
           </button>
         </div>
       </div>
@@ -303,7 +303,7 @@ export function FootprintMapSection() {
         )}
 
         <div className="max-w-3xl w-full">
-          <div className="relative w-full bg-slate-50 rounded-[1.75rem] border border-slate-100 shadow-inner flex items-center justify-center px-4 pt-1 pb-8 sm:px-6 sm:pt-1 sm:pb-8 overflow-hidden group">
+          <div className="relative w-full bg-slate-50 rounded-[1.75rem] border border-slate-100 shadow-inner flex items-center justify-center px-3 pt-7 pb-9 sm:px-6 sm:pt-4 sm:pb-9 overflow-hidden group">
             {/* Subtle Ambient Radial Glow */}
             <div className="absolute inset-0 bg-radial from-blue-500/5 via-transparent to-transparent pointer-events-none" />
 
@@ -351,10 +351,22 @@ export function FootprintMapSection() {
 
                     {/* Active Tooltip / HQ Label */}
                     {loc.isActive ? (
-                      <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-[68%] sm:-translate-x-1/2 whitespace-nowrap bg-blue-600 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1.5 border border-white/20 z-30 pointer-events-none">
+                      <div
+                        className={`absolute bottom-full mb-2.5 left-1/2 ${
+                          parseFloat(loc.left) >= 75
+                            ? "-translate-x-[78%] sm:-translate-x-1/2"
+                            : "-translate-x-1/2"
+                        } whitespace-nowrap bg-blue-600 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1.5 border border-white/20 z-30 pointer-events-none`}
+                      >
                         <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                         <span>{loc.name}</span>
-                        <div className="absolute top-full left-[68%] sm:left-1/2 -translate-x-1/2 -mt-0.5 border-4 border-transparent border-t-blue-600" />
+                        <div
+                          className={`absolute top-full ${
+                            parseFloat(loc.left) >= 75
+                              ? "left-[78%] sm:left-1/2"
+                              : "left-1/2"
+                          } -translate-x-1/2 -mt-0.5 border-4 border-transparent border-t-blue-600`}
+                        />
                       </div>
                     ) : (
                       <div className="opacity-0 group-hover/pin:opacity-100 transition-opacity duration-200 pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-slate-900/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md shadow-md">

@@ -113,13 +113,13 @@ export function CsrPageView() {
                       alt={csr.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     />
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#0F3460]/85 text-white text-[10px] font-medium px-3 py-1 opacity-0 group-hover:opacity-100 transition">
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#0F3460]/85 text-white text-[10px] font-medium px-3 py-1 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition">
                       <ZoomIn className="h-3 w-3" />
                       {t.zoomIn}
                     </span>
                   </button>
 
-                  <div className="px-3 pt-5 pb-3 space-y-3">
+                  <div className="px-1.5 sm:px-3 pt-4 sm:pt-5 pb-2 sm:pb-3 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="rounded-full bg-[#EFF6FF] text-[#2563EB] px-3 py-0.5 text-[11px] font-medium">
                         {csr.categoryLabel} · {csr.metricBadge}
@@ -186,9 +186,9 @@ export function CsrPageView() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-white max-w-4xl w-full max-h-[92vh] flex flex-col rounded-3xl border border-[#DCE6F2] shadow-2xl overflow-hidden"
+            className="relative bg-white max-w-4xl w-full max-h-[92dvh] flex flex-col rounded-2xl sm:rounded-3xl border border-[#DCE6F2] shadow-2xl overflow-hidden"
           >
-            <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#EAE4D7] bg-[#FBF9F5]">
+            <div className="flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#EAE4D7] bg-[#FBF9F5]">
               <div className="min-w-0">
                 <div className="text-xs font-medium text-[#2563EB]">
                   {lightboxItem.categoryLabel} · {lightboxItem.entity}
@@ -215,7 +215,7 @@ export function CsrPageView() {
               />
             </div>
 
-            <div className="px-6 py-4 border-t border-[#EAE4D7] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[#EAE4D7] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
               <div>
                 <p className="text-slate-700">{lightboxItem.summary}</p>
                 <p className="text-[11px] text-slate-500 mt-0.5">

@@ -337,7 +337,7 @@ export function ProductsPageView() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t.searchPlaceholder}
-                className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#DFD8C8] text-sm focus:outline-none focus:bg-white focus:border-[#2563EB] transition"
+                className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#DFD8C8] text-base sm:text-sm focus:outline-none focus:bg-white focus:border-[#2563EB] transition"
               />
               {query && (
                 <button
@@ -396,13 +396,13 @@ export function ProductsPageView() {
         </div>
 
         {mobileFilterOpen && (
-          <div className="lg:hidden w-full rounded-2xl bg-white border border-[#EAE4D7] p-4 shadow-sm">
+          <div className="lg:hidden w-full rounded-2xl bg-white border border-[#EAE4D7] p-4 shadow-sm max-h-[70dvh] overflow-y-auto">
             <ProductFilterSidebar {...sidebarProps} />
           </div>
         )}
 
         {/* Sticky Left Sidebar */}
-        <aside className="hidden lg:block w-72 shrink-0 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto no-scrollbar rounded-2xl bg-white border border-[#EAE4D7] p-5 shadow-[0_4px_20px_rgba(15,52,96,0.03)]">
+        <aside className="hidden lg:block w-64 xl:w-72 shrink-0 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto no-scrollbar rounded-2xl bg-white border border-[#EAE4D7] p-5 shadow-[0_4px_20px_rgba(15,52,96,0.03)]">
           <ProductFilterSidebar {...sidebarProps} />
         </aside>
 

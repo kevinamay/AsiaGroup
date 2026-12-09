@@ -45,7 +45,7 @@ export function HeroFacilityCarousel() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       {...swipeHandlers}
-      className="relative rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(15,52,96,0.12)] border border-white aspect-[16/9] sm:aspect-[21/9] bg-white group select-none"
+      className="relative rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(15,52,96,0.12)] border border-white aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] bg-white group select-none"
     >
       {/* Sliding Track */}
       <div

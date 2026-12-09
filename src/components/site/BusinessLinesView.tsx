@@ -365,7 +365,7 @@ export function BusinessLinesView() {
 
               <div
                 ref={deckRef}
-                className="flex-1 flex gap-3 overflow-x-auto pb-2 snap-x scroll-smooth"
+                className="flex-1 flex gap-3 overflow-x-auto no-scrollbar pb-2 snap-x scroll-smooth"
               >
                 {visibleSubsidiaries.map((sub) => {
                   const isSelected = sub.id === activeSub.id;
@@ -432,7 +432,7 @@ export function BusinessLinesView() {
                     <p className="text-xs font-semibold text-[#2563EB]">
                       {activeSub.tagline}
                     </p>
-                    <h2 className="font-serif text-2xl sm:text-3xl text-[#0F3460] mt-0.5">
+                    <h2 className="font-serif text-xl sm:text-3xl text-[#0F3460] mt-0.5 break-words">
                       {activeSub.name}
                     </h2>
                     <div className="flex items-start gap-1.5 text-xs text-slate-500 mt-1.5">
@@ -442,11 +442,11 @@ export function BusinessLinesView() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap sm:flex-col items-stretch sm:items-end gap-2 shrink-0 self-start sm:self-center">
+                <div className="w-full sm:w-auto flex flex-wrap sm:flex-col items-stretch sm:items-end gap-2 shrink-0 sm:self-center">
                   {hasProductsCta && (
                     <Link
                       href={`/produk?entitas=${encodeURIComponent(activeSub.name)}`}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2 text-xs font-semibold transition sm:min-w-[186px]"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0F3460] hover:bg-[#2563EB] text-white px-4 py-2 text-xs font-semibold transition sm:min-w-[186px]"
                     >
                       <span>{extra.viewEntityProducts}</span>
                       <ArrowRight className="h-3.5 w-3.5 shrink-0" />
@@ -459,7 +459,7 @@ export function BusinessLinesView() {
                       target="_blank"
                       rel="noopener noreferrer"
                       title={officialWebsite.label}
-                      className={`inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition sm:min-w-[186px] ${
+                      className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition sm:min-w-[186px] ${
                         hasProductsCta
                           ? "bg-[#FBF9F5] hover:bg-[#EFF6FF] border border-[#DCE6F2] hover:border-[#2563EB] text-[#0F3460] hover:text-[#2563EB]"
                           : "bg-[#0F3460] hover:bg-[#2563EB] text-white"
@@ -497,7 +497,7 @@ export function BusinessLinesView() {
 
               {/* Description & Product List Directly Below Photo */}
               <div className="space-y-5">
-                <div className="md:columns-2 gap-8 space-y-3 text-sm text-slate-600 leading-relaxed text-justify">
+                <div className="md:columns-2 gap-8 space-y-3 text-sm text-slate-600 leading-relaxed text-left sm:text-justify">
                   {activeSub.fullParagraphs.map((para) => (
                     <p key={para} className="break-inside-avoid">
                       {para}

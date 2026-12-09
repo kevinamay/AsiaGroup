@@ -281,7 +281,7 @@ export function SiteFooter() {
 
       {/* Bottom Legal & Heritage Bar */}
       <div className="relative border-t border-white/10 bg-black/20">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-300">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-24 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-slate-300">
           <span>
             &copy; {new Date().getFullYear()} {data.contact.company}.{" "}
             {t.rightsReserved}

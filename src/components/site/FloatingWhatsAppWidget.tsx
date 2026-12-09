@@ -18,7 +18,7 @@ export function WhatsAppDialogPanel({
     <div
       role="dialog"
       aria-label={t.cardTitle}
-      className="w-[calc(100vw-1.75rem)] sm:w-88 max-w-sm rounded-3xl bg-white border border-[#DCE6F2] shadow-2xl overflow-hidden max-h-[70vh] flex flex-col"
+      className="w-[calc(100vw-1.75rem)] sm:w-88 max-w-sm rounded-3xl bg-white border border-[#DCE6F2] shadow-2xl overflow-hidden max-h-[70dvh] flex flex-col"
     >
       <div className="bg-gradient-to-r from-[#0F3460] to-[#1E4B85] text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">
         <div>

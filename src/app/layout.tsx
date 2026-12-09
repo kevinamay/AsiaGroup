@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Plus_Jakarta_Sans,
   Playfair_Display,
@@ -28,6 +28,13 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space",
   subsets: ["latin"],
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0F3460",
+};
 
 export const metadata: Metadata = {
   title: "Asia Group | Perusahaan Manufaktur Plastik Terkemuka Bertaraf Global",

@@ -194,7 +194,7 @@ export function AiAssistantPanel({
       aria-hidden={!isOpen}
       className={`${
         isOpen ? "flex" : "hidden"
-      } w-[calc(100vw-1.75rem)] sm:w-96 max-w-md rounded-3xl bg-white border border-[#DCE6F2] shadow-2xl overflow-hidden flex-col max-h-[68vh] sm:max-h-[70vh]`}
+      } w-[calc(100vw-1.75rem)] sm:w-96 max-w-md rounded-3xl bg-white border border-[#DCE6F2] shadow-2xl overflow-hidden flex-col max-h-[68dvh] sm:max-h-[70dvh]`}
     >
       {/* Header */}
       <div className="bg-gradient-to-r from-[#0F3460] via-[#174680] to-[#2563EB] text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">
@@ -336,7 +336,7 @@ export function AiAssistantPanel({
             onChange={(e) => setInputValue(e.target.value)}
             placeholder={t.placeholder}
             disabled={isLoading}
-            className="flex-1 px-4 py-2 rounded-full bg-[#FBF9F5] border border-[#EAE4D7] text-xs text-[#0F3460] focus:outline-none focus:border-[#2563EB] disabled:opacity-60"
+            className="flex-1 min-w-0 px-4 py-2 rounded-full bg-[#FBF9F5] border border-[#EAE4D7] text-base sm:text-xs text-[#0F3460] focus:outline-none focus:border-[#2563EB] disabled:opacity-60"
           />
           <button
             type="submit"

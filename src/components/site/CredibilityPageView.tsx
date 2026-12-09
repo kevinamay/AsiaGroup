@@ -77,7 +77,7 @@ export function CredibilityPageView() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                   {t.certsTag}
                 </span>
-                <h2 className="font-serif text-3xl text-[#0F3460] mt-1">
+                <h2 className="font-serif text-2xl sm:text-3xl text-[#0F3460] mt-1">
                   {t.certsHeading}
                 </h2>
               </div>
@@ -99,7 +99,7 @@ export function CredibilityPageView() {
               <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 {t.customersTag}
               </span>
-              <h2 className="font-serif text-3xl text-[#0F3460] mt-1">
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#0F3460] mt-1">
                 {t.customersHeadingPrefix} ({data.customerLogos.length})
               </h2>
             </div>
@@ -111,7 +111,7 @@ export function CredibilityPageView() {
                 value={customerQuery}
                 onChange={(e) => setCustomerQuery(e.target.value)}
                 placeholder={t.searchPlaceholder}
-                className="w-full pl-10 pr-4 py-2 rounded-full text-xs bg-[#FBF9F5] border border-[#EAE4D7] focus:outline-none focus:border-[#2563EB]"
+                className="w-full pl-10 pr-4 py-2 rounded-full text-base sm:text-xs bg-[#FBF9F5] border border-[#EAE4D7] focus:outline-none focus:border-[#2563EB]"
               />
             </div>
           </div>

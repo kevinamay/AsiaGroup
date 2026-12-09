@@ -71,7 +71,7 @@ export function CertificationShowcase({
               <span className="absolute top-2 left-2 bg-white/95 text-[#2563EB] p-1 rounded-full border border-[#DCE6F2]">
                 <ShieldCheck className="h-3.5 w-3.5" />
               </span>
-              <span className="absolute bottom-2 right-2 h-7 w-7 rounded-full bg-[#0F3460]/85 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+              <span className="absolute bottom-2 right-2 h-7 w-7 rounded-full bg-[#0F3460]/85 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition shadow">
                 <ZoomIn className="h-3.5 w-3.5" />
               </span>
             </div>
@@ -150,7 +150,7 @@ export function CertificationShowcase({
                       <span>·</span>
                       <span>{cert.englishTitle ?? cert.name}</span>
                     </span>
-                    <span className="rounded-full bg-[#EFF6FF] text-[#0F3460] px-3 py-1 text-xs font-medium">
+                    <span className="rounded-full bg-[#EFF6FF] text-[#0F3460] px-3 py-1 text-xs font-medium max-w-full truncate">
                       No. {cert.identifier}
                     </span>
                   </div>
@@ -193,9 +193,9 @@ export function CertificationShowcase({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-white max-w-4xl w-full max-h-[92vh] flex flex-col rounded-3xl border border-[#DCE6F2] shadow-2xl overflow-hidden"
+            className="relative bg-white max-w-4xl w-full max-h-[92dvh] flex flex-col rounded-2xl sm:rounded-3xl border border-[#DCE6F2] shadow-2xl overflow-hidden"
           >
-            <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#EAE4D7] bg-[#FBF9F5]">
+            <div className="flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#EAE4D7] bg-[#FBF9F5]">
               <div className="min-w-0">
                 <div className="text-xs font-medium text-[#2563EB]">
                   {lightboxCert.holder} · ID: {lightboxCert.identifier}
