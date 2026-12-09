@@ -40,7 +40,34 @@ function sanitizeMessages(raw: unknown): ChatMessageInput[] {
   return valid.slice(-MAX_HISTORY_MESSAGES);
 }
 
+function isAllowedOrigin(request: Request): boolean {
+  const originHeader = request.headers.get("origin");
+  if (!originHeader) return true;
+  try {
+    const originUrl = new URL(originHeader);
+    const hostHeader = (
+      request.headers.get("x-forwarded-host") ??
+      request.headers.get("host") ??
+      ""
+    )
+      .split(",")[0]
+      .trim()
+      .toLowerCase();
+    if (!hostHeader) return true;
+    return originUrl.host.toLowerCase() === hostHeader;
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(request: Request) {
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json(
+      { ok: false, error: "Forbidden origin." },
+      { status: 403 }
+    );
+  }
+
   const rate = checkRateLimit(
     "api:chat",
     getClientIp(request),
