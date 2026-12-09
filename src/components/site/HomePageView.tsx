@@ -39,15 +39,6 @@ export function HomePageView() {
             </span>
           </h1>
 
-          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            {t.heroDescPrefix} {data.brand.foundedYear}
-            {t.heroDescMid1}{" "}
-            <strong className="text-[#0F3460]">{t.heroDescTech1}</strong>{" "}
-            {t.heroDescAnd}{" "}
-            <strong className="text-[#0F3460]">{t.heroDescTech2}</strong>
-            {t.heroDescSuffix}
-          </p>
-
           <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <Link
               href="/lini-bisnis"
